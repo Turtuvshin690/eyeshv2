@@ -34,7 +34,7 @@ const mkEl = (tag) => {
   const cl = new Set();
   let html = '', text = '';
   const e = {
-    tagName: (tag || 'div').toUpperCase(), dataset: {}, style: {}, children: [],
+    tagName: (tag || 'div').toUpperCase(), dataset: {}, style: { setProperty() {} }, children: [],
     disabled: false, value: '', autocomplete: '', handlers: {},
     get innerHTML() { return html; },
     set innerHTML(v) { html = v; e.children.length = 0; }, // like a real element
