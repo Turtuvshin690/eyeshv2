@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  Supabase → Auth → Email Templates → "Confirm signup"
+  Subject: Бүртгэлээ батална уу ✏️ Монгол ЭЕШ дасгал
+  Paste everything below the comment into the template body.
+  {{ .ConfirmationURL }} is replaced by Supabase on send.
+-->
+<html lang="mn" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Имэйлээ батална уу</title>
+<style>
+  body { margin: 0; padding: 0; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table { border-collapse: collapse; }
+  a { text-decoration: none; }
+  /* Apple Mail / iOS / Outlook.com honour these; Gmail stays light and still looks right. */
+  @media (prefers-color-scheme: dark) {
+    .page { background: #17140f !important; }
+    .card { background: #221e18 !important; border-color: #f3ecdd !important; }
+    .ink { color: #f3ecdd !important; }
+    .muted { color: #b3a894 !important; }
+    .rule { border-color: #3a3327 !important; }
+    .chip { background: #2e2820 !important; border-color: #4a4234 !important; }
+    .pill { background: #3a3320 !important; border-color: #f3ecdd !important; color: #f0e6d2 !important; }
+    .check { color: #45c98a !important; }
+    .link { color: #8fb3ff !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f6efe0;">
+<div style="display:none;font-size:1px;color:#f6efe0;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">Нэг товч дараад 1000 асуулттай бэлтгэлээ эхлүүлээрэй.</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="page" bgcolor="#f6efe0" style="background:#f6efe0;">
+<tr><td align="center" style="padding:36px 14px 28px;">
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;width:100%;">
+
+    <!-- ── the page from the colouring book ───────────────────────────── -->
+    <tr><td class="card" bgcolor="#ffffff" style="background:#ffffff;border:3px solid #23201c;border-radius:20px;overflow:hidden;">
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <!-- crayon strip (own table so it does not force 5 columns on the card) -->
+        <tr><td style="font-size:0;line-height:0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="20%" height="9" bgcolor="#e0483e" style="background:#e0483e;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="20%" height="9" bgcolor="#ef7a2c" style="background:#ef7a2c;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="20%" height="9" bgcolor="#f4b400" style="background:#f4b400;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="20%" height="9" bgcolor="#2e9e6b" style="background:#2e9e6b;font-size:0;line-height:0;">&nbsp;</td>
+              <td width="20%" height="9" bgcolor="#2d6be0" style="background:#2d6be0;font-size:0;line-height:0;">&nbsp;</td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- brand -->
+        <tr><td style="padding:26px 30px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="38" height="38" align="center" valign="middle" bgcolor="#f4b400" style="background:#f4b400;border:2px solid #23201c;border-radius:11px;font:700 19px/38px 'Segoe UI',Arial,sans-serif;color:#23201c;">E</td>
+              <td style="padding-left:11px;font:700 14px/1.35 'Segoe UI',Arial,sans-serif;color:#23201c;" class="ink">
+                Монгол ЭЕШ дасгал<br>
+                <span style="font:600 10px/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#8b8172;" class="muted">10 хичээл · 1000 асуулт</span>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- pill -->
+        <tr><td style="padding:26px 30px 0;">
+          <span class="pill" style="display:inline-block;background:#fdf3d0;border:2px solid #23201c;border-radius:999px;padding:6px 13px;font:700 10px/1 'Segoe UI',Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#5c5548;">2026 &middot; ЭЕШ-д бэлтгэх</span>
+        </td></tr>
+
+        <!-- headline -->
+        <tr><td style="padding:16px 30px 0;">
+          <h1 style="margin:0;font:700 27px/1.25 'Segoe UI',Arial,sans-serif;color:#23201c;" class="ink">
+            Имэйлээ<br>батална уу ✏️
+          </h1>
+        </td></tr>
+
+        <tr><td style="padding:14px 30px 0;font:400 15px/1.65 'Segoe UI',Arial,sans-serif;color:#5c5548;" class="muted">
+          Сайн уу! Бүртгүүлсэнд баярлалаа. Доорх товчийг дарж хаягаа баталгаажуулаад,
+          шалгалтын бэлтгэлээ эхлүүлээрэй.
+        </td></tr>
+
+        <!-- CTA -->
+        <tr><td align="left" style="padding:26px 30px 0;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td align="center" bgcolor="#f4b400" style="background:#f4b400;border:3px solid #23201c;border-bottom-width:6px;border-radius:14px;">
+                <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 28px;font:700 16px/1 'Segoe UI',Arial,sans-serif;color:#23201c;">
+                  Бүртгэлээ баталгаажуулах &rarr;
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- what's inside -->
+        <tr><td style="padding:26px 30px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+              <td width="24" valign="top" class="check" style="font:700 15px/1.7 'Segoe UI',Arial,sans-serif;color:#2e9e6b;">&#10003;</td>
+              <td style="font:400 14px/1.7 'Segoe UI',Arial,sans-serif;color:#5c5548;" class="muted">10 хичээл, 1000 асуулт</td>
+            </tr>
+            <tr>
+              <td width="24" valign="top" class="check" style="font:700 15px/1.7 'Segoe UI',Arial,sans-serif;color:#2e9e6b;">&#10003;</td>
+              <td style="font:400 14px/1.7 'Segoe UI',Arial,sans-serif;color:#5c5548;" class="muted">Хариулт бүрийн тайлбар</td>
+            </tr>
+            <tr>
+              <td width="24" valign="top" class="check" style="font:700 15px/1.7 'Segoe UI',Arial,sans-serif;color:#2e9e6b;">&#10003;</td>
+              <td style="font:400 14px/1.7 'Segoe UI',Arial,sans-serif;color:#5c5548;" class="muted">Оноо, түүхээ хадгалж хөтөл</td>
+            </tr>
+          </table>
+        </td></tr>
+
+        <!-- fallback link -->
+        <tr><td style="padding:24px 30px 0;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rule" style="border-top:2px dashed #e2d8c3;border-collapse:separate;">
+            <tr><td style="padding-top:18px;font:600 11px/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#8b8172;" class="muted">
+              Товч ажиллахгүй бол энэ холбоосыг нээнэ үү
+            </td></tr>
+            <tr><td style="padding-top:6px;font:400 12px/1.6 'Segoe UI',Arial,sans-serif;word-break:break-all;">
+              <a href="{{ .ConfirmationURL }}" class="link" style="color:#2d6be0;word-break:break-all;">{{ .ConfirmationURL }}</a>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <!-- sign-off -->
+        <tr><td style="padding:22px 30px 30px;font:400 13px/1.6 'Segoe UI',Arial,sans-serif;color:#8b8172;" class="muted">
+          Холбоос хязгаарлагдмал хугацаанд хүчинтэй.<br>
+          Та энэ хаягаар бүртгүүлээгүй бол имэйлийг үл хэрэгсээрэй &mdash; өөр юу ч хийх шаардлагагүй.
+        </td></tr>
+      </table>
+
+    </td></tr>
+
+    <!-- footer -->
+    <tr><td align="center" style="padding:20px 10px 0;font:400 11px/1.7 'Segoe UI',Arial,sans-serif;color:#9a8f7c;">
+      Монгол ЭЕШ дасгал &middot; 2026<br>
+      {{ .Email }}
+    </td></tr>
+
+  </table>
+
+</td></tr>
+</table>
+</body>
+</html>
