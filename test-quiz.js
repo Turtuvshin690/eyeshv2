@@ -65,7 +65,8 @@ const document = {
 els['questions-data'] = mkEl('script');
 els['questions-data'].textContent = html.slice(ds + 'id="questions-data">'.length, de);
 global.document = document;
-global.window = { scrollTo() {} };
+global.location = { hash: '' };
+global.window = { scrollTo() {}, addEventListener() {} };
 global.requestAnimationFrame = f => f();
 global.console.warn = () => {};
 const noop = () => {};
@@ -89,6 +90,15 @@ global.supabase = {
 const bio = data.filter(q => q.subject === 'biology');
 const wrongOf = ans => ['A', 'B', 'C', 'D', 'E'].find(l => l !== ans);
 const optByLetter = (view, L) => els[view].children.find(c => c.dataset.letter === L);
+
+// --- 0. subject page lists every question and a row opens that question
+openSubject('biology');
+ok(!els.subjectView.classList.contains('hidden'), 'subject view shown');
+ok(els.subjectTitle.textContent === 'Биологи', 'subject title, got ' + els.subjectTitle.textContent);
+ok((els.questionList.innerHTML.match(/class="qrow/g) || []).length === 100, '100 rows listed');
+els.questionList.handlers.click({ target: { closest: () => ({ dataset: { i: '4' } }) } });
+ok(els.qText.textContent === bio[4].question, 'row 5 opened question 5');
+ok(location.hash === '#/q/biology', 'quote url updated, got ' + location.hash);
 
 // --- 1. answer wrong, go back and forth, must not double-count
 startQuiz('biology');
