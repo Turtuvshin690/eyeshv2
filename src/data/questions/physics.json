@@ -27,7 +27,8 @@
   },
   "answer": "E",
   "explanation": "Жигд хөдөлгөөн Жигд хөдөлгөөний хурд тогтмол.",
-  "points": 1
+  "points": 1,
+  "figure": "/figures/physics-2.svg"
  },
  {
   "id": "physics-3",

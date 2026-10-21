@@ -64,6 +64,11 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
               {String(i + 1).padStart(2, '0')}
             </span>
             <span className="line-clamp-2 flex-1 text-[14px] leading-relaxed">{q.question}</span>
+            {q.figure && (
+              <span className="shrink-0 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-bold text-muted">
+                Зурагтай
+              </span>
+            )}
             <span className="shrink-0 pt-px text-muted" aria-hidden="true">
               →
             </span>

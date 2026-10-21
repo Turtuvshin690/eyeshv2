@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createQuiz, quizReducer, scoreOf, answeredCount, percentOf, totalPoints } from '../src/lib/quiz.ts';
 import type { Letter, Question } from '../src/lib/questions.ts';
@@ -38,8 +38,22 @@ test('every subject has 100 complete questions', () => {
   }
 });
 
-test('points come from the source difficulty (30 easy / 50 medium / 20 hard)', () => {
-  const list = read('biology');
+test('every question that points at a figure ships that file', () => {
+  let count = 0;
+  for (const key of SUBJECTS) {
+    for (const q of read(key)) {
+      if (!q.figure) continue;
+      count++;
+      assert.ok(
+        existsSync(fileURLToPath(new URL(`../public${q.figure}`, import.meta.url))),
+        `${q.id} figure missing: ${q.figure}`,
+      );
+    }
+  }
+  assert.ok(count > 0, 'no questions carry a figure');
+});
+
+test('points come from the source difficulty (30 easy / 50 medium / 20 hard)', () => {  const list = read('biology');
   const spread = list.reduce<Record<number, number>>((m, q) => {
     m[q.points] = (m[q.points] ?? 0) + 1;
     return m;

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="Фигура">
+  <style>
+    text { font-family: system-ui, 'Segoe UI', sans-serif; }
+    .ink { fill: #1b1916; }
+    .mut { fill: #6b6357; }
+    .lbl { font-size: 15px; font-weight: 700; }
+    .sm { font-size: 13px; }
+  </style>
+
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
+      <path d="M0 0 L6 3.5 L0 7 Z" fill="#1b1916"/>
+    </marker>
+  </defs>
+  <g stroke="#1b1916" stroke-width="2.5" stroke-linecap="round">
+    <path d="M100 258 L596 258"/>
+    <path d="M100 258 L100 44" marker-end="url(#a)"/>
+  </g>
+  <path d="M131.33333333333334 126.0 L538.6666666666666 126.0" fill="none" stroke="#275CC8" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#275CC8" stroke-width="3.5">
+    <circle cx="131.3" cy="126.0" r="6.5"/>
+    <circle cx="335.0" cy="126.0" r="6.5"/>
+    <circle cx="538.7" cy="126.0" r="6.5"/>
+  </g>
+  <g stroke="#6b6357" stroke-width="1.6" stroke-dasharray="5 5">
+    <path d="M131.3 258 L131.3 126.0"/>
+    <path d="M335.0 258 L335.0 126.0"/>
+    <path d="M538.7 258 L538.7 126.0"/>
+  </g>
+  <text class="mut sm" x="131.3" y="280" text-anchor="middle">0</text>
+  <text class="mut sm" x="335.0" y="280" text-anchor="middle">t₁</text>
+  <text class="mut sm" x="538.7" y="280" text-anchor="middle">t₂</text>
+  <text class="mut sm" x="74.0" y="131.0" text-anchor="middle">v</text>
+  <text class="sm" x="350.7" y="112.0"  style="fill:#275CC8">v = тогтмол</text>
+  <text class="mut sm" x="330" y="296" text-anchor="middle">Хугацаа (t)</text>
+</svg>

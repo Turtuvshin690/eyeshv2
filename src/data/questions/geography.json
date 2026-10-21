@@ -687,7 +687,8 @@
   },
   "answer": "D",
   "explanation": "Голын унал Нийт унал нь эх, адгийн өндрийн зөрүү юм.",
-  "points": 2
+  "points": 2,
+  "figure": "/figures/geography-46.svg"
  },
  {
   "id": "geography-47",
@@ -1047,7 +1048,8 @@
   },
   "answer": "D",
   "explanation": "Растерын нягтрал Бага хэмжээтэй пиксель илүү жижиг объектыг ялгана.",
-  "points": 2
+  "points": 2,
+  "figure": "/figures/geography-70.svg"
  },
  {
   "id": "geography-71",

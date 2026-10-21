@@ -178,6 +178,12 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
           {q.question}
         </h2>
 
+        {q.figure && (
+          <div className="mb-6 overflow-hidden rounded-xl border border-line bg-white p-2">
+            <img src={q.figure} alt="" className="h-auto w-full" loading="lazy" decoding="async" />
+          </div>
+        )}
+
         <div className="space-y-2" role="radiogroup" aria-label="Хариултын сонголт">
           {LETTERS.map((L) => {
             const val = q.options[L];
