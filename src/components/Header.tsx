@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import AuthModal from './AuthModal';
 import { useAuth } from '@/lib/useAuth';
@@ -34,9 +35,7 @@ export default function Header() {
       <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
         <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/" className="flex items-center gap-2.5 rounded-lg text-left">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-crayon-yellow font-display text-[13px] font-bold text-[#1b1916]">
-              E
-            </span>
+            <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" priority />
             <span className="leading-tight">
               <span className="block font-display text-[13px] font-bold tracking-tight">Монгол ЭЕШ дасгал</span>
               <span className="mt-0.5 hidden text-[10px] font-semibold text-muted sm:block">10 хичээл · 1000 асуулт</span>
