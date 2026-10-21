@@ -1,0 +1,324 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (the theme script toggles `dark` on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-nunito), 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--font-comfortaa), var(--font-nunito), sans-serif;
+
+  /* Runtime theme vars: Tailwind applies opacity modifiers with color-mix. */
+  --color-ink: rgb(var(--ink-rgb));
+  --color-paper: rgb(var(--paper-rgb));
+  --color-surface: rgb(var(--surface-rgb));
+  --color-muted: rgb(var(--muted-rgb));
+  --color-accent: rgb(var(--accent-rgb));
+  --color-line: var(--line);
+  --color-crayon-red: rgb(var(--red-rgb));
+  --color-crayon-yellow: rgb(var(--accent-rgb));
+  --color-crayon-green: rgb(var(--green-rgb));
+  --color-crayon-blue: rgb(var(--blue-rgb));
+  --color-crayon-purple: rgb(var(--purple-rgb));
+  --color-crayon-orange: rgb(var(--orange-rgb));
+}
+
+:root {
+  color-scheme: light;
+  --ink-rgb: 27 25 22;
+  --paper-rgb: 250 246 235;
+  --surface-rgb: 255 255 255;
+  --muted-rgb: 107 99 87;
+  --accent-rgb: 240 174 30;
+  --green-rgb: 44 140 94;
+  --red-rgb: 201 72 63;
+  --blue-rgb: 39 92 200;
+  --purple-rgb: 108 78 190;
+  --orange-rgb: 214 106 40;
+
+  --ink: rgb(var(--ink-rgb));
+  --paper: rgb(var(--paper-rgb));
+  --surface: rgb(var(--surface-rgb));
+  --muted: rgb(var(--muted-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --green: rgb(var(--green-rgb));
+  --red: rgb(var(--red-rgb));
+  --blue: rgb(var(--blue-rgb));
+  --purple: rgb(var(--purple-rgb));
+  --orange: rgb(var(--orange-rgb));
+
+  --line: rgb(var(--ink-rgb) / 0.12);
+  --line-strong: rgb(var(--ink-rgb) / 0.3);
+  --on-accent: #1b1916; /* text on an accent fill — same in both themes */
+  --ring-track: rgb(var(--ink-rgb) / 0.12);
+  --r: 16px;
+  --r-sm: 11px;
+  --ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --shadow: 0 1px 2px rgb(var(--ink-rgb) / 0.05);
+}
+
+/* Night shift: same rules, inverted paper, brighter chroma */
+html.dark {
+  color-scheme: dark;
+  --ink-rgb: 240 234 223;
+  --paper-rgb: 18 17 15;
+  --surface-rgb: 28 26 23;
+  --muted-rgb: 160 152 138;
+  --accent-rgb: 245 184 45;
+  --green-rgb: 82 190 138;
+  --red-rgb: 236 118 110;
+  --blue-rgb: 126 162 255;
+  --purple-rgb: 168 150 245;
+  --orange-rgb: 240 150 90;
+  --line: rgb(var(--ink-rgb) / 0.16);
+  --line-strong: rgb(var(--ink-rgb) / 0.34);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, rgb(var(--ink-rgb) / 0.07) 1px, transparent 1.1px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
+}
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---- type ---- */
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+.h-section {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ---- surfaces ---- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* ---- buttons: flat, one border weight, one press ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    transform 0.18s var(--ease);
+}
+.btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+  border-color: var(--ink);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: var(--on-accent);
+}
+.btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+.btn-ghost {
+  background: transparent;
+}
+.btn-sm {
+  min-height: 36px;
+  padding: 0 0.8rem;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+/* ---- subject tile ---- */
+.subject {
+  display: block;
+  width: 100%;
+  text-align: left;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.subject:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+.subject .icon-tile {
+  border-radius: 10px;
+}
+.icon-tile {
+  background: color-mix(in srgb, var(--c, var(--accent)) 15%, var(--surface));
+  color: color-mix(in srgb, var(--c, var(--accent)) 76%, var(--ink));
+}
+.subject .go-chip {
+  color: var(--muted);
+  transition:
+    transform 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+.subject:hover .go-chip {
+  transform: translateX(2px);
+  color: var(--ink);
+}
+
+/* ---- answer option ---- */
+.opt {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition:
+    border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease);
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.opt .badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.opt.is-selected {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+}
+.opt.is-selected .badge {
+  background: var(--accent);
+  border-color: var(--ink);
+  color: var(--on-accent);
+}
+.opt.is-correct {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 11%, var(--surface));
+}
+.opt.is-correct .badge {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-accent);
+}
+.opt.is-wrong {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 11%, var(--surface));
+}
+.opt.is-wrong .badge {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--on-accent);
+}
+.opt.is-dim {
+  opacity: 0.45;
+}
+
+.feedback {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid;
+}
+.feedback.is-ok {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+.feedback.is-bad {
+  border-color: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+
+/* ---- question index rows ---- */
+.qrow {
+  transition: background-color 0.15s var(--ease);
+}
+.qrow:hover {
+  background: color-mix(in srgb, var(--ink) 3%, var(--surface));
+}
+.qrow .qnum {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.qrow:hover .qnum {
+  color: var(--ink);
+}
+
+/* ---- entrance ---- */
+.reveal {
+  animation: viewIn 0.45s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.fade-in {
+  animation: viewIn 0.4s var(--ease) both;
+}
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

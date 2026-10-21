@@ -1,0 +1,1502 @@
+[
+ {
+  "id": "english-1",
+  "number": 1,
+  "question": "There are only ___ chairs in this room, so some guests must stand.",
+  "options": {
+   "A": "a few",
+   "B": "any",
+   "C": "much",
+   "D": "a little",
+   "E": "each"
+  },
+  "answer": "A",
+  "explanation": "Countable nouns Chairs are countable plural; a few means a small number.",
+  "points": 1
+ },
+ {
+  "id": "english-2",
+  "number": 2,
+  "question": "Saran bought ___ umbrella because rain was forecast.",
+  "options": {
+   "A": "any of",
+   "B": "the one",
+   "C": "some of",
+   "D": "an",
+   "E": "a"
+  },
+  "answer": "D",
+  "explanation": "Articles Umbrella begins with a vowel sound and is singular countable.",
+  "points": 1
+ },
+ {
+  "id": "english-3",
+  "number": 3,
+  "question": "My brother usually ___ breakfast before seven.",
+  "options": {
+   "A": "had has",
+   "B": "has",
+   "C": "having",
+   "D": "is have",
+   "E": "have"
+  },
+  "answer": "B",
+  "explanation": "Present simple A singular third-person subject takes has in the present simple.",
+  "points": 1
+ },
+ {
+  "id": "english-4",
+  "number": 4,
+  "question": "Please be quiet. The students ___ a listening test now.",
+  "options": {
+   "A": "takes",
+   "B": "were take",
+   "C": "take",
+   "D": "is taking",
+   "E": "are taking"
+  },
+  "answer": "E",
+  "explanation": "Present continuous Now identifies an action in progress; students requires are.",
+  "points": 1
+ },
+ {
+  "id": "english-5",
+  "number": 5,
+  "question": "We ___ the museum last Saturday.",
+  "options": {
+   "A": "have visit",
+   "B": "visit",
+   "C": "are visiting",
+   "D": "were visit",
+   "E": "visited"
+  },
+  "answer": "E",
+  "explanation": "Past simple Last Saturday requires a completed past form.",
+  "points": 1
+ },
+ {
+  "id": "english-6",
+  "number": 6,
+  "question": "The workshop begins ___ Monday morning.",
+  "options": {
+   "A": "by of",
+   "B": "during of",
+   "C": "at",
+   "D": "in",
+   "E": "on"
+  },
+  "answer": "E",
+  "explanation": "Prepositions of time On is used with a named day and its morning.",
+  "points": 1
+ },
+ {
+  "id": "english-7",
+  "number": 7,
+  "question": "This is Naraa ' s coat. Please give it to ___.",
+  "options": {
+   "A": "she",
+   "B": "he",
+   "C": "herself ' s",
+   "D": "her",
+   "E": "hers"
+  },
+  "answer": "D",
+  "explanation": "Pronouns An object pronoun follows the preposition to.",
+  "points": 1
+ },
+ {
+  "id": "english-8",
+  "number": 8,
+  "question": "This road is ___ than the mountain track.",
+  "options": {
+   "A": "wide",
+   "B": "more wider",
+   "C": "widest",
+   "D": "wider",
+   "E": "most wide"
+  },
+  "answer": "D",
+  "explanation": "Comparison Than introduces a comparison, and wider is the comparative of wide.",
+  "points": 1
+ },
+ {
+  "id": "english-9",
+  "number": 9,
+  "question": "The guide explained the route very ___.",
+  "options": {
+   "A": "clear",
+   "B": "clearness",
+   "C": "clearly",
+   "D": "clearer than",
+   "E": "cleared"
+  },
+  "answer": "C",
+  "explanation": "Adverbs An adverb modifies explained.",
+  "points": 1
+ },
+ {
+  "id": "english-10",
+  "number": 10,
+  "question": "The bicycle belongs to me. It is ___.",
+  "options": {
+   "A": "me",
+   "B": "I",
+   "C": "myself",
+   "D": "mine",
+   "E": "my"
+  },
+  "answer": "D",
+  "explanation": "Possession Mine is the possessive pronoun used without a following noun.",
+  "points": 1
+ },
+ {
+  "id": "english-11",
+  "number": 11,
+  "question": "Passengers ___ wear seat belts. It is a legal requirement.",
+  "options": {
+   "A": "used to",
+   "B": "must",
+   "C": "might",
+   "D": "could",
+   "E": "would"
+  },
+  "answer": "B",
+  "explanation": "Modal obligation Must expresses an obligation required by law.",
+  "points": 1
+ },
+ {
+  "id": "english-12",
+  "number": 12,
+  "question": "___ does your language course finish? In June.",
+  "options": {
+   "A": "How many",
+   "B": "Whose",
+   "C": "Which of",
+   "D": "When",
+   "E": "Who"
+  },
+  "answer": "D",
+  "explanation": "Question formation The answer gives a time, so the question word is when.",
+  "points": 1
+ },
+ {
+  "id": "english-13",
+  "number": 13,
+  "question": "There ___ two messages for you on the desk.",
+  "options": {
+   "A": "was",
+   "B": "has",
+   "C": "be",
+   "D": "are",
+   "E": "is"
+  },
+  "answer": "D",
+  "explanation": "There is and there are A plural complement requires there are.",
+  "points": 1
+ },
+ {
+  "id": "english-14",
+  "number": 14,
+  "question": "We stopped at the shop ___ some water.",
+  "options": {
+   "A": "buy",
+   "B": "bought",
+   "C": "to buy",
+   "D": "for buy",
+   "E": "to buying"
+  },
+  "answer": "C",
+  "explanation": "Infinitive of purpose To plus infinitive expresses the purpose of stopping.",
+  "points": 1
+ },
+ {
+  "id": "english-15",
+  "number": 15,
+  "question": "Do you enjoy ___ in the countryside?",
+  "options": {
+   "A": "to walking",
+   "B": "walked",
+   "C": "walking",
+   "D": "to walk to",
+   "E": "walk"
+  },
+  "answer": "C",
+  "explanation": "Gerunds Enjoy takes a gerund as its complement.",
+  "points": 1
+ },
+ {
+  "id": "english-16",
+  "number": 16,
+  "question": "A person who lends books to visitors in a library is a ___.",
+  "options": {
+   "A": "passenger",
+   "B": "composer",
+   "C": "mechanic",
+   "D": "customer",
+   "E": "librarian"
+  },
+  "answer": "E",
+  "explanation": "Everyday vocabulary A librarian works with library books and readers.",
+  "points": 1
+ },
+ {
+  "id": "english-17",
+  "number": 17,
+  "question": "The opposite of ' careful ' is ___.",
+  "options": {
+   "A": "caring",
+   "B": "careless",
+   "C": "cared",
+   "D": "carefully",
+   "E": "carefulness"
+  },
+  "answer": "B",
+  "explanation": "Word families The suffix -less forms the adjective meaning without care.",
+  "points": 1
+ },
+ {
+  "id": "english-18",
+  "number": 18,
+  "question": "Please ___ attention to the safety instructions.",
+  "options": {
+   "A": "keep",
+   "B": "do",
+   "C": "put",
+   "D": "make",
+   "E": "pay"
+  },
+  "answer": "E",
+  "explanation": "Collocations Pay attention is the conventional verb-noun combination.",
+  "points": 1
+ },
+ {
+  "id": "english-19",
+  "number": 19,
+  "question": "You need a ___ to enter the concert; it shows your seat number.",
+  "options": {
+   "A": "label",
+   "B": "recipe",
+   "C": "menu",
+   "D": "receipt",
+   "E": "ticket"
+  },
+  "answer": "E",
+  "explanation": "Travel vocabulary A concert ticket gives admission and often a seat number.",
+  "points": 1
+ },
+ {
+  "id": "english-20",
+  "number": 20,
+  "question": "Please turn off the lamp. What does ' turn off ' mean here?",
+  "options": {
+   "A": "Stop it from producing light.",
+   "B": "Make it brighter.",
+   "C": "Put it on a table.",
+   "D": "Move it to another room.",
+   "E": "Repair its cable."
+  },
+  "answer": "A",
+  "explanation": "Phrasal verbs Turn off means stop a device from operating.",
+  "points": 1
+ },
+ {
+  "id": "english-21",
+  "number": 21,
+  "question": "Choose the polite request to borrow a pen.",
+  "options": {
+   "A": "I borrowed a pen yesterday.",
+   "B": "Could I borrow your pen, please?",
+   "C": "Why is your pen blue?",
+   "D": "You must lend me your pen.",
+   "E": "Your pen is expensive."
+  },
+  "answer": "B",
+  "explanation": "Functional language Could I ... please is a polite request for permission.",
+  "points": 1
+ },
+ {
+  "id": "english-22",
+  "number": 22,
+  "question": "A: Thank you for carrying my bag. B: ___",
+  "options": {
+   "A": "What a pity.",
+   "B": "I ' m afraid so.",
+   "C": "Good luck tomorrow.",
+   "D": "Never heard of it.",
+   "E": "You ' re welcome."
+  },
+  "answer": "E",
+  "explanation": "Functional language You ' re welcome conventionally responds to thanks.",
+  "points": 1
+ },
+ {
+  "id": "english-23",
+  "number": 23,
+  "question": "A: Would you like to join us for lunch? B: ___",
+  "options": {
+   "A": "It ' s mine, thanks.",
+   "B": "No, I don ' t join yesterday.",
+   "C": "Yes, I ' d love to.",
+   "D": "Yes, I am lunch.",
+   "E": "At three kilometres."
+  },
+  "answer": "C",
+  "explanation": "Invitations I ' d love to accepts the invitation naturally.",
+  "points": 1
+ },
+ {
+  "id": "english-24",
+  "number": 24,
+  "question": "A sign says ' Keep the doorway clear ' . What should you do?",
+  "options": {
+   "A": "Wait in front of the doorway.",
+   "B": "Leave all bags at the entrance.",
+   "C": "Avoid leaving objects in the doorway.",
+   "D": "Close the door permanently.",
+   "E": "Clean only the door handle."
+  },
+  "answer": "C",
+  "explanation": "Signs Keep clear means leave the passage unobstructed.",
+  "points": 1
+ },
+ {
+  "id": "english-25",
+  "number": 25,
+  "question": "The bus was crowded; there were no empty seats. ' Crowded ' means ___.",
+  "options": {
+   "A": "recently painted",
+   "B": "very expensive",
+   "C": "extremely slow",
+   "D": "completely silent",
+   "E": "full of people"
+  },
+  "answer": "E",
+  "explanation": "Vocabulary in context The absence of empty seats explains crowded.",
+  "points": 1
+ },
+ {
+  "id": "english-26",
+  "number": 26,
+  "question": "Which room is closed for repairs?",
+  "options": {
+   "A": "Every room in the library",
+   "B": "The children ' s room",
+   "C": "The garden office",
+   "D": "The online catalogue room",
+   "E": "The main reading room"
+  },
+  "answer": "E",
+  "explanation": "Reading: detail The notice names the main reading room as the repair area.",
+  "points": 1
+ },
+ {
+  "id": "english-27",
+  "number": 27,
+  "question": "How should visitors reach the children ' s room?",
+  "options": {
+   "A": "Through the public car park office",
+   "B": "Through the workers ' entrance",
+   "C": "Through the garden gate",
+   "D": "Through the ceiling access door",
+   "E": "Through the main reading room"
+  },
+  "answer": "C",
+  "explanation": "Reading: instructions The notice explicitly gives the garden gate as the entrance.",
+  "points": 1
+ },
+ {
+  "id": "english-28",
+  "number": 28,
+  "question": "A book borrowed on 6 November is returned on 15 November. What does the notice allow?",
+  "options": {
+   "A": "Exchanging it only for children ' s books",
+   "B": "Paying a double fee",
+   "C": "Returning it without a late fee",
+   "D": "Returning it only online",
+   "E": "Keeping it until December"
+  },
+  "answer": "C",
+  "explanation": "Reading: time Books borrowed before 8 November have the stated fee-free return date.",
+  "points": 1
+ },
+ {
+  "id": "english-29",
+  "number": 29,
+  "question": "Which service continues as usual?",
+  "options": {
+   "A": "Main-door entry to every room",
+   "B": "The main reading room",
+   "C": "The small visitor car park",
+   "D": "The online catalogue",
+   "E": "Ceiling repair appointments"
+  },
+  "answer": "D",
+  "explanation": "Reading: detail The notice explicitly says the online catalogue remains available.",
+  "points": 1
+ },
+ {
+  "id": "english-30",
+  "number": 30,
+  "question": "Why is the small car park unavailable to visitors?",
+  "options": {
+   "A": "A book sale will be held there.",
+   "B": "Repair vehicles need it.",
+   "C": "Children will play there.",
+   "D": "It is flooded.",
+   "E": "It has been sold."
+  },
+  "answer": "B",
+  "explanation": "Reading: purpose The spaces are reserved for repair vehicles.",
+  "points": 1
+ },
+ {
+  "id": "english-31",
+  "number": 31,
+  "question": "I still own it: I ___ this dictionary since I started secondary school.",
+  "options": {
+   "A": "am having",
+   "B": "will have",
+   "C": "had",
+   "D": "was having",
+   "E": "have had"
+  },
+  "answer": "E",
+  "explanation": "Present perfect Since links a past starting point to continued present possession, requiring have had.",
+  "points": 2
+ },
+ {
+  "id": "english-32",
+  "number": 32,
+  "question": "At eight yesterday evening, we were in the middle of our work: we ___ for the debate.",
+  "options": {
+   "A": "are preparing",
+   "B": "were preparing",
+   "C": "will prepare",
+   "D": "have prepared",
+   "E": "had prepared"
+  },
+  "answer": "B",
+  "explanation": "Past continuous The stated past time and in the middle identify an ongoing past action rather than prior completion.",
+  "points": 2
+ },
+ {
+  "id": "english-33",
+  "number": 33,
+  "question": "Yesterday the film began at seven, but we arrived at seven thirty. By the time we arrived, it ___ already ___.",
+  "options": {
+   "A": "is / starting",
+   "B": "will have / started",
+   "C": "was / starting",
+   "D": "has / started",
+   "E": "had / started"
+  },
+  "answer": "E",
+  "explanation": "Past perfect The film began before our past arrival; the stated times exclude an action only then beginning.",
+  "points": 2
+ },
+ {
+  "id": "english-34",
+  "number": 34,
+  "question": "Choose the future continuous form: At this time tomorrow, I ___ over the desert.",
+  "options": {
+   "A": "have been flying",
+   "B": "will be flying",
+   "C": "will fly",
+   "D": "was flying",
+   "E": "will have flown"
+  },
+  "answer": "B",
+  "explanation": "Future continuous The future continuous describes an action in progress at a future time: will be flying.",
+  "points": 2
+ },
+ {
+  "id": "english-35",
+  "number": 35,
+  "question": "Choose the form emphasising completion before a future deadline: By next Friday, the team ___ all the interviews.",
+  "options": {
+   "A": "will be completing",
+   "B": "had completed",
+   "C": "was completing",
+   "D": "will have completed",
+   "E": "has completed"
+  },
+  "answer": "D",
+  "explanation": "Future perfect The future perfect expresses completed action by the future deadline.",
+  "points": 2
+ },
+ {
+  "id": "english-36",
+  "number": 36,
+  "question": "If I had more free time now, I ___ a musical instrument, but my schedule is full.",
+  "options": {
+   "A": "had learned",
+   "B": "learned",
+   "C": "will learn",
+   "D": "would learn",
+   "E": "would have learned"
+  },
+  "answer": "D",
+  "explanation": "Conditionals An unreal present condition takes if plus past and would plus infinitive.",
+  "points": 2
+ },
+ {
+  "id": "english-37",
+  "number": 37,
+  "question": "Use the third conditional: If they had checked the address, they ___ lost.",
+  "options": {
+   "A": "will not get",
+   "B": "do not get",
+   "C": "would not have got",
+   "D": "had not got",
+   "E": "would not get"
+  },
+  "answer": "C",
+  "explanation": "Third conditional A past unreal result requires would not have plus past participle.",
+  "points": 2
+ },
+ {
+  "id": "english-38",
+  "number": 38,
+  "question": "On Tuesday, Ben said, ' I am busy today. ' Report this on Wednesday.",
+  "options": {
+   "A": "Ben said I am busy today.",
+   "B": "Ben said he was busy the day before.",
+   "C": "Ben said he had busy yesterday.",
+   "D": "Ben said he was busy the next day.",
+   "E": "Ben said he is busy tomorrow."
+  },
+  "answer": "B",
+  "explanation": "Reported speech Am shifts to was and Tuesday becomes the day before Wednesday.",
+  "points": 2
+ },
+ {
+  "id": "english-39",
+  "number": 39,
+  "question": "Choose the correct reported question: ' Where does the bus stop? '",
+  "options": {
+   "A": "She asked where stopped the bus.",
+   "B": "She asked where the bus did stopped.",
+   "C": "She asked where does the bus stopped.",
+   "D": "She asked where did the bus stop.",
+   "E": "She asked where the bus stopped."
+  },
+  "answer": "E",
+  "explanation": "Reported questions Reported questions use statement order and normal tense backshift.",
+  "points": 2
+ },
+ {
+  "id": "english-40",
+  "number": 40,
+  "question": "The damaged windows ___ by a local company yesterday.",
+  "options": {
+   "A": "had replaced",
+   "B": "were replaced",
+   "C": "are replaced",
+   "D": "were replacing",
+   "E": "have been replaced"
+  },
+  "answer": "B",
+  "explanation": "Passive voice Plural windows receive the action, and yesterday requires the past simple passive.",
+  "points": 2
+ },
+ {
+  "id": "english-41",
+  "number": 41,
+  "question": "The scientist ___ research won the prize will speak tonight.",
+  "options": {
+   "A": "whose",
+   "B": "whom",
+   "C": "where",
+   "D": "who ' s",
+   "E": "which"
+  },
+  "answer": "A",
+  "explanation": "Relative clauses Whose introduces possession: the scientist ' s research.",
+  "points": 2
+ },
+ {
+  "id": "english-42",
+  "number": 42,
+  "question": "The hall in ___ we met has been renovated.",
+  "options": {
+   "A": "which",
+   "B": "where",
+   "C": "that",
+   "D": "whose",
+   "E": "who"
+  },
+  "answer": "A",
+  "explanation": "Relative clauses Which follows an explicit preposition and refers to the hall.",
+  "points": 2
+ },
+ {
+  "id": "english-43",
+  "number": 43,
+  "question": "___ the heavy rain, the match continued.",
+  "options": {
+   "A": "Despite",
+   "B": "Even though",
+   "C": "Although",
+   "D": "However",
+   "E": "Because"
+  },
+  "answer": "A",
+  "explanation": "Concession Despite takes a noun phrase; although and even though take clauses.",
+  "points": 2
+ },
+ {
+  "id": "english-44",
+  "number": 44,
+  "question": "The bridge was unsafe; ___, it was closed to traffic.",
+  "options": {
+   "A": "whereas",
+   "B": "although",
+   "C": "therefore",
+   "D": "despite",
+   "E": "unless"
+  },
+  "answer": "C",
+  "explanation": "Cause and effect Therefore introduces the consequence of the bridge being unsafe.",
+  "points": 2
+ },
+ {
+  "id": "english-45",
+  "number": 45,
+  "question": "The teacher reminded us ___ our names on every sheet.",
+  "options": {
+   "A": "write",
+   "B": "to write",
+   "C": "to writing",
+   "D": "written",
+   "E": "writing"
+  },
+  "answer": "B",
+  "explanation": "Verb patterns Remind someone to do something takes a to-infinitive.",
+  "points": 2
+ },
+ {
+  "id": "english-46",
+  "number": 46,
+  "question": "We look forward to ___ you at the exhibition.",
+  "options": {
+   "A": "seen",
+   "B": "seeing",
+   "C": "saw",
+   "D": "have seen",
+   "E": "see"
+  },
+  "answer": "B",
+  "explanation": "Verb patterns To is a preposition in look forward to, followed by a gerund.",
+  "points": 2
+ },
+ {
+  "id": "english-47",
+  "number": 47,
+  "question": "Choose the usual neutral order: She bought a ___.",
+  "options": {
+   "A": "wooden round small table",
+   "B": "round wooden small table",
+   "C": "small wooden round table",
+   "D": "small round wooden table",
+   "E": "wooden small round table"
+  },
+  "answer": "D",
+  "explanation": "Adjective order Size normally precedes shape, which precedes material.",
+  "points": 2
+ },
+ {
+  "id": "english-48",
+  "number": 48,
+  "question": "There is ___ information in this leaflet to answer all your questions.",
+  "options": {
+   "A": "each",
+   "B": "enough",
+   "C": "many",
+   "D": "several",
+   "E": "a few"
+  },
+  "answer": "B",
+  "explanation": "Quantifiers Information is uncountable, and enough expresses sufficient quantity.",
+  "points": 2
+ },
+ {
+  "id": "english-49",
+  "number": 49,
+  "question": "Choose the strong positive deduction about a past action: The lights are off and nobody answers. They ___ gone out.",
+  "options": {
+   "A": "must have",
+   "B": "would not have",
+   "C": "cannot have",
+   "D": "need not have",
+   "E": "should not have"
+  },
+  "answer": "A",
+  "explanation": "Modal deduction Must have plus past participle expresses a strong positive deduction; the alternatives express negative deduction, lack of necessity, criticism, or an unreal negative result.",
+  "points": 2
+ },
+ {
+  "id": "english-50",
+  "number": 50,
+  "question": "The door was jammed, but after several attempts we ___ open it.",
+  "options": {
+   "A": "could have",
+   "B": "were capable of",
+   "C": "had been able",
+   "D": "succeeded in",
+   "E": "managed to"
+  },
+  "answer": "E",
+  "explanation": "Past ability Managed to states that the attempt succeeded; could have describes a possibility rather than the stated achievement, and the other patterns do not take a bare infinitive here.",
+  "points": 2
+ },
+ {
+  "id": "english-51",
+  "number": 51,
+  "question": "The committee questioned the ___ of the survey results.",
+  "options": {
+   "A": "reliability",
+   "B": "reliably",
+   "C": "reliant on",
+   "D": "reliable",
+   "E": "rely"
+  },
+  "answer": "A",
+  "explanation": "Word formation A noun is required after the and before of.",
+  "points": 2
+ },
+ {
+  "id": "english-52",
+  "number": 52,
+  "question": "The instructions were so ___ that nobody knew what to do.",
+  "options": {
+   "A": "confusingly",
+   "B": "confusing",
+   "C": "confuse",
+   "D": "confused",
+   "E": "confusion"
+  },
+  "answer": "B",
+  "explanation": "Word formation Instructions cause confusion, so the -ing adjective is appropriate.",
+  "points": 2
+ },
+ {
+  "id": "english-53",
+  "number": 53,
+  "question": "The researchers ___ a conclusion after comparing the results.",
+  "options": {
+   "A": "came",
+   "B": "arrived",
+   "C": "made to",
+   "D": "reached",
+   "E": "put"
+  },
+  "answer": "D",
+  "explanation": "Collocations Reach a conclusion is the appropriate collocation without a preposition.",
+  "points": 2
+ },
+ {
+  "id": "english-54",
+  "number": 54,
+  "question": "The outdoor concert was called off because of a storm. It was ___.",
+  "options": {
+   "A": "broadcast live",
+   "B": "postponed until a stated time",
+   "C": "made louder",
+   "D": "cancelled",
+   "E": "sold out"
+  },
+  "answer": "D",
+  "explanation": "Phrasal verbs Call off means cancel; the sentence gives no new date.",
+  "points": 2
+ },
+ {
+  "id": "english-55",
+  "number": 55,
+  "question": "We ran out of paper halfway through printing. We ___.",
+  "options": {
+   "A": "printed too quickly",
+   "B": "ordered the wrong paper",
+   "C": "found extra paper",
+   "D": "had no paper left",
+   "E": "threw paper away"
+  },
+  "answer": "D",
+  "explanation": "Phrasal verbs Run out of means exhaust a supply.",
+  "points": 2
+ },
+ {
+  "id": "english-56",
+  "number": 56,
+  "question": "After weeks of confusion, Leila finally ' saw the light ' . She ___.",
+  "options": {
+   "A": "understood the situation",
+   "B": "missed the opportunity",
+   "C": "replaced a lamp",
+   "D": "lost her temper",
+   "E": "went to sleep"
+  },
+  "answer": "A",
+  "explanation": "Idioms See the light means finally understand or realise something.",
+  "points": 2
+ },
+ {
+  "id": "english-57",
+  "number": 57,
+  "question": "Which sentence is most suitable for a formal application?",
+  "options": {
+   "A": "What ' s up with this vacancy, mate?",
+   "B": "The job thing looks kind of cool.",
+   "C": "I am writing to apply for the advertised position.",
+   "D": "You ' d better hire me now.",
+   "E": "Hey, give me that job."
+  },
+  "answer": "C",
+  "explanation": "Register The correct sentence states the purpose in conventional formal language.",
+  "points": 2
+ },
+ {
+  "id": "english-58",
+  "number": 58,
+  "question": "A: Can we submit the report today? B: Only if Dan sends the figures before noon. What does B mean?",
+  "options": {
+   "A": "Submission is impossible in every circumstance.",
+   "B": "The figures are no longer needed.",
+   "C": "Dan must submit the report himself.",
+   "D": "Submission today depends on receiving the figures in time.",
+   "E": "The report has already been submitted."
+  },
+  "answer": "D",
+  "explanation": "Dialogue inference Only if establishes a necessary condition for today ' s submission.",
+  "points": 2
+ },
+ {
+  "id": "english-59",
+  "number": 59,
+  "question": "The museum displays an exact ___ of the ancient helmet, not the original.",
+  "options": {
+   "A": "forecast",
+   "B": "receipt",
+   "C": "witness",
+   "D": "symptom",
+   "E": "replica"
+  },
+  "answer": "E",
+  "explanation": "Vocabulary precision A replica is a copy of an object.",
+  "points": 2
+ },
+ {
+  "id": "english-60",
+  "number": 60,
+  "question": "Which word completes all three: ___ progress, ___ an effort, ___ a decision?",
+  "options": {
+   "A": "make",
+   "B": "give",
+   "C": "do",
+   "D": "set",
+   "E": "take"
+  },
+  "answer": "A",
+  "explanation": "Collocations Make is used in all three conventional expressions.",
+  "points": 2
+ },
+ {
+  "id": "english-61",
+  "number": 61,
+  "question": "Which factor was deliberately different between the two boxes?",
+  "options": {
+   "A": "The amount of water",
+   "B": "The amount of sunlight",
+   "C": "The type of plant",
+   "D": "The type of soil",
+   "E": "The leaf covering"
+  },
+  "answer": "E",
+  "explanation": "Reading: method The setup controls the other factors and changes the leaf covering.",
+  "points": 2
+ },
+ {
+  "id": "english-62",
+  "number": 62,
+  "question": "What did the club actually observe?",
+  "options": {
+   "A": "Leaves removed the need for water.",
+   "B": "Both soils stayed equally damp.",
+   "C": "Covered soil retained moisture longer.",
+   "D": "Uncovered plants all died.",
+   "E": "Covered plants were clearly taller."
+  },
+  "answer": "C",
+  "explanation": "Reading: finding The text contrasts damp covered soil with dried uncovered soil.",
+  "points": 2
+ },
+ {
+  "id": "english-63",
+  "number": 63,
+  "question": "Which expectation was not clearly supported?",
+  "options": {
+   "A": "That leaves would increase plant height",
+   "B": "That leaves can cover soil",
+   "C": "That beans require soil",
+   "D": "That both boxes could receive sunlight",
+   "E": "That trials take time"
+  },
+  "answer": "A",
+  "explanation": "Reading: expectation The expected height difference did not appear clearly.",
+  "points": 2
+ },
+ {
+  "id": "english-64",
+  "number": 64,
+  "question": "Why did the teacher suggest another trial?",
+  "options": {
+   "A": "To ensure that no plants ever need watering",
+   "B": "To replace beans with trees immediately",
+   "C": "To see whether the result holds under different weather conditions",
+   "D": "To stop pupils from making observations",
+   "E": "To prove the original measurements were invented"
+  },
+  "answer": "C",
+  "explanation": "Reading: inference A warmer trial would test the result under another condition.",
+  "points": 2
+ },
+ {
+  "id": "english-65",
+  "number": 65,
+  "question": "Which advice is best supported by this trial alone?",
+  "options": {
+   "A": "Leaf covering always doubles bean height.",
+   "B": "Leaf covering may help soil stay damp.",
+   "C": "All gardens should use exactly these boxes.",
+   "D": "Four weeks is enough to settle every gardening question.",
+   "E": "Watering is harmful to beans."
+  },
+  "answer": "B",
+  "explanation": "Reading: conclusion Only the moisture observation supports the cautious first claim.",
+  "points": 2
+ },
+ {
+  "id": "english-66",
+  "number": 66,
+  "question": "Why did Mina change her original plan?",
+  "options": {
+   "A": "She had lost all her recordings.",
+   "B": "Speakers were more comfortable without a camera.",
+   "C": "A newspaper required a printed book.",
+   "D": "The interviewees refused to speak at all.",
+   "E": "The camera produced better sound."
+  },
+  "answer": "B",
+  "explanation": "Reading: adaptation The change responded to the interviewees ' greater ease with audio.",
+  "points": 2
+ },
+ {
+  "id": "english-67",
+  "number": 67,
+  "question": "In ' invited them to remove anything ' , who does ' them ' refer to?",
+  "options": {
+   "A": "The speakers",
+   "B": "The camera operators",
+   "C": "The editors of a newspaper",
+   "D": "The residents ' grandchildren",
+   "E": "The listeners"
+  },
+  "answer": "A",
+  "explanation": "Reading: reference The people receiving copies are the interviewees themselves.",
+  "points": 2
+ },
+ {
+  "id": "english-68",
+  "number": 68,
+  "question": "Why did Mina give speakers copies before publication?",
+  "options": {
+   "A": "To ask them to buy recording equipment",
+   "B": "To let them control what personal material was shared",
+   "C": "To compare their voices with actors ' voices",
+   "D": "To make them memorise the interviews",
+   "E": "To prevent them from hearing other stories"
+  },
+  "answer": "B",
+  "explanation": "Reading: purpose The permission to remove material gives interviewees control.",
+  "points": 2
+ },
+ {
+  "id": "english-69",
+  "number": 69,
+  "question": "What does the introduction suggest about differing memories?",
+  "options": {
+   "A": "Older people cannot recall events.",
+   "B": "Every difference proves dishonesty.",
+   "C": "Audio recording removes all differences.",
+   "D": "They can offer different perspectives on the same event.",
+   "E": "Only one interview can ever be included."
+  },
+  "answer": "D",
+  "explanation": "Reading: interpretation Mina asks listeners to value differences instead of treating all as errors.",
+  "points": 2
+ },
+ {
+  "id": "english-70",
+  "number": 70,
+  "question": "Which title best fits the passage?",
+  "options": {
+   "A": "Why Cameras Always Produce False Stories",
+   "B": "The End of Local History",
+   "C": "Changing the Medium, Respecting the Speakers",
+   "D": "How to Sell Sound Recorders",
+   "E": "One Correct Version of Every Memory"
+  },
+  "answer": "C",
+  "explanation": "Reading: main idea The passage centres on adapting the project and respecting participants.",
+  "points": 2
+ },
+ {
+  "id": "english-71",
+  "number": 71,
+  "question": "Regular practice can ___ your confidence.",
+  "options": {
+   "A": "strongly",
+   "B": "strength",
+   "C": "strengthening of",
+   "D": "strong",
+   "E": "strengthen"
+  },
+  "answer": "E",
+  "explanation": "Word formation A verb is required after the modal can.",
+  "points": 2
+ },
+ {
+  "id": "english-72",
+  "number": 72,
+  "question": "The final design is consistent ___ the original plan.",
+  "options": {
+   "A": "into",
+   "B": "among",
+   "C": "with",
+   "D": "at",
+   "E": "for"
+  },
+  "answer": "C",
+  "explanation": "Prepositional phrases Consistent with means in agreement with.",
+  "points": 2
+ },
+ {
+  "id": "english-73",
+  "number": 73,
+  "question": "You disagree with a proposal but wish to remain polite. Choose the best response.",
+  "options": {
+   "A": "I refuse to listen to any explanation.",
+   "B": "That ' s the stupidest thing I ' ve heard.",
+   "C": "Your proposal proves you know nothing.",
+   "D": "I see your point, but I have concerns about the cost.",
+   "E": "Stop talking about it immediately."
+  },
+  "answer": "D",
+  "explanation": "Functional language Acknowledging the point before expressing a concern is a polite disagreement.",
+  "points": 2
+ },
+ {
+  "id": "english-74",
+  "number": 74,
+  "question": "Lena missed the bus. ___, she arrived on time because a neighbour gave her a lift.",
+  "options": {
+   "A": "For this reason",
+   "B": "Consequently",
+   "C": "Nevertheless",
+   "D": "As a result",
+   "E": "Therefore"
+  },
+  "answer": "C",
+  "explanation": "Sentence cohesion The second sentence contrasts with the expected consequence of missing a bus.",
+  "points": 2
+ },
+ {
+  "id": "english-75",
+  "number": 75,
+  "question": "Choose the corrected form of ' She suggested to meet at noon. '",
+  "options": {
+   "A": "She suggested meeting at noon.",
+   "B": "She suggested met at noon.",
+   "C": "She suggested meet at noon.",
+   "D": "She suggested to meeting at noon.",
+   "E": "She suggested for meet at noon."
+  },
+  "answer": "A",
+  "explanation": "Error correction Suggest takes a gerund in this construction.",
+  "points": 2
+ },
+ {
+  "id": "english-76",
+  "number": 76,
+  "question": "What change did the town make?",
+  "options": {
+   "A": "It banned pedestrians from the centre.",
+   "B": "It moved the festival to another town.",
+   "C": "It turned some parking spaces into seating and planting areas.",
+   "D": "It replaced every tree with a parking meter.",
+   "E": "It closed all shops for six weeks."
+  },
+  "answer": "C",
+  "explanation": "Reading: detail Benches and young trees replaced several parking spaces.",
+  "points": 2
+ },
+ {
+  "id": "english-77",
+  "number": 77,
+  "question": "Why were the sales data incomplete?",
+  "options": {
+   "A": "The council counted only online sales.",
+   "B": "The festival organisers hid the data.",
+   "C": "All shops lost their records in a fire.",
+   "D": "Most shops did not submit figures.",
+   "E": "Every shop supplied identical figures."
+  },
+  "answer": "D",
+  "explanation": "Reading: evidence Only a quarter submitted figures voluntarily.",
+  "points": 2
+ },
+ {
+  "id": "english-78",
+  "number": 78,
+  "question": "Why is the festival relevant to interpreting the results?",
+  "options": {
+   "A": "It could also have affected visitor numbers and sales.",
+   "B": "It shows that the trees were fully grown.",
+   "C": "It made counting pedestrians illegal.",
+   "D": "It proves the new benches caused all sales changes.",
+   "E": "It guaranteed equal sales in every shop."
+  },
+  "answer": "A",
+  "explanation": "Reading: reasoning The festival is another possible influence during the trial.",
+  "points": 2
+ },
+ {
+  "id": "english-79",
+  "number": 79,
+  "question": "How does the report treat the change in sales?",
+  "options": {
+   "A": "As evidence that festivals must be banned",
+   "B": "As proof that every shop earned more",
+   "C": "As proof that parking never affects trade",
+   "D": "As something whose cause is still uncertain",
+   "E": "As a result measured from every shop"
+  },
+  "answer": "D",
+  "explanation": "Reading: stance The report refuses to attribute the changes confidently to the layout.",
+  "points": 2
+ },
+ {
+  "id": "english-80",
+  "number": 80,
+  "question": "What would best address the report ' s concern about the festival?",
+  "options": {
+   "A": "Count trees instead of visitors.",
+   "B": "Use only the busiest festival day.",
+   "C": "Run another trial when there is no festival.",
+   "D": "Stop collecting shop figures.",
+   "E": "Ask only festival performers about sales."
+  },
+  "answer": "C",
+  "explanation": "Reading: next step A trial outside festival season reduces that competing influence.",
+  "points": 2
+ },
+ {
+  "id": "english-81",
+  "number": 81,
+  "question": "Only after the second test ___ the fault.",
+  "options": {
+   "A": "identified the engineer",
+   "B": "the engineer had identified",
+   "C": "did the engineer identify",
+   "D": "the engineer identified",
+   "E": "the engineer would identify"
+  },
+  "answer": "C",
+  "explanation": "Inversion Fronted only after triggers auxiliary-subject inversion with did for this past event.",
+  "points": 3
+ },
+ {
+  "id": "english-82",
+  "number": 82,
+  "question": "If I had accepted that scholarship, I ___ abroad at this very moment instead of working here.",
+  "options": {
+   "A": "studied",
+   "B": "would be studying",
+   "C": "had studied",
+   "D": "will be studying",
+   "E": "would have studied"
+  },
+  "answer": "B",
+  "explanation": "Mixed conditionals A different past decision has an imagined present consequence, expressed with would be studying.",
+  "points": 3
+ },
+ {
+  "id": "english-83",
+  "number": 83,
+  "question": "Choose the form expressing criticism of a missed past action: You ___ me about the cancellation; I travelled there for nothing.",
+  "options": {
+   "A": "must have told",
+   "B": "should tell",
+   "C": "ought to tell",
+   "D": "needn ' t have told",
+   "E": "should have told"
+  },
+  "answer": "E",
+  "explanation": "Modal criticism Should have told criticises a past failure to give information; must have told is a deduction and needn ' t have told says the information was given unnecessarily.",
+  "points": 3
+ },
+ {
+  "id": "english-84",
+  "number": 84,
+  "question": "The missing documents are believed ___ during last week ' s move.",
+  "options": {
+   "A": "to have been destroyed",
+   "B": "to have been destroying",
+   "C": "to have destroyed",
+   "D": "to destroy",
+   "E": "to be destroying"
+  },
+  "answer": "A",
+  "explanation": "Perfect infinitives A passive event preceding the present belief takes to have been destroyed; the other forms give the documents an active role.",
+  "points": 3
+ },
+ {
+  "id": "english-85",
+  "number": 85,
+  "question": "Use the mandative subjunctive: The regulations require that every applicant ___ proof of identity.",
+  "options": {
+   "A": "submitted",
+   "B": "has submitted",
+   "C": "submits",
+   "D": "submit",
+   "E": "will submit"
+  },
+  "answer": "D",
+  "explanation": "Subjunctive The mandative subjunctive uses the base form submit regardless of the singular subject.",
+  "points": 3
+ },
+ {
+  "id": "english-86",
+  "number": 86,
+  "question": "___ in plain language, the notice was easy to understand.",
+  "options": {
+   "A": "Written",
+   "B": "To write",
+   "C": "Having written",
+   "D": "Having been writing",
+   "E": "Writing"
+  },
+  "answer": "A",
+  "explanation": "Reduced clauses The notice receives the writing; the active alternatives would incorrectly make it the writer.",
+  "points": 3
+ },
+ {
+  "id": "english-87",
+  "number": 87,
+  "question": "I stopped to check the map. Which statement preserves the meaning?",
+  "options": {
+   "A": "I regretted having checked the map.",
+   "B": "I interrupted my journey in order to check the map.",
+   "C": "I checked the map without interrupting anything.",
+   "D": "I no longer checked maps.",
+   "E": "I prevented someone else from checking the map."
+  },
+  "answer": "B",
+  "explanation": "Meaning distinctions Stop to do expresses a pause for a purpose, unlike stop doing.",
+  "points": 3
+ },
+ {
+  "id": "english-88",
+  "number": 88,
+  "question": "___ difficult the task may be, we must attempt it.",
+  "options": {
+   "A": "No matter",
+   "B": "However",
+   "C": "Despite",
+   "D": "Even though",
+   "E": "Whatever"
+  },
+  "answer": "B",
+  "explanation": "Concessive clauses However directly precedes an adjective in this pattern; no matter would require how.",
+  "points": 3
+ },
+ {
+  "id": "english-89",
+  "number": 89,
+  "question": "Choose the sentence with correct subject-verb agreement.",
+  "options": {
+   "A": "The quality of these recordings have improved.",
+   "B": "The quality of these recordings seem better.",
+   "C": "The quality of these recordings were improving.",
+   "D": "The quality of these recordings are improving.",
+   "E": "The quality of these recordings has improved."
+  },
+  "answer": "E",
+  "explanation": "Editing for agreement The singular head quality controls the verb, regardless of the nearer plural noun recordings.",
+  "points": 3
+ },
+ {
+  "id": "english-90",
+  "number": 90,
+  "question": "You may enter only if you have a pass. Which conclusion follows?",
+  "options": {
+   "A": "A pass is unnecessary if you arrive early.",
+   "B": "Permission to enter guarantees that the pass is free.",
+   "C": "Having a pass is necessary for permission to enter.",
+   "D": "Everyone with a pass must enter.",
+   "E": "Anyone without a pass may enter."
+  },
+  "answer": "C",
+  "explanation": "Logical equivalence Only if makes possessing a pass a necessary condition, not a command to enter.",
+  "points": 3
+ },
+ {
+  "id": "english-91",
+  "number": 91,
+  "question": "What is the archivist ' s main objection to the newspaper ' s claim?",
+  "options": {
+   "A": "A favourable demonstration does not establish success across the collection.",
+   "B": "The demonstration contained no correctly recognised words.",
+   "C": "All regional spellings are mistakes that must be deleted.",
+   "D": "Handwritten letters should never be made searchable.",
+   "E": "Newspapers cannot report on archives."
+  },
+  "answer": "A",
+  "explanation": "Reading: evaluation The selected clear letter does not represent the harder material.",
+  "points": 3
+ },
+ {
+  "id": "english-92",
+  "number": 92,
+  "question": "Which detail most directly suggests selection bias in the demonstration?",
+  "options": {
+   "A": "The archive had many visitors.",
+   "B": "The letter came from the nineteenth century.",
+   "C": "The writer originally expected someone to read the letter.",
+   "D": "The demonstration used a computer.",
+   "E": "The letter was chosen for its unusually clear handwriting."
+  },
+  "answer": "E",
+  "explanation": "Reading: evidence Selecting an unusually easy example can overstate general performance.",
+  "points": 3
+ },
+ {
+  "id": "english-93",
+  "number": 93,
+  "question": "What limitation remains even if every word is transcribed correctly?",
+  "options": {
+   "A": "The machine must invent regional spellings.",
+   "B": "Every letter loses its original date.",
+   "C": "The newspaper must stop publishing.",
+   "D": "Some references still need historical explanation.",
+   "E": "The words cannot ever be searched."
+  },
+  "answer": "D",
+  "explanation": "Reading: distinction Recognising words does not explain references known to the writer.",
+  "points": 3
+ },
+ {
+  "id": "english-94",
+  "number": 94,
+  "question": "Which description best captures the archivist ' s attitude?",
+  "options": {
+   "A": "Certain the demonstration proves universal accuracy",
+   "B": "Supportive, with conditions for responsible use",
+   "C": "Completely opposed to all software",
+   "D": "Indifferent to the quality of transcripts",
+   "E": "Convinced that human checking is pointless"
+  },
+  "answer": "B",
+  "explanation": "Reading: stance She welcomes the tool if output is checked and uncertainty is shown.",
+  "points": 3
+ },
+ {
+  "id": "english-95",
+  "number": 95,
+  "question": "Why could visible uncertainty make the archive more useful?",
+  "options": {
+   "A": "It makes all letters equally easy to read.",
+   "B": "It removes the need for historical knowledge.",
+   "C": "It guarantees that no human will disagree.",
+   "D": "It proves every doubtful word is wrong.",
+   "E": "It helps readers judge which readings may need checking."
+  },
+  "answer": "E",
+  "explanation": "Reading: inference Flagging uncertainty lets readers assess and verify doubtful readings.",
+  "points": 3
+ },
+ {
+  "id": "english-96",
+  "number": 96,
+  "question": "The report stopped short of recommending closure. This means it ___.",
+  "options": {
+   "A": "did not go as far as recommending closure",
+   "B": "was physically too short to contain a recommendation",
+   "C": "proved that closure was legally impossible",
+   "D": "withdrew a closure recommendation it had already made",
+   "E": "recommended immediate closure without qualification"
+  },
+  "answer": "A",
+  "explanation": "Collocation and meaning Stop short of doing something means avoid going that far.",
+  "points": 3
+ },
+ {
+  "id": "english-97",
+  "number": 97,
+  "question": "Which sentence most appropriately reports limited evidence from a small trial?",
+  "options": {
+   "A": "The findings suggest a possible benefit, but a larger trial is needed.",
+   "B": "Every alternative explanation has been eliminated.",
+   "C": "There is absolutely no chance the result will change.",
+   "D": "The trial proves the method works for everyone.",
+   "E": "The method is guaranteed to succeed everywhere."
+  },
+  "answer": "A",
+  "explanation": "Register and hedging The wording matches limited evidence and acknowledges uncertainty.",
+  "points": 3
+ },
+ {
+  "id": "english-98",
+  "number": 98,
+  "question": "Although the witness remembered the room, her account of the exact time was ___. She admitted she could not be sure.",
+  "options": {
+   "A": "tentative",
+   "B": "unanimous",
+   "C": "identical",
+   "D": "compulsory",
+   "E": "irreversible"
+  },
+  "answer": "A",
+  "explanation": "Lexical precision Tentative means uncertain or provisional, matching her lack of certainty.",
+  "points": 3
+ },
+ {
+  "id": "english-99",
+  "number": 99,
+  "question": "The fee was reduced, which encouraged more applications. What does ' which ' refer to?",
+  "options": {
+   "A": "The fact that the fee was reduced",
+   "B": "The fee being increased",
+   "C": "The applications being rejected",
+   "D": "The office collecting the fee",
+   "E": "The applicants ' names"
+  },
+  "answer": "A",
+  "explanation": "Cohesion and reference The non-defining which clause comments on the preceding event.",
+  "points": 3
+ },
+ {
+  "id": "english-100",
+  "number": 100,
+  "question": "A writer claims that library visits rose because opening hours increased. Which fact most weakens that causal claim?",
+  "options": {
+   "A": "The new hours were announced publicly.",
+   "B": "The library had an entrance door.",
+   "C": "A free examination course began at the library in the same month.",
+   "D": "The library recorded visit numbers.",
+   "E": "Some visitors borrowed books."
+  },
+  "answer": "C",
+  "explanation": "Argument evaluation A simultaneous course offers another plausible cause of the increase.",
+  "points": 3
+ }
+]

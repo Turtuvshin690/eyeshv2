@@ -1,0 +1,42 @@
+{
+  "biology": {
+    "count": 100,
+    "points": 190
+  },
+  "chemistry": {
+    "count": 100,
+    "points": 190
+  },
+  "english": {
+    "count": 100,
+    "points": 190
+  },
+  "geography": {
+    "count": 100,
+    "points": 190
+  },
+  "history": {
+    "count": 100,
+    "points": 190
+  },
+  "math": {
+    "count": 100,
+    "points": 190
+  },
+  "mongolian": {
+    "count": 100,
+    "points": 190
+  },
+  "physics": {
+    "count": 100,
+    "points": 190
+  },
+  "russian": {
+    "count": 100,
+    "points": 190
+  },
+  "social-studies": {
+    "count": 100,
+    "points": 190
+  }
+}

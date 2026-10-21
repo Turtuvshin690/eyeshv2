@@ -4,9 +4,9 @@ create table if not exists public.attempts (
   user_id uuid not null references auth.users (id) on delete cascade,
   subject text not null,
   label text,
-  score int not null,
-  total int not null,
-  answered int not null,
+  score int not null,       -- points earned
+  total int not null,       -- points available
+  answered int not null,    -- questions answered
   mode text,
   created_at timestamptz not null default now()
 );
