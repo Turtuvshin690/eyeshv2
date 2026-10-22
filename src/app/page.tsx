@@ -51,7 +51,7 @@ export default function HomePage() {
             style={{ '--i': i, '--c': s.hue } as CSSProperties}
           >
             <span className="flex items-start justify-between gap-2">
-              <span className="icon-tile grid h-11 w-11 place-items-center">
+              <span className="icon-tile grid h-12 w-12 place-items-center">
                 <SubjectIcon subject={s.key} />
               </span>
               <span className="go-chip pt-1" aria-hidden="true">

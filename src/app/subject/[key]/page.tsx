@@ -33,7 +33,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
             className="icon-tile grid h-14 w-14 shrink-0 place-items-center rounded-2xl"
             style={{ '--c': subject.hue } as CSSProperties}
           >
-            <SubjectIcon subject={subject.key} size={30} />
+            <SubjectIcon subject={subject.key} size={32} />
           </span>
           <div>
             <p className="label">Хичээл</p>

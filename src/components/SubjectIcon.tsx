@@ -1,6 +1,6 @@
 import { ICONS, type SubjectKey } from '@/lib/subjects';
 
-export default function SubjectIcon({ subject, size = 24 }: { subject: SubjectKey; size?: number }) {
+export default function SubjectIcon({ subject, size = 26 }: { subject: SubjectKey; size?: number }) {
   return (
     <svg
       width={size}
