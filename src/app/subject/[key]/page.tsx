@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { CSSProperties } from 'react';
 import SubjectIcon from '@/components/SubjectIcon';
+import SubjectQuestionList from '@/components/SubjectQuestionList';
+import AuthGate from '@/components/AuthGate';
 import { SUBJECT_KEYS, getSubject } from '@/lib/subjects';
 import { loadSubjectQuestions } from '@/lib/questions';
 import { totalPoints } from '@/lib/quiz';
@@ -22,7 +24,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
   return (
     <div className="fade-in max-w-3xl">
       <div className="mb-8 flex items-center justify-between gap-3">
-        <Link href="/" className="btn btn-ghost btn-sm">
+        <Link href="/app" className="btn btn-ghost btn-sm">
           ← Буцах
         </Link>
       </div>
@@ -43,38 +45,19 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
             </p>
           </div>
         </div>
-        <Link href={`/quiz/${subject.key}`} className="btn btn-primary">
-          Эхнээс эхлэх →
-        </Link>
-      </div>
-
-      <div className="mb-3 mt-8 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="h-section">Бүх асуулт</h2>
-        <span className="text-[13px] font-semibold text-muted">Асуулт дарж шууд эхэлнэ</span>
-      </div>
-
-      <div className="card divide-y divide-line overflow-hidden">
-        {questions.map((q, i) => (
-          <Link
-            key={q.id}
-            href={`/quiz/${subject.key}?q=${i + 1}`}
-            className="qrow flex w-full items-start gap-4 px-5 py-4 text-left"
-          >
-            <span className="qnum w-7 shrink-0 pt-px font-display text-[12px] font-bold">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span className="line-clamp-2 flex-1 text-[14px] leading-relaxed">{q.question}</span>
-            {q.figure && (
-              <span className="shrink-0 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-bold text-muted">
-                Зурагтай
-              </span>
-            )}
-            <span className="shrink-0 pt-px text-muted" aria-hidden="true">
-              →
-            </span>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/quiz/${subject.key}`} className="btn btn-primary">
+            Эхнээс эхлэх →
           </Link>
-        ))}
+          <Link href={`/mock/${subject.key}`} className="btn btn-ghost">
+            Сорил өгөх →
+          </Link>
+        </div>
       </div>
+
+      <AuthGate>
+        <SubjectQuestionList subjectKey={subject.key} questions={questions} />
+      </AuthGate>
     </div>
   );
 }

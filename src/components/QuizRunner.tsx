@@ -6,18 +6,30 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import ResultPanel from './ResultPanel';
 import { LETTERS, loadSubjectQuestions, type Letter } from '@/lib/questions';
 import { answeredCount, createQuiz, quizReducer, scoreOf, totalPoints, verdict } from '@/lib/quiz';
+import { buildMockTest } from '@/lib/mock';
 import type { Subject } from '@/lib/subjects';
 import { useAuth } from '@/lib/useAuth';
 import { getSupabase } from '@/lib/supabase';
 
-export default function QuizRunner({ subject }: { subject: Subject }) {
+export default function QuizRunner({ subject, mode = 'practice' }: { subject: Subject; mode?: 'practice' | 'mock' }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const user = useAuth();
+  const sb = getSupabase();
+  if (sb && !user) {
+    return (
+      <div className="card px-6 py-10 text-center">
+        <p className="text-[15px] font-bold">Асуулт хийхийн тулд нэвтэрнэ үү.</p>
+      </div>
+    );
+  }
 
   const [state, dispatch] = useReducer(quizReducer, undefined, () => createQuiz([], 0));
   const [hint, setHint] = useState(false);
   const [savedText, setSavedText] = useState('');
+  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [timeLeft, setTimeLeft] = useState<number | null>(null);
+  const [expired, setExpired] = useState(false);
   const savedRef = useRef(false);
 
   // ?q=N opens the quiz at question N (read once, on first render).
@@ -30,12 +42,29 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
   useEffect(() => {
     let alive = true;
     loadSubjectQuestions(subject.key).then((list) => {
-      if (alive) dispatch({ type: 'load', list, startIndex: startIndex.current ?? 0 });
+      if (!alive) return;
+      const finalList = mode === 'mock' ? buildMockTest(subject.key, list) : list;
+      dispatch({ type: 'load', list: finalList, startIndex: startIndex.current ?? 0 });
+      if (mode === 'mock') setTimeLeft(60 * 60);
     });
     return () => {
       alive = false;
     };
   }, [subject.key]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('bookmarks');
+      if (raw) setBookmarks(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (timeLeft === null || expired) return;
+    if (timeLeft <= 0) { setExpired(true); return; }
+    const id = setInterval(() => setTimeLeft((t) => (t !== null ? t - 1 : t)), 1000);
+    return () => clearInterval(id);
+  }, [timeLeft, expired]);
 
   const list = state.list;
   const q = list[state.idx];
@@ -56,6 +85,15 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
   function select(letter: Letter) {
     setHint(false);
     dispatch({ type: 'select', letter });
+  }
+
+  function toggleBookmark() {
+    if (!q) return;
+    setBookmarks((prev) => {
+      const next = prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id];
+      try { localStorage.setItem('bookmarks', JSON.stringify(next)); } catch {}
+      return next;
+    });
   }
 
   useEffect(() => {
@@ -101,6 +139,7 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
         score: correct,
         total: maxPoints,
         answered,
+        mode,
       })
       .then(({ error }) => {
         if (error) {
@@ -110,10 +149,27 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
         }
         setSavedText('Түүхэнд хадгалагдлаа.');
       });
-  }, [state.finished, user?.id]);
+  }, [state.finished, user?.id, mode]);
 
   if (!list.length) {
     return <p className="text-[13px] text-muted">Асуултуудыг ачаалж байна…</p>;
+  }
+
+  if (expired) {
+    return (
+      <ResultPanel
+        score={correct}
+        maxPoints={maxPoints}
+        answered={answered}
+        count={total}
+        label={subject.label}
+        message="Хугацаа дууслаа."
+        savedText={savedText}
+        mode={mode}
+        onRetry={() => { setExpired(false); setTimeLeft(mode === 'mock' ? 60 * 60 : null); savedRef.current = false; dispatch({ type: 'reset' }); }}
+        onHome={() => router.push('/app')}
+      />
+    );
   }
 
   if (state.finished) {
@@ -126,11 +182,12 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
         label={subject.label}
         message={verdict(maxPoints ? Math.round((correct / maxPoints) * 100) : 0)}
         savedText={savedText}
+        mode={mode}
         onRetry={() => {
           savedRef.current = false;
           dispatch({ type: 'reset' });
         }}
-        onHome={() => router.push('/')}
+        onHome={() => router.push('/app')}
       />
     );
   }
@@ -170,6 +227,14 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
           <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
             {q.points} оноо
           </span>
+          {timeLeft !== null && (
+            <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
+              {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+            </span>
+          )}
+          <button type="button" onClick={toggleBookmark} className="text-[16px]" aria-label="Bookmark">
+            {bookmarks.includes(q.id) ? '★' : '☆'}
+          </button>
           <span className="h-px flex-1 bg-line" />
           <span className="hidden text-[11px] font-semibold text-muted sm:block">A–E · Enter</span>
         </div>
@@ -179,7 +244,7 @@ export default function QuizRunner({ subject }: { subject: Subject }) {
         </h2>
 
         {q.figure && (
-          <div className="mb-6 overflow-hidden rounded-xl border border-line bg-white p-2">
+          <div className="mx-auto mb-6 max-w-[460px] overflow-hidden rounded-xl border border-line bg-white p-2">
             <img src={q.figure} alt="" className="h-auto w-full" loading="lazy" decoding="async" />
           </div>
         )}

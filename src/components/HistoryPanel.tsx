@@ -18,7 +18,7 @@ export default function HistoryPanel() {
     if (!sb) return;
     let alive = true;
     sb.from('attempts')
-      .select('subject,label,score,total,answered,created_at')
+      .select('subject,label,score,total,answered,mode,created_at')
       .eq('user_id', uid)
       .order('created_at', { ascending: false })
       .limit(10)
@@ -52,7 +52,10 @@ export default function HistoryPanel() {
           items.map((a, i) => (
             <div key={a.created_at + i} className="card flex items-center justify-between gap-3 px-4 py-3">
               <div className="min-w-0">
-                <div className="truncate text-[14px] font-bold">{a.label || a.subject}</div>
+                <div className="truncate text-[14px] font-bold">
+                  {a.label || a.subject}
+                  {a.mode === 'mock' && <span className="ml-2 rounded-full border border-line px-1.5 py-0.5 text-[10px] font-bold text-muted">Сорил</span>}
+                </div>
                 <div className="mt-0.5 text-[12px] font-semibold text-muted">
                   {new Date(a.created_at).toLocaleString()}
                 </div>

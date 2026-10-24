@@ -5,7 +5,7 @@ export default function SubjectIcon({ subject, size = 26 }: { subject: SubjectKe
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={2}

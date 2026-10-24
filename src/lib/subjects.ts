@@ -37,31 +37,14 @@ const BY_KEY = new Map(SUBJECTS.map((s) => [s.key, s]));
 export const getSubject = (key: string): Subject | undefined => BY_KEY.get(key as SubjectKey);
 
 export const ICONS: Record<SubjectKey, string> = {
-  biology: `<path d="M12 4.5c0 5.5 8 5.5 8 11s-8 5.5-8 11"/>
-      <path d="M20 4.5c0 5.5-8 5.5-8 11s8 5.5 8 11"/>
-      <path d="M13.4 8.2h5.2M12 12.6h8M12 19.4h8M13.4 23.8h5.2"/>`,
-  chemistry: `<path d="M12.6 4.5h6.8M14.2 4.5v8.3L7.4 24.1A2.4 2.4 0 0 0 9.5 27.5h13A2.4 2.4 0 0 0 24.6 24.1L17.8 12.8V4.5"/>
-      <path d="M10.4 19.5h11.2l2.9 4.6a2.4 2.4 0 0 1-2.1 3.4h-13a2.4 2.4 0 0 1-2.1-3.4Z" fill="currentColor" fill-opacity=".2" stroke="none"/>
-      <circle cx="14" cy="23.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.4" cy="22.2" r=".8" fill="currentColor" stroke="none"/>`,
-  english: `<path d="M5.5 6.5h21v14.6h-11l-6.4 5.2v-5.2H5.5Z" fill="currentColor" fill-opacity=".14"/>
-      <path d="M12.2 17.4 16 8.6l3.8 8.8M13.7 14.3h4.6"/>`,
-  geography: `<circle cx="16" cy="16" r="11"/><path d="M5 16h22"/><path d="M16 5c4.6 4.4 4.6 17.6 0 22M16 5c-4.6 4.4-4.6 17.6 0 22"/>
-      <path d="M10.8 8.2c2.5-.9 4.9.1 5.7 2.2.8 2.1-.3 4.2-2.2 4.9-1.9.7-3.8-.2-4.6-2.1-.7-1.8-.2-3.7 1.1-5Z" fill="currentColor" fill-opacity=".3" stroke="none"/>`,
-  history: `<path d="M4.5 27.5h23"/><path d="M9 27.5v-7.4c0-4 3-7.2 7-7.2s7 3.2 7 7.2v7.4"/>
-      <path d="M6.6 20.2 16 11.5l9.4 8.7"/>
-      <path d="M13.2 27.5v-5.2h5.6v5.2" fill="currentColor" fill-opacity=".16"/>
-      <circle cx="16" cy="11.1" r="1.3" fill="currentColor" fill-opacity=".5"/>`,
-  math: `<circle cx="16" cy="6.4" r="2.1"/>
-      <path d="M14.8 7.9 9.4 26.2M17.2 7.9l5.4 18.3"/>
-      <path d="M10.1 22.2a9.6 9.6 0 0 0 11.8 0"/>`,
-  mongolian: `<path d="M16 3.2c3.2 4.3 4 6.9 2.4 9.1-1.2 1.7-3.7 1.6-4.8-.1-1.4-2.4-.6-4.8 2.4-9Z" fill="currentColor" fill-opacity=".22"/>
-      <path d="M9.8 15.4a6.2 6.2 0 0 0 12.4 0c-1.4 6.6-3.4 10.4-6.2 10.4s-4.8-3.8-6.2-10.4Z" fill="currentColor" fill-opacity=".22"/>`,
-  physics: `<circle cx="16" cy="16" r="2.6" fill="currentColor" fill-opacity=".35"/>
-      <ellipse cx="16" cy="16" rx="11.4" ry="4.6"/><ellipse cx="16" cy="16" rx="11.4" ry="4.6" transform="rotate(60 16 16)"/>
-      <ellipse cx="16" cy="16" rx="11.4" ry="4.6" transform="rotate(120 16 16)"/>
-      <circle cx="24.5" cy="10.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.9" cy="13.1" r="1.1" fill="currentColor" stroke="none"/>`,
-  russian: `<path d="M16 9.6c-2.9-2-6-2.6-9.4-2.6v14.6c3.4 0 6.5.6 9.4 2.4 2.9-1.8 6-2.4 9.4-2.4V7c-3.4 0-6.5.6-9.4 2.6Z" fill="currentColor" fill-opacity=".14"/>
-      <path d="M16 9.6v14.4"/><path d="M19.6 11.8v6.6l2.2-1.5 2.2 1.5v-6.6"/>`,
-  'social-studies': `<circle cx="11" cy="11.6" r="3.3"/><path d="M4.6 25.4c0-3.6 2.9-6.5 6.4-6.5s6.4 2.9 6.4 6.5"/>
-      <circle cx="22.4" cy="13.4" r="2.6" fill="currentColor" fill-opacity=".22"/><path d="M18.6 25.4c0-2.9 1.7-5.1 3.8-5.1s3.8 2.2 3.8 5.1"/>`,
+  biology: `<path d="m10 16 1.5 1.5" /><path d="m14 8-1.5-1.5" /><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /><path d="m16.5 10.5 1 1" /><path d="m17 6-2.891-2.891" /><path d="M2 15c6.667-6 13.333 0 20-6" /><path d="m20 9 .891.891" /><path d="M3.109 14.109 4 15" /><path d="m6.5 12.5 1 1" /><path d="m7 18 2.891 2.891" /><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" />`,
+  chemistry: `<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" />`,
+  english: `<path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />`,
+  geography: `<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />`,
+  history: `<path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" />`,
+  math: `<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" />`,
+  mongolian: `<path d="M15 12h-5" /><path d="M15 8h-5" /><path d="M19 17V5a2 2 0 0 0-2-2H4" /><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />`,
+  physics: `<circle cx="12" cy="12" r="1" /><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z" /><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z" />`,
+  russian: `<path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />`,
+  'social-studies': `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />`,
 };

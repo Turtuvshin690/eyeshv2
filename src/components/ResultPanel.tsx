@@ -13,6 +13,7 @@ export default function ResultPanel({
   label,
   message,
   savedText,
+  mode = 'practice',
   onRetry,
   onHome,
 }: {
@@ -23,6 +24,7 @@ export default function ResultPanel({
   label: string;
   message: string;
   savedText: string;
+  mode?: 'practice' | 'mock';
   onRetry: () => void;
   onHome: () => void;
 }) {
@@ -72,7 +74,7 @@ export default function ResultPanel({
         </div>
 
         <p className="label">Оноо</p>
-        <h2 className="h-section mt-2">Дасгал дууслаа</h2>
+        <h2 className="h-section mt-2">{mode === 'mock' ? 'Сорил дууслаа' : 'Дасгал дууслаа'}</h2>
         <p className="mt-3 text-[15px] text-muted">{message}</p>
         <p className="mt-1 text-[13px] text-muted">
           {label} · {answered}/{count} асуултад хариулсан

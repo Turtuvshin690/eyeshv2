@@ -18,5 +18,6 @@ export type Attempt = {
   score: number;
   total: number;
   answered: number;
+  mode: string | null;
   created_at: string;
 };
