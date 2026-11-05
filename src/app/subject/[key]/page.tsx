@@ -46,7 +46,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link href={`/quiz/${subject.key}`} className="btn btn-primary">
+          <Link href={`/quiz/${subject.key}?q=1`} className="btn btn-primary">
             Эхнээс эхлэх →
           </Link>
           <Link href={`/mock/${subject.key}`} className="btn btn-ghost">

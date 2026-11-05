@@ -1,51 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img" aria-label="Тасархай орчны хэсгүүдийг ногоон зурвасаар холбох">
-  <style>
-    text { font-family: system-ui, 'Segoe UI', sans-serif; }
-    .ink { fill: #1b1916; }
-    .mut { fill: #6b6357; }
-    .lbl { font-size: 15px; font-weight: 700; }
-    .sm { font-size: 13px; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Амьдрах орчны хэсгүүд ба ногоон зурвас</title><desc id="desc">Амьдрах орчны хоёр тусгаарлагдсан хэсэг дундаа ногоон зурвасаар холбогджээ.</desc>
+<style>text{font-family:'Segoe UI',Arial,sans-serif;font-size:20px;fill:#25332e}.small{font-size:18px;fill:#64736c}.label{font-weight:600}.grid{stroke:#e4eae6;stroke-width:1}.axis{stroke:#64736c;stroke-width:1.5}.guide{stroke:#a7b4ac;stroke-width:1.5;stroke-dasharray:5 5}</style>
+<rect width="640" height="360" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="#64736c"/></marker></defs>
 
-  <!-- left habitat patch -->
-  <g>
-    <rect x="28" y="52" width="210" height="180" rx="18" fill="#EAF4EC" stroke="#2C8C5E" stroke-width="2"/>
-    <g fill="#2C8C5E">
-      <path d="M78 150 l22 -44 l22 44 z"/><rect x="97" y="148" width="6" height="12" fill="#2C8C5E"/>
-      <path d="M132 156 l26 -52 l26 52 z"/><rect x="155" y="154" width="6" height="14" fill="#2C8C5E"/>
-      <path d="M186 152 l18 -36 l18 36 z"/><rect x="201" y="150" width="6" height="12" fill="#2C8C5E"/>
-    </g>
-    <text class="mut sm" x="133" y="196" text-anchor="middle">Ойн уур</text>
-    <text class="mut sm" x="133" y="214" text-anchor="middle">1-р умар хөрөн</text>
-  </g>
+<rect x="55" y="83" width="190" height="190" rx="40" fill="#e6f1e8" stroke="#8dbb9c" stroke-width="2"/>
+<rect x="395" y="83" width="190" height="190" rx="40" fill="#e6f1e8" stroke="#8dbb9c" stroke-width="2"/>
+<path d="M244 157C288 157 304 188 345 188H396V222H345C299 222 280 191 244 191Z" fill="#b5d6af"/>
+<path d="M103 114l-17 30h34Z" fill="#27835d"/><path d="M103 145v12" stroke="#27835d" stroke-width="5"/><path d="M155 94l-17 30h34Z" fill="#27835d"/><path d="M155 125v12" stroke="#27835d" stroke-width="5"/><path d="M197 128l-17 30h34Z" fill="#27835d"/><path d="M197 159v12" stroke="#27835d" stroke-width="5"/><path d="M441 109l-17 30h34Z" fill="#27835d"/><path d="M441 140v12" stroke="#27835d" stroke-width="5"/><path d="M493 95l-17 30h34Z" fill="#27835d"/><path d="M493 126v12" stroke="#27835d" stroke-width="5"/><path d="M539 126l-17 30h34Z" fill="#27835d"/><path d="M539 157v12" stroke="#27835d" stroke-width="5"/>
+<text x="150" y="221" text-anchor="middle" class="label">Орчин 1</text><text x="490" y="221" text-anchor="middle" class="label">Орчин 2</text>
+<text x="320" y="51" text-anchor="middle" class="label">Ногоон зурвас</text>
+<line x1="320" y1="64" x2="320" y2="177" class="guide"/>
 
-  <!-- right habitat patch -->
-  <g>
-    <rect x="402" y="52" width="210" height="180" rx="18" fill="#EAF4EC" stroke="#2C8C5E" stroke-width="2"/>
-    <g fill="#2C8C5E">
-      <path d="M452 156 l22 -44 l22 44 z"/><rect x="471" y="154" width="6" height="12" fill="#2C8C5E"/>
-      <path d="M506 150 l26 -52 l26 52 z"/><rect x="529" y="148" width="6" height="14" fill="#2C8C5E"/>
-      <path d="M560 154 l18 -36 l18 36 z"/><rect x="575" y="152" width="6" height="12" fill="#2C8C5E"/>
-    </g>
-    <text class="mut sm" x="507" y="196" text-anchor="middle">Ойн уур</text>
-    <text class="mut sm" x="507" y="214" text-anchor="middle">2-р умар хөрөн</text>
-  </g>
-
-  <!-- green corridor arrows between the patches -->
-  <g stroke="#2C8C5E" stroke-width="5" fill="none" stroke-linecap="round">
-    <path d="M244 92 C 292 92 320 106 396 106" marker-end="url(#ah)"/>
-    <path d="M244 142 C 292 142 320 156 396 156" marker-end="url(#ah)"/>
-    <path d="M244 192 C 292 192 320 206 396 206" marker-end="url(#ah)"/>
-  </g>
-  <defs>
-    <marker id="ah" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
-      <path d="M0 0 L6 3.5 L0 7 Z" fill="#2C8C5E"/>
-    </marker>
-  </defs>
-
-  <text class="mut sm" x="320" y="246" text-anchor="middle">амьтны шилжилт</text>
-
-  <text class="ink lbl" x="320" y="278" text-anchor="middle">Ногоон зурвас = холбоо</text>
-  <text class="mut sm" x="320" y="302" text-anchor="middle">Амьтны шилжилт ба генийн урсгал хоёр уурмын хооронд</text>
-  <text class="mut sm" x="320" y="322" text-anchor="middle">саадтай хэсэгт холбогдохгүй бол бодгал, ген солилцоо тасарна</text>
 </svg>

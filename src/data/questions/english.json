@@ -12,7 +12,8 @@
   },
   "answer": "A",
   "explanation": "Countable nouns Chairs are countable plural; a few means a small number.",
-  "points": 1
+  "points": 1,
+  "topic": "Countable nouns"
  },
  {
   "id": "english-2",
@@ -27,7 +28,8 @@
   },
   "answer": "D",
   "explanation": "Articles Umbrella begins with a vowel sound and is singular countable.",
-  "points": 1
+  "points": 1,
+  "topic": "Articles"
  },
  {
   "id": "english-3",
@@ -42,7 +44,8 @@
   },
   "answer": "B",
   "explanation": "Present simple A singular third-person subject takes has in the present simple.",
-  "points": 1
+  "points": 1,
+  "topic": "Present simple"
  },
  {
   "id": "english-4",
@@ -57,7 +60,8 @@
   },
   "answer": "E",
   "explanation": "Present continuous Now identifies an action in progress; students requires are.",
-  "points": 1
+  "points": 1,
+  "topic": "Present continuous"
  },
  {
   "id": "english-5",
@@ -72,7 +76,8 @@
   },
   "answer": "E",
   "explanation": "Past simple Last Saturday requires a completed past form.",
-  "points": 1
+  "points": 1,
+  "topic": "Past simple"
  },
  {
   "id": "english-6",
@@ -87,7 +92,8 @@
   },
   "answer": "E",
   "explanation": "Prepositions of time On is used with a named day and its morning.",
-  "points": 1
+  "points": 1,
+  "topic": "Prepositions of time"
  },
  {
   "id": "english-7",
@@ -102,7 +108,8 @@
   },
   "answer": "D",
   "explanation": "Pronouns An object pronoun follows the preposition to.",
-  "points": 1
+  "points": 1,
+  "topic": "Pronouns"
  },
  {
   "id": "english-8",
@@ -117,7 +124,8 @@
   },
   "answer": "D",
   "explanation": "Comparison Than introduces a comparison, and wider is the comparative of wide.",
-  "points": 1
+  "points": 1,
+  "topic": "Comparison"
  },
  {
   "id": "english-9",
@@ -132,7 +140,8 @@
   },
   "answer": "C",
   "explanation": "Adverbs An adverb modifies explained.",
-  "points": 1
+  "points": 1,
+  "topic": "Adverbs"
  },
  {
   "id": "english-10",
@@ -147,7 +156,8 @@
   },
   "answer": "D",
   "explanation": "Possession Mine is the possessive pronoun used without a following noun.",
-  "points": 1
+  "points": 1,
+  "topic": "Possession"
  },
  {
   "id": "english-11",
@@ -162,7 +172,8 @@
   },
   "answer": "B",
   "explanation": "Modal obligation Must expresses an obligation required by law.",
-  "points": 1
+  "points": 1,
+  "topic": "Modal obligation"
  },
  {
   "id": "english-12",
@@ -177,7 +188,8 @@
   },
   "answer": "D",
   "explanation": "Question formation The answer gives a time, so the question word is when.",
-  "points": 1
+  "points": 1,
+  "topic": "Question formation"
  },
  {
   "id": "english-13",
@@ -192,7 +204,8 @@
   },
   "answer": "D",
   "explanation": "There is and there are A plural complement requires there are.",
-  "points": 1
+  "points": 1,
+  "topic": "There is and there are"
  },
  {
   "id": "english-14",
@@ -207,7 +220,8 @@
   },
   "answer": "C",
   "explanation": "Infinitive of purpose To plus infinitive expresses the purpose of stopping.",
-  "points": 1
+  "points": 1,
+  "topic": "Infinitive of purpose"
  },
  {
   "id": "english-15",
@@ -222,7 +236,8 @@
   },
   "answer": "C",
   "explanation": "Gerunds Enjoy takes a gerund as its complement.",
-  "points": 1
+  "points": 1,
+  "topic": "Gerunds"
  },
  {
   "id": "english-16",
@@ -237,7 +252,8 @@
   },
   "answer": "E",
   "explanation": "Everyday vocabulary A librarian works with library books and readers.",
-  "points": 1
+  "points": 1,
+  "topic": "Everyday vocabulary"
  },
  {
   "id": "english-17",
@@ -252,7 +268,8 @@
   },
   "answer": "B",
   "explanation": "Word families The suffix -less forms the adjective meaning without care.",
-  "points": 1
+  "points": 1,
+  "topic": "Word families"
  },
  {
   "id": "english-18",
@@ -267,7 +284,8 @@
   },
   "answer": "E",
   "explanation": "Collocations Pay attention is the conventional verb-noun combination.",
-  "points": 1
+  "points": 1,
+  "topic": "Collocations"
  },
  {
   "id": "english-19",
@@ -282,7 +300,8 @@
   },
   "answer": "E",
   "explanation": "Travel vocabulary A concert ticket gives admission and often a seat number.",
-  "points": 1
+  "points": 1,
+  "topic": "Travel vocabulary"
  },
  {
   "id": "english-20",
@@ -297,7 +316,8 @@
   },
   "answer": "A",
   "explanation": "Phrasal verbs Turn off means stop a device from operating.",
-  "points": 1
+  "points": 1,
+  "topic": "Phrasal verbs"
  },
  {
   "id": "english-21",
@@ -312,7 +332,8 @@
   },
   "answer": "B",
   "explanation": "Functional language Could I ... please is a polite request for permission.",
-  "points": 1
+  "points": 1,
+  "topic": "Functional language"
  },
  {
   "id": "english-22",
@@ -327,7 +348,8 @@
   },
   "answer": "E",
   "explanation": "Functional language You ' re welcome conventionally responds to thanks.",
-  "points": 1
+  "points": 1,
+  "topic": "Functional language"
  },
  {
   "id": "english-23",
@@ -342,7 +364,8 @@
   },
   "answer": "C",
   "explanation": "Invitations I ' d love to accepts the invitation naturally.",
-  "points": 1
+  "points": 1,
+  "topic": "Invitations"
  },
  {
   "id": "english-24",
@@ -357,7 +380,8 @@
   },
   "answer": "C",
   "explanation": "Signs Keep clear means leave the passage unobstructed.",
-  "points": 1
+  "points": 1,
+  "topic": "Signs"
  },
  {
   "id": "english-25",
@@ -372,7 +396,8 @@
   },
   "answer": "E",
   "explanation": "Vocabulary in context The absence of empty seats explains crowded.",
-  "points": 1
+  "points": 1,
+  "topic": "Vocabulary in context"
  },
  {
   "id": "english-26",
@@ -387,7 +412,8 @@
   },
   "answer": "E",
   "explanation": "Reading: detail The notice names the main reading room as the repair area.",
-  "points": 1
+  "points": 1,
+  "topic": "Reading: detail"
  },
  {
   "id": "english-27",
@@ -402,7 +428,8 @@
   },
   "answer": "C",
   "explanation": "Reading: instructions The notice explicitly gives the garden gate as the entrance.",
-  "points": 1
+  "points": 1,
+  "topic": "Reading: instructions"
  },
  {
   "id": "english-28",
@@ -417,7 +444,8 @@
   },
   "answer": "C",
   "explanation": "Reading: time Books borrowed before 8 November have the stated fee-free return date.",
-  "points": 1
+  "points": 1,
+  "topic": "Reading: time"
  },
  {
   "id": "english-29",
@@ -432,7 +460,8 @@
   },
   "answer": "D",
   "explanation": "Reading: detail The notice explicitly says the online catalogue remains available.",
-  "points": 1
+  "points": 1,
+  "topic": "Reading: detail"
  },
  {
   "id": "english-30",
@@ -447,7 +476,8 @@
   },
   "answer": "B",
   "explanation": "Reading: purpose The spaces are reserved for repair vehicles.",
-  "points": 1
+  "points": 1,
+  "topic": "Reading: purpose"
  },
  {
   "id": "english-31",
@@ -462,7 +492,8 @@
   },
   "answer": "E",
   "explanation": "Present perfect Since links a past starting point to continued present possession, requiring have had.",
-  "points": 2
+  "points": 2,
+  "topic": "Present perfect"
  },
  {
   "id": "english-32",
@@ -477,7 +508,8 @@
   },
   "answer": "B",
   "explanation": "Past continuous The stated past time and in the middle identify an ongoing past action rather than prior completion.",
-  "points": 2
+  "points": 2,
+  "topic": "Past continuous"
  },
  {
   "id": "english-33",
@@ -492,7 +524,8 @@
   },
   "answer": "E",
   "explanation": "Past perfect The film began before our past arrival; the stated times exclude an action only then beginning.",
-  "points": 2
+  "points": 2,
+  "topic": "Past perfect"
  },
  {
   "id": "english-34",
@@ -507,7 +540,8 @@
   },
   "answer": "B",
   "explanation": "Future continuous The future continuous describes an action in progress at a future time: will be flying.",
-  "points": 2
+  "points": 2,
+  "topic": "Future continuous"
  },
  {
   "id": "english-35",
@@ -522,7 +556,8 @@
   },
   "answer": "D",
   "explanation": "Future perfect The future perfect expresses completed action by the future deadline.",
-  "points": 2
+  "points": 2,
+  "topic": "Future perfect"
  },
  {
   "id": "english-36",
@@ -537,7 +572,8 @@
   },
   "answer": "D",
   "explanation": "Conditionals An unreal present condition takes if plus past and would plus infinitive.",
-  "points": 2
+  "points": 2,
+  "topic": "Conditionals"
  },
  {
   "id": "english-37",
@@ -552,7 +588,8 @@
   },
   "answer": "C",
   "explanation": "Third conditional A past unreal result requires would not have plus past participle.",
-  "points": 2
+  "points": 2,
+  "topic": "Third conditional"
  },
  {
   "id": "english-38",
@@ -567,7 +604,8 @@
   },
   "answer": "B",
   "explanation": "Reported speech Am shifts to was and Tuesday becomes the day before Wednesday.",
-  "points": 2
+  "points": 2,
+  "topic": "Reported speech"
  },
  {
   "id": "english-39",
@@ -582,7 +620,8 @@
   },
   "answer": "E",
   "explanation": "Reported questions Reported questions use statement order and normal tense backshift.",
-  "points": 2
+  "points": 2,
+  "topic": "Reported questions"
  },
  {
   "id": "english-40",
@@ -597,7 +636,8 @@
   },
   "answer": "B",
   "explanation": "Passive voice Plural windows receive the action, and yesterday requires the past simple passive.",
-  "points": 2
+  "points": 2,
+  "topic": "Passive voice"
  },
  {
   "id": "english-41",
@@ -612,7 +652,8 @@
   },
   "answer": "A",
   "explanation": "Relative clauses Whose introduces possession: the scientist ' s research.",
-  "points": 2
+  "points": 2,
+  "topic": "Relative clauses"
  },
  {
   "id": "english-42",
@@ -627,7 +668,8 @@
   },
   "answer": "A",
   "explanation": "Relative clauses Which follows an explicit preposition and refers to the hall.",
-  "points": 2
+  "points": 2,
+  "topic": "Relative clauses"
  },
  {
   "id": "english-43",
@@ -642,7 +684,8 @@
   },
   "answer": "A",
   "explanation": "Concession Despite takes a noun phrase; although and even though take clauses.",
-  "points": 2
+  "points": 2,
+  "topic": "Concession"
  },
  {
   "id": "english-44",
@@ -657,7 +700,8 @@
   },
   "answer": "C",
   "explanation": "Cause and effect Therefore introduces the consequence of the bridge being unsafe.",
-  "points": 2
+  "points": 2,
+  "topic": "Cause and effect"
  },
  {
   "id": "english-45",
@@ -672,7 +716,8 @@
   },
   "answer": "B",
   "explanation": "Verb patterns Remind someone to do something takes a to-infinitive.",
-  "points": 2
+  "points": 2,
+  "topic": "Verb patterns"
  },
  {
   "id": "english-46",
@@ -687,7 +732,8 @@
   },
   "answer": "B",
   "explanation": "Verb patterns To is a preposition in look forward to, followed by a gerund.",
-  "points": 2
+  "points": 2,
+  "topic": "Verb patterns"
  },
  {
   "id": "english-47",
@@ -702,7 +748,8 @@
   },
   "answer": "D",
   "explanation": "Adjective order Size normally precedes shape, which precedes material.",
-  "points": 2
+  "points": 2,
+  "topic": "Adjective order"
  },
  {
   "id": "english-48",
@@ -717,7 +764,8 @@
   },
   "answer": "B",
   "explanation": "Quantifiers Information is uncountable, and enough expresses sufficient quantity.",
-  "points": 2
+  "points": 2,
+  "topic": "Quantifiers"
  },
  {
   "id": "english-49",
@@ -732,7 +780,8 @@
   },
   "answer": "A",
   "explanation": "Modal deduction Must have plus past participle expresses a strong positive deduction; the alternatives express negative deduction, lack of necessity, criticism, or an unreal negative result.",
-  "points": 2
+  "points": 2,
+  "topic": "Modal deduction"
  },
  {
   "id": "english-50",
@@ -747,7 +796,8 @@
   },
   "answer": "E",
   "explanation": "Past ability Managed to states that the attempt succeeded; could have describes a possibility rather than the stated achievement, and the other patterns do not take a bare infinitive here.",
-  "points": 2
+  "points": 2,
+  "topic": "Past ability"
  },
  {
   "id": "english-51",
@@ -762,7 +812,8 @@
   },
   "answer": "A",
   "explanation": "Word formation A noun is required after the and before of.",
-  "points": 2
+  "points": 2,
+  "topic": "Word formation"
  },
  {
   "id": "english-52",
@@ -777,7 +828,8 @@
   },
   "answer": "B",
   "explanation": "Word formation Instructions cause confusion, so the -ing adjective is appropriate.",
-  "points": 2
+  "points": 2,
+  "topic": "Word formation"
  },
  {
   "id": "english-53",
@@ -792,7 +844,8 @@
   },
   "answer": "D",
   "explanation": "Collocations Reach a conclusion is the appropriate collocation without a preposition.",
-  "points": 2
+  "points": 2,
+  "topic": "Collocations"
  },
  {
   "id": "english-54",
@@ -807,7 +860,8 @@
   },
   "answer": "D",
   "explanation": "Phrasal verbs Call off means cancel; the sentence gives no new date.",
-  "points": 2
+  "points": 2,
+  "topic": "Phrasal verbs"
  },
  {
   "id": "english-55",
@@ -822,7 +876,8 @@
   },
   "answer": "D",
   "explanation": "Phrasal verbs Run out of means exhaust a supply.",
-  "points": 2
+  "points": 2,
+  "topic": "Phrasal verbs"
  },
  {
   "id": "english-56",
@@ -837,7 +892,8 @@
   },
   "answer": "A",
   "explanation": "Idioms See the light means finally understand or realise something.",
-  "points": 2
+  "points": 2,
+  "topic": "Idioms"
  },
  {
   "id": "english-57",
@@ -852,7 +908,8 @@
   },
   "answer": "C",
   "explanation": "Register The correct sentence states the purpose in conventional formal language.",
-  "points": 2
+  "points": 2,
+  "topic": "Register"
  },
  {
   "id": "english-58",
@@ -867,7 +924,8 @@
   },
   "answer": "D",
   "explanation": "Dialogue inference Only if establishes a necessary condition for today ' s submission.",
-  "points": 2
+  "points": 2,
+  "topic": "Dialogue inference"
  },
  {
   "id": "english-59",
@@ -882,7 +940,8 @@
   },
   "answer": "E",
   "explanation": "Vocabulary precision A replica is a copy of an object.",
-  "points": 2
+  "points": 2,
+  "topic": "Vocabulary precision"
  },
  {
   "id": "english-60",
@@ -897,7 +956,8 @@
   },
   "answer": "A",
   "explanation": "Collocations Make is used in all three conventional expressions.",
-  "points": 2
+  "points": 2,
+  "topic": "Collocations"
  },
  {
   "id": "english-61",
@@ -912,7 +972,8 @@
   },
   "answer": "E",
   "explanation": "Reading: method The setup controls the other factors and changes the leaf covering.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: method"
  },
  {
   "id": "english-62",
@@ -927,7 +988,8 @@
   },
   "answer": "C",
   "explanation": "Reading: finding The text contrasts damp covered soil with dried uncovered soil.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: finding"
  },
  {
   "id": "english-63",
@@ -942,7 +1004,8 @@
   },
   "answer": "A",
   "explanation": "Reading: expectation The expected height difference did not appear clearly.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: expectation"
  },
  {
   "id": "english-64",
@@ -957,7 +1020,8 @@
   },
   "answer": "C",
   "explanation": "Reading: inference A warmer trial would test the result under another condition.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: inference"
  },
  {
   "id": "english-65",
@@ -972,7 +1036,8 @@
   },
   "answer": "B",
   "explanation": "Reading: conclusion Only the moisture observation supports the cautious first claim.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: conclusion"
  },
  {
   "id": "english-66",
@@ -987,7 +1052,8 @@
   },
   "answer": "B",
   "explanation": "Reading: adaptation The change responded to the interviewees ' greater ease with audio.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: adaptation"
  },
  {
   "id": "english-67",
@@ -1002,7 +1068,8 @@
   },
   "answer": "A",
   "explanation": "Reading: reference The people receiving copies are the interviewees themselves.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: reference"
  },
  {
   "id": "english-68",
@@ -1017,7 +1084,8 @@
   },
   "answer": "B",
   "explanation": "Reading: purpose The permission to remove material gives interviewees control.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: purpose"
  },
  {
   "id": "english-69",
@@ -1032,7 +1100,8 @@
   },
   "answer": "D",
   "explanation": "Reading: interpretation Mina asks listeners to value differences instead of treating all as errors.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: interpretation"
  },
  {
   "id": "english-70",
@@ -1047,7 +1116,8 @@
   },
   "answer": "C",
   "explanation": "Reading: main idea The passage centres on adapting the project and respecting participants.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: main idea"
  },
  {
   "id": "english-71",
@@ -1062,7 +1132,8 @@
   },
   "answer": "E",
   "explanation": "Word formation A verb is required after the modal can.",
-  "points": 2
+  "points": 2,
+  "topic": "Word formation"
  },
  {
   "id": "english-72",
@@ -1077,7 +1148,8 @@
   },
   "answer": "C",
   "explanation": "Prepositional phrases Consistent with means in agreement with.",
-  "points": 2
+  "points": 2,
+  "topic": "Prepositional phrases"
  },
  {
   "id": "english-73",
@@ -1092,7 +1164,8 @@
   },
   "answer": "D",
   "explanation": "Functional language Acknowledging the point before expressing a concern is a polite disagreement.",
-  "points": 2
+  "points": 2,
+  "topic": "Functional language"
  },
  {
   "id": "english-74",
@@ -1107,7 +1180,8 @@
   },
   "answer": "C",
   "explanation": "Sentence cohesion The second sentence contrasts with the expected consequence of missing a bus.",
-  "points": 2
+  "points": 2,
+  "topic": "Sentence cohesion"
  },
  {
   "id": "english-75",
@@ -1122,7 +1196,8 @@
   },
   "answer": "A",
   "explanation": "Error correction Suggest takes a gerund in this construction.",
-  "points": 2
+  "points": 2,
+  "topic": "Error correction"
  },
  {
   "id": "english-76",
@@ -1137,7 +1212,8 @@
   },
   "answer": "C",
   "explanation": "Reading: detail Benches and young trees replaced several parking spaces.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: detail"
  },
  {
   "id": "english-77",
@@ -1152,7 +1228,8 @@
   },
   "answer": "D",
   "explanation": "Reading: evidence Only a quarter submitted figures voluntarily.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: evidence"
  },
  {
   "id": "english-78",
@@ -1167,7 +1244,8 @@
   },
   "answer": "A",
   "explanation": "Reading: reasoning The festival is another possible influence during the trial.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: reasoning"
  },
  {
   "id": "english-79",
@@ -1182,7 +1260,8 @@
   },
   "answer": "D",
   "explanation": "Reading: stance The report refuses to attribute the changes confidently to the layout.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: stance"
  },
  {
   "id": "english-80",
@@ -1197,7 +1276,8 @@
   },
   "answer": "C",
   "explanation": "Reading: next step A trial outside festival season reduces that competing influence.",
-  "points": 2
+  "points": 2,
+  "topic": "Reading: next step"
  },
  {
   "id": "english-81",
@@ -1212,7 +1292,8 @@
   },
   "answer": "C",
   "explanation": "Inversion Fronted only after triggers auxiliary-subject inversion with did for this past event.",
-  "points": 3
+  "points": 3,
+  "topic": "Inversion"
  },
  {
   "id": "english-82",
@@ -1227,7 +1308,8 @@
   },
   "answer": "B",
   "explanation": "Mixed conditionals A different past decision has an imagined present consequence, expressed with would be studying.",
-  "points": 3
+  "points": 3,
+  "topic": "Mixed conditionals"
  },
  {
   "id": "english-83",
@@ -1242,7 +1324,8 @@
   },
   "answer": "E",
   "explanation": "Modal criticism Should have told criticises a past failure to give information; must have told is a deduction and needn ' t have told says the information was given unnecessarily.",
-  "points": 3
+  "points": 3,
+  "topic": "Modal criticism"
  },
  {
   "id": "english-84",
@@ -1257,7 +1340,8 @@
   },
   "answer": "A",
   "explanation": "Perfect infinitives A passive event preceding the present belief takes to have been destroyed; the other forms give the documents an active role.",
-  "points": 3
+  "points": 3,
+  "topic": "Perfect infinitives"
  },
  {
   "id": "english-85",
@@ -1272,7 +1356,8 @@
   },
   "answer": "D",
   "explanation": "Subjunctive The mandative subjunctive uses the base form submit regardless of the singular subject.",
-  "points": 3
+  "points": 3,
+  "topic": "Subjunctive"
  },
  {
   "id": "english-86",
@@ -1287,7 +1372,8 @@
   },
   "answer": "A",
   "explanation": "Reduced clauses The notice receives the writing; the active alternatives would incorrectly make it the writer.",
-  "points": 3
+  "points": 3,
+  "topic": "Reduced clauses"
  },
  {
   "id": "english-87",
@@ -1302,7 +1388,8 @@
   },
   "answer": "B",
   "explanation": "Meaning distinctions Stop to do expresses a pause for a purpose, unlike stop doing.",
-  "points": 3
+  "points": 3,
+  "topic": "Meaning distinctions"
  },
  {
   "id": "english-88",
@@ -1317,7 +1404,8 @@
   },
   "answer": "B",
   "explanation": "Concessive clauses However directly precedes an adjective in this pattern; no matter would require how.",
-  "points": 3
+  "points": 3,
+  "topic": "Concessive clauses"
  },
  {
   "id": "english-89",
@@ -1332,7 +1420,8 @@
   },
   "answer": "E",
   "explanation": "Editing for agreement The singular head quality controls the verb, regardless of the nearer plural noun recordings.",
-  "points": 3
+  "points": 3,
+  "topic": "Editing for agreement"
  },
  {
   "id": "english-90",
@@ -1347,7 +1436,8 @@
   },
   "answer": "C",
   "explanation": "Logical equivalence Only if makes possessing a pass a necessary condition, not a command to enter.",
-  "points": 3
+  "points": 3,
+  "topic": "Logical equivalence"
  },
  {
   "id": "english-91",
@@ -1362,7 +1452,8 @@
   },
   "answer": "A",
   "explanation": "Reading: evaluation The selected clear letter does not represent the harder material.",
-  "points": 3
+  "points": 3,
+  "topic": "Reading: evaluation"
  },
  {
   "id": "english-92",
@@ -1377,7 +1468,8 @@
   },
   "answer": "E",
   "explanation": "Reading: evidence Selecting an unusually easy example can overstate general performance.",
-  "points": 3
+  "points": 3,
+  "topic": "Reading: evidence"
  },
  {
   "id": "english-93",
@@ -1392,7 +1484,8 @@
   },
   "answer": "D",
   "explanation": "Reading: distinction Recognising words does not explain references known to the writer.",
-  "points": 3
+  "points": 3,
+  "topic": "Reading: distinction"
  },
  {
   "id": "english-94",
@@ -1407,7 +1500,8 @@
   },
   "answer": "B",
   "explanation": "Reading: stance She welcomes the tool if output is checked and uncertainty is shown.",
-  "points": 3
+  "points": 3,
+  "topic": "Reading: stance"
  },
  {
   "id": "english-95",
@@ -1422,7 +1516,8 @@
   },
   "answer": "E",
   "explanation": "Reading: inference Flagging uncertainty lets readers assess and verify doubtful readings.",
-  "points": 3
+  "points": 3,
+  "topic": "Reading: inference"
  },
  {
   "id": "english-96",
@@ -1437,7 +1532,8 @@
   },
   "answer": "A",
   "explanation": "Collocation and meaning Stop short of doing something means avoid going that far.",
-  "points": 3
+  "points": 3,
+  "topic": "Collocation and meaning"
  },
  {
   "id": "english-97",
@@ -1452,7 +1548,8 @@
   },
   "answer": "A",
   "explanation": "Register and hedging The wording matches limited evidence and acknowledges uncertainty.",
-  "points": 3
+  "points": 3,
+  "topic": "Register and hedging"
  },
  {
   "id": "english-98",
@@ -1467,7 +1564,8 @@
   },
   "answer": "A",
   "explanation": "Lexical precision Tentative means uncertain or provisional, matching her lack of certainty.",
-  "points": 3
+  "points": 3,
+  "topic": "Lexical precision"
  },
  {
   "id": "english-99",
@@ -1482,7 +1580,8 @@
   },
   "answer": "A",
   "explanation": "Cohesion and reference The non-defining which clause comments on the preceding event.",
-  "points": 3
+  "points": 3,
+  "topic": "Cohesion and reference"
  },
  {
   "id": "english-100",
@@ -1497,6 +1596,7 @@
   },
   "answer": "C",
   "explanation": "Argument evaluation A simultaneous course offers another plausible cause of the increase.",
-  "points": 3
+  "points": 3,
+  "topic": "Argument evaluation"
  }
 ]

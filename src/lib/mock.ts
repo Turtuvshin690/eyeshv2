@@ -1,6 +1,11 @@
 import type { Question } from './questions';
 import type { SubjectKey } from './subjects';
 
+/** Supported user-selected practice exam durations; old links retain one hour. */
+export function mockDurationMinutes(value: string | null): number {
+  return value !== null && ['60', '90', '120'].includes(value) ? Number(value) : 60;
+}
+
 /** Number of multiple-choice questions in the real 2026 EYESH paper per subject. */
 export const MOCK_COUNTS: Record<SubjectKey, number> = {
   history: 56,

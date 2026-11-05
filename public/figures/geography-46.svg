@@ -1,38 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Орлого өсөхөд эрэлтийн муруй баруун тийш шилжинэ">
-  <style>
-    text { font-family: system-ui, 'Segoe UI', sans-serif; }
-    .ink { fill: #1b1916; }
-    .mut { fill: #6b6357; }
-    .lbl { font-size: 15px; font-weight: 700; }
-    .sm { font-size: 13px; }
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Голын эх ба адгийн өндөр</title><desc id="desc">Голын эх далайн түвшнээс 2250 м, адаг 850 м өндөрт байна. Нийт уналын хэмжээг асуужээ.</desc>
+<style>text{font-family:'Segoe UI',Arial,sans-serif;font-size:20px;fill:#25332e}.small{font-size:18px;fill:#64736c}.label{font-weight:600}.grid{stroke:#e4eae6;stroke-width:1}.axis{stroke:#64736c;stroke-width:1.5}.guide{stroke:#a7b4ac;stroke-width:1.5;stroke-dasharray:5 5}</style>
+<rect width="640" height="360" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10" fill="#64736c"/></marker></defs>
 
-  <g stroke="#1b1916" stroke-width="2.5" stroke-linecap="round">
-    <path d="M92 258 L580 258"/>
-    <path d="M92 258 L92 48" marker-end="url(#a)"/>
-  </g>
-  <defs>
-    <marker id="a" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
-      <path d="M0 0 L6 3.5 L0 7 Z" fill="#1b1916"/>
-    </marker>
-    <marker id="ah" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">
-      <path d="M0 0 L6 3.5 L0 7 Z" fill="#2C8C5E"/>
-    </marker>
-  </defs>
+<path d="M42 116 118 76 190 132 258 153 335 175 419 193 502 222.4 592 222.4V304H42Z" fill="#f0f4ef"/>
+<path d="M118 88C150 102 155 140 207 144S285 173 335 181 406 188 455 210 510 222.4 563 222.4" fill="none" stroke="#2563a6" stroke-width="5" stroke-linecap="round"/>
+<line x1="40" y1="304" x2="600" y2="304" class="guide"/>
+<text x="42" y="334" class="small">Далайн түвшин · 0 м</text>
+<circle cx="118" cy="88" r="6" fill="#2563a6"/><circle cx="563" cy="222.4" r="6" fill="#2563a6"/>
+<text x="74" y="34" class="label">Голын эх</text><text x="74" y="60" >2250 м</text>
+<text x="476" y="166" class="label">Адаг</text><text x="476" y="192" >850 м</text>
+<line x1="138" y1="88" x2="371" y2="88" class="guide"/><line x1="345" y1="222.4" x2="455" y2="222.4" class="guide"/>
+<line x1="360" y1="90" x2="360" y2="220.4" class="axis" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<text x="387" y="134" class="small">Нийт унал = ?</text>
 
-  <!-- demand D1 -->
-  <path d="M200 78 L470 238" fill="none" stroke="#6b6357" stroke-width="3.5" stroke-linecap="round"/>
-  <!-- demand D2 (shifted right) -->
-  <path d="M290 78 L560 238" fill="none" stroke="#275CC8" stroke-width="4" stroke-linecap="round"/>
-
-  <!-- shift arrow -->
-  <path d="M214 66 L304 66" stroke="#2C8C5E" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>
-
-  <text class="mut sm" x="188" y="74" text-anchor="end">D₁</text>
-  <text class="sm" x="298" y="74"  style="fill:#275CC8">D₂</text>
-  <text class="sm" x="259" y="54" text-anchor="middle"  style="fill:#2C8C5E">орлого ↑</text>
-
-  <text class="mut sm" x="98" y="44">Үнэ</text>
-  <text class="mut sm" x="330" y="286" text-anchor="middle">Тоо (эерэг бүтээгдэхүүн)</text>
-  <text class="ink lbl" x="336" y="306" text-anchor="middle">Хэрэглэгчийн орлого өсөхөд эрэлтийн муруй баруун тийш шилжинэ</text>
 </svg>

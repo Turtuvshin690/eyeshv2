@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Comfortaa, Nunito } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import Header from '@/components/Header';
+import Footer from '@/components/Footer';
 import './globals.css';
 
-const comfortaa = Comfortaa({
+const inter = Inter({
   subsets: ['latin', 'cyrillic'],
-  weight: ['500', '600', '700'],
-  variable: '--font-comfortaa',
-  display: 'swap',
-});
-
-const nunito = Nunito({
-  subsets: ['latin', 'cyrillic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-nunito',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-inter',
   display: 'swap',
 });
 
@@ -23,21 +17,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#faf6eb',
+  themeColor: '#f7f7f0',
 };
 
 // Applied before paint so there is no white flash.
-const themeScript = `try{var s=localStorage.getItem('theme');var d=(s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#12110f':'#faf6eb');}catch(e){}`;
+const themeScript = `try{var d=localStorage.getItem('theme')==='dark';document.documentElement.classList.toggle('dark',d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#151b19':'#f7f7f0');}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="mn" className={`${comfortaa.variable} ${nunito.variable}`} suppressHydrationWarning>
+    <html lang="mn" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-[100dvh] font-sans text-ink antialiased">
         <Header />
-        <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-8 sm:pt-10">{children}</main>
+        <main className="site-container site-main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

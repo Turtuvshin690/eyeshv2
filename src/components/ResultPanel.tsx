@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
 
 const RING_R = 54;
 const CIRCUMFERENCE = 2 * Math.PI * RING_R;
@@ -14,6 +15,12 @@ export default function ResultPanel({
   message,
   savedText,
   mode = 'practice',
+  reviewHref,
+  reviewCount = 0,
+  reviewWarning,
+  practiceLabel,
+  dailyGoalWarning,
+  topicInsightWarning,
   onRetry,
   onHome,
 }: {
@@ -24,8 +31,14 @@ export default function ResultPanel({
   label: string;
   message: string;
   savedText: string;
-  mode?: 'practice' | 'mock';
-  onRetry: () => void;
+  mode?: 'practice' | 'mock' | 'review';
+  reviewHref?: string;
+  reviewCount?: number;
+  reviewWarning?: string;
+  practiceLabel?: string;
+  dailyGoalWarning?: string;
+  topicInsightWarning?: string;
+  onRetry?: () => void;
   onHome: () => void;
 }) {
   const pct = maxPoints ? Math.round((score / maxPoints) * 100) : 0;
@@ -74,17 +87,29 @@ export default function ResultPanel({
         </div>
 
         <p className="label">Оноо</p>
-        <h2 className="h-section mt-2">{mode === 'mock' ? 'Сорил дууслаа' : 'Дасгал дууслаа'}</h2>
+        <h2 className="h-section mt-2">{mode === 'mock' ? 'Сорил дууслаа' : mode === 'review' ? 'Давтлага дууслаа' : 'Дасгал дууслаа'}</h2>
         <p className="mt-3 text-[15px] text-muted">{message}</p>
         <p className="mt-1 text-[13px] text-muted">
           {label} · {answered}/{count} асуултад хариулсан
         </p>
         <p className="mt-1 text-[13px] text-muted">{savedText}</p>
+        {practiceLabel && <p className="mt-2 text-[13px] text-muted">{practiceLabel}</p>}
+        {reviewWarning && <p role="status" className="mt-3 text-[13px] text-muted">{reviewWarning}</p>}
+        {dailyGoalWarning && <p role="status" className="mt-3 text-[13px] text-muted">{dailyGoalWarning}</p>}
+        {topicInsightWarning && <p role="status" className="mt-3 text-[13px] text-muted">{topicInsightWarning}</p>}
+        {mode === 'review' && !reviewWarning && (
+          <p role="status" className="mt-3 text-[14px] font-semibold">
+            {reviewCount ? `${reviewCount} асуулт дахин давтах шаардлагатай.` : 'Энэ хичээлийн алдсан бүх асуултаа зөв хариуллаа.'}
+          </p>
+        )}
 
-        <div className="mt-9 flex flex-col justify-center gap-2 sm:flex-row">
-          <button type="button" onClick={onRetry} className="btn btn-primary">
-            Дахин дасах
-          </button>
+        <div className="mt-9 flex flex-col flex-wrap justify-center gap-2 sm:flex-row">
+          {reviewHref && <Link href={reviewHref} className="btn btn-primary">Алдсан асуултаа давтах ({reviewCount})</Link>}
+          {onRetry && (
+            <button type="button" onClick={onRetry} className={`btn ${reviewHref ? 'btn-ghost' : 'btn-primary'}`}>
+              {mode === 'review' ? 'Үлдсэн асуултаа давтах' : 'Дахин дасах'}
+            </button>
+          )}
           <button type="button" onClick={onHome} className="btn btn-ghost">
             Нүүр хуудас
           </button>

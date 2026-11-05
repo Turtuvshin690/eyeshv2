@@ -4,15 +4,23 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import ResultPanel from './ResultPanel';
-import { LETTERS, loadSubjectQuestions, type Letter } from '@/lib/questions';
+import { LETTERS, loadSubjectQuestions, type Letter, type Question } from '@/lib/questions';
 import { answeredCount, createQuiz, quizReducer, scoreOf, totalPoints, verdict } from '@/lib/quiz';
-import { buildMockTest } from '@/lib/mock';
+import { buildMockTest, mockDurationMinutes } from '@/lib/mock';
 import type { Subject } from '@/lib/subjects';
 import { useAuth } from '@/lib/useAuth';
 import { getSupabase } from '@/lib/supabase';
+import type { User } from '@supabase/supabase-js';
+import { clearProgress, makeProgress, readProgress, restoreProgress, writeProgress, type QuizProgress } from '@/lib/progress';
+import { pruneReviewQueue, readReviewQueue, recordReviewAnswer, reviewQuestions } from '@/lib/review';
+import { useReviewQueue } from '@/lib/useReviewQueue';
+import { buildPracticeSet, parsePracticeOptions, practiceQuery, practiceSummary } from '@/lib/practice';
+import { changeBookmark } from '@/lib/bookmarks';
+import { useBookmarks } from '@/lib/useBookmarks';
+import { recordDailyAnswer } from '@/lib/daily-goal';
+import { recordTopicAnswer } from '@/lib/topic-insights';
 
-export default function QuizRunner({ subject, mode = 'practice' }: { subject: Subject; mode?: 'practice' | 'mock' }) {
-  const router = useRouter();
+export default function QuizRunner({ subject, mode = 'practice' }: { subject: Subject; mode?: QuizProgress['mode'] }) {
   const searchParams = useSearchParams();
   const user = useAuth();
   const sb = getSupabase();
@@ -24,13 +32,38 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
     );
   }
 
+  return <QuizSession key={`${user?.id ?? 'guest'}:${subject.key}:${mode}:${searchParams.toString()}`} subject={subject} mode={mode} user={user} />;
+}
+
+function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProgress['mode']; user: User | null }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [state, dispatch] = useReducer(quizReducer, undefined, () => createQuiz([], 0));
   const [hint, setHint] = useState(false);
   const [savedText, setSavedText] = useState('');
-  const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [bookmarkError, setBookmarkError] = useState(false);
+  const [dailyGoalError, setDailyGoalError] = useState(false);
+  const [topicInsightError, setTopicInsightError] = useState(false);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [expired, setExpired] = useState(false);
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [ready, setReady] = useState(false);
+  const [resumeMessage, setResumeMessage] = useState('');
+  const [loadError, setLoadError] = useState(false);
+  const [reviewStorageError, setReviewStorageError] = useState(false);
+  const bankRef = useRef<Question[]>([]);
   const savedRef = useRef(false);
+  const owner = user?.id ?? null;
+  const { ids: bookmarks, ready: bookmarksReady } = useBookmarks(owner);
+  const { queue, available: reviewAvailable } = useReviewQueue(owner);
+  const reviewCount = queue[subject.key]?.length ?? 0;
+  const targetedPractice = mode === 'practice' && searchParams.has('set');
+  const practiceOptions = targetedPractice ? parsePracticeOptions(searchParams) : null;
+  const practiceKey = practiceOptions ? practiceQuery(practiceOptions) : '';
+  const invalidPractice = targetedPractice && !practiceOptions;
+  const shouldResume = searchParams.get('resume') === '1' || !searchParams.has('q');
+  const requestedResume = searchParams.get('resume') === '1';
+  const examMinutes = mockDurationMinutes(searchParams.get('minutes'));
 
   // ?q=N opens the quiz at question N (read once, on first render).
   const startIndex = useRef<number | null>(null);
@@ -40,31 +73,75 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
   }
 
   useEffect(() => {
+    if (invalidPractice) return;
     let alive = true;
     loadSubjectQuestions(subject.key).then((list) => {
       if (!alive) return;
-      const finalList = mode === 'mock' ? buildMockTest(subject.key, list) : list;
-      dispatch({ type: 'load', list: finalList, startIndex: startIndex.current ?? 0 });
-      if (mode === 'mock') setTimeLeft(60 * 60);
+      bankRef.current = list;
+      pruneReviewQueue(owner, subject.key, list);
+      const freshList = mode === 'mock' ? buildMockTest(subject.key, list)
+        : mode === 'review' ? reviewQuestions(list, readReviewQueue(owner).queue[subject.key] ?? [])
+        : practiceOptions ? buildPracticeSet(list, practiceOptions) : list;
+      const saved = shouldResume ? readProgress(owner) : null;
+      const matchingSave = saved?.subject === subject.key && saved.mode === mode
+        && (saved.practice ? practiceQuery(saved.practice) : '') === practiceKey ? saved : null;
+      const resumeList = mode === 'review' && matchingSave
+        ? reviewQuestions(list, matchingSave.questionIds ?? []) : freshList;
+      const restored = matchingSave ? restoreProgress(matchingSave, resumeList) : null;
+      if (restored && saved) {
+        dispatch({ type: 'restore', state: restored });
+        setDeadline(saved.deadline);
+      } else {
+        dispatch({ type: 'load', list: freshList, startIndex: startIndex.current ?? 0 });
+        setDeadline(mode === 'mock' ? Date.now() + examMinutes * 60 * 1000 : null);
+      }
+      if (requestedResume && !restored) {
+        setResumeMessage('Хадгалсан явцыг сэргээх боломжгүй тул шинээр эхэллээ.');
+      }
+      setReady(true);
+    }).catch(() => {
+      if (alive) setLoadError(true);
     });
     return () => {
       alive = false;
     };
-  }, [subject.key]);
+  }, [subject.key, mode, owner, shouldResume, requestedResume, practiceKey, invalidPractice, examMinutes]);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem('bookmarks');
-      if (raw) setBookmarks(JSON.parse(raw));
-    } catch {}
-  }, []);
+    if (!ready || !state.list.length) return;
+    const progress = makeProgress(subject.key, mode, state, deadline, undefined, practiceOptions ?? undefined);
+    if (progress && !expired) writeProgress(owner, progress);
+    else clearProgress(owner, subject.key, mode);
+  }, [state, ready, deadline, expired, subject.key, mode, owner, practiceKey]);
 
   useEffect(() => {
-    if (timeLeft === null || expired) return;
-    if (timeLeft <= 0) { setExpired(true); return; }
-    const id = setInterval(() => setTimeLeft((t) => (t !== null ? t - 1 : t)), 1000);
-    return () => clearInterval(id);
-  }, [timeLeft, expired]);
+    if (deadline === null || state.finished) return;
+    function tick() {
+      const remaining = Math.max(0, Math.ceil((deadline! - Date.now()) / 1000));
+      setTimeLeft(remaining);
+      if (!remaining) setExpired(true);
+    }
+    tick();
+    const id = setInterval(tick, 1000);
+    window.addEventListener('focus', tick);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('focus', tick);
+    };
+  }, [deadline, state.finished]);
+
+  function retry() {
+    setExpired(false);
+    setDeadline(mode === 'mock' ? Date.now() + examMinutes * 60 * 1000 : null);
+    setSavedText('');
+    setResumeMessage('');
+    setHint(false);
+    savedRef.current = false;
+    if (mode === 'review') {
+      const remaining = readReviewQueue(owner).queue[subject.key] ?? [];
+      dispatch({ type: 'load', list: reviewQuestions(bankRef.current, remaining) });
+    } else dispatch({ type: 'reset' });
+  }
 
   const list = state.list;
   const q = list[state.idx];
@@ -73,12 +150,19 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
   const correct = scoreOf(state.answers);
   const total = list.length;
   const maxPoints = totalPoints(list);
+  const reviewWarning = reviewStorageError || !reviewAvailable
+    ? 'Алдсан асуултын жагсаалтыг энэ хөтөч дээр хадгалж чадсангүй.' : undefined;
 
   function check() {
+    if (state.finished || expired) return;
     if (!state.selected) {
       setHint(true);
       return;
     }
+    if (state.answers[state.idx] || !q) return;
+    setReviewStorageError(!recordReviewAnswer(owner, subject.key, q.id, state.selected === q.answer));
+    setDailyGoalError(!recordDailyAnswer(owner, q.id, mode));
+    setTopicInsightError(!recordTopicAnswer(owner, subject.key, q, state.selected === q.answer));
     dispatch({ type: 'check' });
   }
 
@@ -88,12 +172,8 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
   }
 
   function toggleBookmark() {
-    if (!q) return;
-    setBookmarks((prev) => {
-      const next = prev.includes(q.id) ? prev.filter((id) => id !== q.id) : [...prev, q.id];
-      try { localStorage.setItem('bookmarks', JSON.stringify(next)); } catch {}
-      return next;
-    });
+    if (!q || !bookmarksReady) return;
+    setBookmarkError(!changeBookmark(owner, q.id));
   }
 
   useEffect(() => {
@@ -101,7 +181,7 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
       const el = e.target as HTMLElement | null;
       if (el?.matches?.('input, textarea')) return;
       if (e.key === 'Enter' && el?.tagName === 'BUTTON') return; // let the focused button act
-      if (!q) return;
+      if (!q || state.finished || expired) return;
       const k = e.key.toUpperCase() as Letter;
       if (LETTERS.includes(k) && q.options[k] && !answer) {
         select(k);
@@ -124,6 +204,10 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
 
   useEffect(() => {
     if (!state.finished || !total || savedRef.current) return;
+    if (mode === 'review') {
+      setSavedText(reviewStorageError ? 'Алдсан асуултын жагсаалтыг хадгалж чадсангүй.' : 'Алдсан асуултын жагсаалт шинэчлэгдлээ.');
+      return;
+    }
     const sb = getSupabase();
     if (!sb || !user) {
       setSavedText('Зочноор хийж байна. Нэвтэрвэл түүх хадгалагдана.');
@@ -149,7 +233,33 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
         }
         setSavedText('Түүхэнд хадгалагдлаа.');
       });
-  }, [state.finished, user?.id, mode]);
+  }, [state.finished, user?.id, mode, reviewStorageError]);
+
+  if (loadError) {
+    return <p role="alert" className="text-[14px] text-muted">Асуулт ачаалж чадсангүй. Хуудсыг дахин ачаална уу.</p>;
+  }
+
+  if (invalidPractice || (ready && practiceOptions && !list.length)) {
+    return (
+      <section className="card p-6 sm:p-8">
+        <h1 className="h-section">{invalidPractice ? 'Дасгалын тохиргоо буруу байна' : 'Энэ сонголтод асуулт алга'}</h1>
+        <p className="mt-3 text-[14px] text-muted">Хичээлийн хуудас руу буцаж дасгалаа эхлүүлнэ үү.</p>
+        <Link href={`/subject/${subject.key}`} className="btn btn-primary mt-6">Хичээл рүү буцах →</Link>
+      </section>
+    );
+  }
+
+  if (ready && mode === 'review' && !list.length) {
+    return (
+      <section className="card p-6 sm:p-8">
+        <h1 className="h-section">{reviewAvailable ? 'Давтах асуулт алга' : 'Хадгалсан асуултаа нээх боломжгүй байна'}</h1>
+        <p className="mt-3 text-[14px] leading-relaxed text-muted">
+          {reviewAvailable ? `${subject.label} хичээлийн буруу хариулсан асуултууд энд хадгалагдана.` : 'Энэ хөтөч дээр асуулт хадгалах боломжтой эсэхийг шалгана уу.'}
+        </p>
+        <Link href="/app" className="btn btn-primary mt-6">Хичээлүүд рүү →</Link>
+      </section>
+    );
+  }
 
   if (!list.length) {
     return <p className="text-[13px] text-muted">Асуултуудыг ачаалж байна…</p>;
@@ -166,7 +276,13 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
         message="Хугацаа дууслаа."
         savedText={savedText}
         mode={mode}
-        onRetry={() => { setExpired(false); setTimeLeft(mode === 'mock' ? 60 * 60 : null); savedRef.current = false; dispatch({ type: 'reset' }); }}
+        reviewHref={reviewCount ? `/review/${subject.key}` : undefined}
+        reviewCount={reviewCount}
+        reviewWarning={reviewWarning}
+        dailyGoalWarning={dailyGoalError ? 'Өнөөдрийн явцыг хадгалж чадсангүй.' : undefined}
+        topicInsightWarning={topicInsightError ? 'Сэдвийн ахицыг хадгалж чадсангүй.' : undefined}
+        practiceLabel={practiceOptions ? practiceSummary(practiceOptions) : undefined}
+        onRetry={retry}
         onHome={() => router.push('/app')}
       />
     );
@@ -183,10 +299,13 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
         message={verdict(maxPoints ? Math.round((correct / maxPoints) * 100) : 0)}
         savedText={savedText}
         mode={mode}
-        onRetry={() => {
-          savedRef.current = false;
-          dispatch({ type: 'reset' });
-        }}
+        reviewHref={mode !== 'review' && reviewCount ? `/review/${subject.key}` : undefined}
+        reviewCount={reviewCount}
+        reviewWarning={reviewWarning}
+        dailyGoalWarning={dailyGoalError ? 'Өнөөдрийн явцыг хадгалж чадсангүй.' : undefined}
+        topicInsightWarning={topicInsightError ? 'Сэдвийн ахицыг хадгалж чадсангүй.' : undefined}
+        practiceLabel={practiceOptions ? practiceSummary(practiceOptions) : undefined}
+        onRetry={mode !== 'review' || reviewCount > 0 ? retry : undefined}
         onHome={() => router.push('/app')}
       />
     );
@@ -194,11 +313,34 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between gap-3">
-        <Link href={`/subject/${subject.key}`} className="btn btn-ghost btn-sm">
+      {resumeMessage && <p role="status" className="mb-4 text-[13px] text-muted">{resumeMessage}</p>}
+      {bookmarkError && <p role="status" className="mb-4 text-[13px] text-muted">Хадгалсан асуултын жагсаалтыг шинэчилж чадсангүй.</p>}
+      {dailyGoalError && <p role="status" className="mb-4 text-[13px] text-muted">Өнөөдрийн явцыг хадгалж чадсангүй.</p>}
+      {topicInsightError && <p role="status" className="mb-4 text-[13px] text-muted">Сэдвийн ахицыг хадгалж чадсангүй.</p>}
+      {reviewStorageError && <p role="status" className="mb-4 text-[13px] text-muted">Алдсан асуултыг энэ хөтөч дээр хадгалж чадсангүй.</p>}
+      {practiceOptions && (
+        <div className="mb-6">
+          <h1 className="h-section">Сэдвээр дасгал хийх</h1>
+          <p className="mt-2 text-[14px] font-semibold">{practiceSummary(practiceOptions)}</p>
+          <p className="mt-1 text-[13px] text-muted">
+            {total < practiceOptions.count ? `Энэ шүүлтээр ${total} асуулт байна. Бүгдийг нь орууллаа.` : `${total} асуулт · Давталтгүй сонгосон`}
+          </p>
+        </div>
+      )}
+      {mode === 'review' && (
+        <div className="mb-6">
+          <h1 className="h-section">Алдсан асуултаа давтах</h1>
+          <p className="mt-2 text-[13px] text-muted">Зөв хариулсан асуулт давтах жагсаалтаас хасагдана.</p>
+        </div>
+      )}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <Link href={mode === 'review' ? '/app' : `/subject/${subject.key}`} className="btn btn-ghost btn-sm">
           ← Буцах
         </Link>
-        <div className="label">{subject.label}</div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="label">{subject.label}</span>
+          <Link href="/bookmarks" className="text-[12px] font-semibold text-muted hover:underline">Хадгалсан асуултууд ({bookmarks.length})</Link>
+        </div>
       </div>
 
       <div className="mb-2 flex items-end justify-between gap-4">
@@ -220,7 +362,7 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
       </div>
 
       <div className="card p-6 sm:p-8">
-        <div className="mb-5 flex items-center gap-3">
+        <div className="mb-5 flex flex-wrap items-center gap-3">
           <span className="label">
             Асуулт {state.idx + 1} / {total}
           </span>
@@ -232,8 +374,8 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
               {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
             </span>
           )}
-          <button type="button" onClick={toggleBookmark} className="text-[16px]" aria-label="Bookmark">
-            {bookmarks.includes(q.id) ? '★' : '☆'}
+          <button type="button" onClick={toggleBookmark} disabled={!bookmarksReady} className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-line text-[20px] hover:border-ink/30" aria-label={bookmarks.includes(q.id) ? 'Асуултыг хадгалснаас хасах' : 'Асуултыг хадгалах'} aria-pressed={bookmarks.includes(q.id)}>
+            <span aria-hidden="true">{bookmarks.includes(q.id) ? '★' : '☆'}</span>
           </button>
           <span className="h-px flex-1 bg-line" />
           <span className="hidden text-[11px] font-semibold text-muted sm:block">A–E · Enter</span>
@@ -244,8 +386,8 @@ export default function QuizRunner({ subject, mode = 'practice' }: { subject: Su
         </h2>
 
         {q.figure && (
-          <div className="mx-auto mb-6 max-w-[460px] overflow-hidden rounded-xl border border-line bg-white p-2">
-            <img src={q.figure} alt="" className="h-auto w-full" loading="lazy" decoding="async" />
+          <div className="mx-auto mb-6 w-full max-w-[640px] rounded-xl border border-line bg-white p-2 sm:p-4">
+            <img key={q.figure} src={q.figure} alt={q.figureAlt ?? `${q.topic ?? 'Асуулт'} — тайлбар зураг`} width={640} height={360} className="block h-auto w-full" decoding="async" />
           </div>
         )}
 

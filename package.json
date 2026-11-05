@@ -7,7 +7,7 @@
     "build": "next build",
     "preview": "npx --yes serve out",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/quiz.test.ts"
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.58.0",

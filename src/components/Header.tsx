@@ -1,73 +1,36 @@
 'use client';
-
-import Link from 'next/link';
-import Image from 'next/image';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import AuthModal from './AuthModal';
+import Brand from './Brand';
+import DesignIcon from './DesignIcon';
 import { useAuth } from '@/lib/useAuth';
 import { getSupabase } from '@/lib/supabase';
 
 export default function Header() {
   const user = useAuth();
+  const pathname = usePathname();
+  const home = pathname === '/';
   const [authOpen, setAuthOpen] = useState(false);
-
-  function toggleTheme() {
-    const root = document.documentElement;
-    const dark = !root.classList.contains('dark');
-    root.classList.toggle('dark', dark);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#12110f' : '#faf6eb');
-    try {
-      localStorage.setItem('theme', dark ? 'dark' : 'light');
-    } catch {}
-  }
-
-  async function toggleAuth() {
-    if (user) {
-      await getSupabase()?.auth.signOut();
-      return;
-    }
-    setAuthOpen(true);
-  }
-
-  return (
-    <>
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2.5 rounded-lg text-left">
-            <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0" priority />
-            <span className="leading-tight">
-              <span className="block font-display text-[13px] font-bold tracking-tight">Монгол ЭЕШ дасгал</span>
-              <span className="mt-0.5 hidden text-[10px] font-semibold text-muted sm:block">10 хичээл · 1000 асуулт</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-1.5">
-            <span className="hidden max-w-[9rem] truncate pr-1 text-[12px] font-semibold text-muted sm:inline">
-              {user ? user.email || 'Хэрэглэгч' : 'Зочин'}
-            </span>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="Харанхуй горим"
-              className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-ink transition-colors duration-200 hover:border-ink/30"
-            >
-              <svg className="dark:hidden" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16.5 12.5A7 7 0 1 1 7.5 3.5a5.5 5.5 0 0 0 9 9Z" />
-              </svg>
-              <svg className="hidden dark:block" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-                <circle cx="10" cy="10" r="3.6" />
-                <path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M15.7 4.3l-1.3 1.3M5.6 14.4l-1.3 1.3" />
-              </svg>
-            </button>
-            <button type="button" onClick={toggleAuth} className="btn btn-primary btn-sm">
-              {user ? 'Гарах' : 'Нэвтрэх'}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
-    </>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dark, setDark] = useState(false);
+  const [hash, setHash] = useState('goal');
+  useEffect(() => { const refresh = () => setHash(window.location.hash.slice(1) || 'goal'); refresh(); window.addEventListener('hashchange', refresh); return () => window.removeEventListener('hashchange', refresh); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); }, [pathname, hash]);
+  useEffect(() => { const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false); }; window.addEventListener('keydown', close); return () => window.removeEventListener('keydown', close); }, []);
+  const name = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Зочин';
+  useEffect(() => { setDark(document.documentElement.classList.contains('dark')); }, []);
+  function applyTheme(next: boolean) { setDark(next); const root = document.documentElement; root.classList.toggle('dark', next); document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next ? '#151b19' : '#f7f7f0'); try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch {} }
+  return <>
+    <header className="site-header"><div className="site-container header-inner"><Brand />
+      <nav className="main-navigation" aria-label="Үндсэн цэс">
+        <a href={home ? '/#how-it-works' : '/app#goal'} aria-current={!home && pathname === '/app' && hash === 'goal' ? 'page' : undefined}>{home ? 'Хэрхэн ажилладаг вэ?' : 'Өдрийн дасгал'}</a>
+        <a href="/app#subjects" aria-current={!home && pathname === '/app' && hash === 'subjects' ? 'page' : undefined}>Хичээлүүд</a>
+        <a href="/app#mock" aria-current={!home && pathname === '/app' && hash === 'mock' ? 'page' : undefined}>Жишиг шалгалт</a>
+      </nav>
+      <div className="header-account">{home && !user ? <button onClick={() => setAuthOpen(true)} className="login-link">Нэвтрэх</button> : <div className="account-wrapper"><button type="button" className="account-button" aria-expanded={menuOpen} aria-controls="account-menu" onClick={() => setMenuOpen(!menuOpen)}><span className="avatar">{name.slice(0, 1).toUpperCase()}</span><span className="account-name">{name}</span><DesignIcon name="imgChevronDown" size={16} screen="daily" /></button>{menuOpen && <div id="account-menu" className="account-menu"><div className="theme-toggle" role="group" aria-label="Өнгөний горим"><button type="button" onClick={() => applyTheme(false)} aria-pressed={!dark}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>Гэрэлт</button><button type="button" onClick={() => applyTheme(true)} aria-pressed={dark}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>Харанхуй</button></div><button onClick={async () => { setMenuOpen(false); if (user) await getSupabase()?.auth.signOut(); else setAuthOpen(true); }}>{user ? 'Гарах' : 'Нэвтрэх'}</button></div>}</div>}</div>
+    </div></header>
+    {authOpen && <AuthModal onClose={() => setAuthOpen(false)} />}
+  </>;
 }
+

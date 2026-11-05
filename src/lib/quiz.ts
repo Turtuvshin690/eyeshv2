@@ -12,6 +12,7 @@ export type QuizState = {
 
 export type QuizAction =
   | { type: 'load'; list: Question[]; startIndex?: number }
+  | { type: 'restore'; state: QuizState }
   | { type: 'reset' }
   | { type: 'select'; letter: Letter }
   | { type: 'check' }
@@ -32,6 +33,9 @@ export function createQuiz(list: Question[], startIndex = 0): QuizState {
 
 export function quizReducer(state: QuizState, action: QuizAction): QuizState {
   switch (action.type) {
+    case 'restore':
+      return action.state;
+
     case 'load':
       return createQuiz(action.list, action.startIndex ?? 0);
 

@@ -12,8 +12,12 @@ export type Question = {
   explanation: string;
   /** 1–3, derived from the source material's difficulty (easy/medium/hard). */
   points: number;
+  /** Topic label retained from the practice bank. */
+  topic?: string;
   /** Path to the diagram this question needs, e.g. "/figures/math-47.svg". */
   figure?: string;
+  /** Equivalent description for readers who cannot see the diagram. */
+  figureAlt?: string;
 };
 
 export type SubjectQuestion = Question & { subject: SubjectKey };

@@ -41,7 +41,10 @@ export default function SubjectQuestionList({
             <span className="qnum w-7 shrink-0 pt-px font-display text-[12px] font-bold">
               {String(questions.indexOf(q) + 1).padStart(2, '0')}
             </span>
-            <span className="line-clamp-2 flex-1 text-[14px] leading-relaxed">{q.question}</span>
+            <span className="min-w-0 flex-1">
+              <span className="line-clamp-2 text-[14px] leading-relaxed">{q.question}</span>
+              {q.topic && <span className="mt-1 block text-[12px] text-muted">{q.topic}</span>}
+            </span>
             <span className="shrink-0 rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
               {q.points} оноо
             </span>
