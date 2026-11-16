@@ -31,7 +31,6 @@ export default function LearningDashboard() {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [minutes, setMinutes] = useState(90);
-  const [date, setDate] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [dark, setDark] = useState(false);
   useEffect(() => { setDark(document.documentElement.classList.contains('dark')); }, []);
@@ -49,10 +48,6 @@ export default function LearningDashboard() {
   useEffect(() => {
     const refresh = () => { const hash = location.hash.slice(1); setActive(hash === 'subjects' || hash === 'mock' ? hash : 'goal'); };
     refresh();
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Ulaanbaatar', month: 'numeric', day: 'numeric', weekday: 'long' }).formatToParts(new Date());
-    const part = (type: string) => parts.find(p => p.type === type)?.value ?? '';
-    const weekdays: Record<string, string> = { Monday: 'Даваа', Tuesday: 'Мягмар', Wednesday: 'Лхагва', Thursday: 'Пүрэв', Friday: 'Баасан', Saturday: 'Бямба', Sunday: 'Ням' };
-    setDate(`${part('month')} сарын ${part('day')}, ${weekdays[part('weekday')]} гараг`);
     window.addEventListener('hashchange', refresh); return () => window.removeEventListener('hashchange', refresh);
   }, []);
   const checked = rows.reduce((sum, row) => sum + row.checked, 0);
@@ -126,7 +121,7 @@ export default function LearningDashboard() {
       <div className="dashboard-body">
         <main className="dashboard-main">
           {active === 'goal' && <>
-            <div className="dashboard-heading"><div><p className="date-label">{date || 'ӨНӨӨДРИЙН БЭЛТГЭЛ'}</p><h1>Сайн уу{name ? `, ${name}` : ''}<span className="greeting-smile"> :)</span></h1><p>Өнөөдрийн жижиг алхам чинь маргаашийн ахиц.</p></div>{streak.current > 0 && <span className="streak-pill">{streak.current} өдөр дараалан суралцлаа ↗</span>}</div>
+            <div className="dashboard-heading"><div><h1>Сайн уу{name ? `, ${name}` : ''}<span className="greeting-smile"> :)</span></h1><p>Өнөөдрийн жижиг алхам чинь маргаашийн ахиц.</p></div>{streak.current > 0 && <span className="streak-pill">{streak.current} өдөр дараалан суралцлаа ↗</span>}</div>
             <div className="continue-blue"><ContinueLearning /><DesignIcon name="imgRadical" size={32} screen="daily" className="continue-decoration" /></div>
             <div className="practice-stats"><div><strong>{ready && available ? checked : '—'}</strong><span>нийт бодсон</span></div><div><strong>{ready && available ? correct : '—'}</strong><span>зөв хариулсан</span></div><div><strong>{ready && available && checked ? `${Math.round(correct / checked * 100)}%` : '—'}</strong><span>зөв хариултын хувь</span></div><p>Сүүлийн 30 хоногийн дасгалын үзүүлэлт.<br />Жишиг шалгалтын дүнг оруулаагүй.</p></div>
             <TopicInsights view="summary" />
