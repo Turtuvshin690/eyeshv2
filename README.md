@@ -36,16 +36,16 @@ node scripts/add-points.mjs <path-to/final-balanced-banks.json> [--write]
 
 ## Study dashboard
 
-`/app` is organized into three sections reached from a left sidebar (a tab row
-on phones): Өдрийн зорилго, Хичээлүүд and Шалгалт. The goal section holds the
-last unfinished session, today's goal, topic insights needing practice, tools
-shortcuts, cloud stats and attempt history. The subjects section is the
-subject grid; the exam section lists timed mock exams mirroring the real
-paper's question counts. Deep links like `/app#subjects` open the matching
-section. Question totals appear in the goal section's header line. Bookmarks,
-missed questions and full topic insights have compact shortcuts; their full
-views are at `/bookmarks`, `/review` and `/insights`. In guest mode, `/`
-opens `/app`.
+`/app` is organized into three sections reached from a left sidebar (a drawer
+on phones): Өнөөдрийн бэлтгэл, Хичээлүүд and Шалгалт. The prep section holds the
+last unfinished session, topic insights needing practice, study shortcuts,
+cloud stats and attempt history. The subjects section is the subject grid; the
+exam section lists timed mock exams mirroring the real paper's question counts.
+The workspace sidebar also holds the signed-in account, theme controls and
+sign-out action. Deep links like `/app#subjects` open the matching section.
+Bookmarks, missed questions and full topic insights have compact shortcuts;
+their full views are at `/bookmarks`, `/review` and `/insights`. In guest mode,
+`/` opens `/app`.
 
 ## Topic and difficulty practice
 
@@ -122,7 +122,7 @@ Every day with at least one newly checked practice or review answer extends the
 streak by one; the first active day starts it at one. Mock exams, repeat
 answers and rechecks do not change it. A full day without activity shows the
 streak as zero, but the best streak is kept. Days follow `Asia/Ulaanbaatar`.
-The streak shows next to the daily goal on the dashboard, with the best value
+The streak shows next to the daily prep heading, with the best value
 as its tooltip. It stays on this device, separately for each signed-in account
 and for guests, and does not sync between devices. Failed writes keep the
 previous streak.

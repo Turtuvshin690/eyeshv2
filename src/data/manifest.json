@@ -1,42 +1,42 @@
 {
+  "history": {
+    "count": 224,
+    "points": 304
+  },
   "biology": {
-    "count": 100,
-    "points": 190
+    "count": 184,
+    "points": 304
   },
   "chemistry": {
-    "count": 100,
-    "points": 190
-  },
-  "english": {
-    "count": 100,
-    "points": 190
+    "count": 160,
+    "points": 272
   },
   "geography": {
-    "count": 100,
-    "points": 190
-  },
-  "history": {
-    "count": 100,
-    "points": 190
+    "count": 200,
+    "points": 304
   },
   "math": {
-    "count": 100,
-    "points": 190
+    "count": 144,
+    "points": 288
   },
   "mongolian": {
-    "count": 100,
-    "points": 190
+    "count": 160,
+    "points": 320
   },
-  "physics": {
-    "count": 100,
-    "points": 190
-  },
-  "russian": {
-    "count": 100,
-    "points": 190
+  "english": {
+    "count": 188,
+    "points": 316
   },
   "social-studies": {
-    "count": 100,
-    "points": 190
+    "count": 224,
+    "points": 320
+  },
+  "russian": {
+    "count": 164,
+    "points": 320
+  },
+  "physics": {
+    "count": 184,
+    "points": 304
   }
 }

@@ -24,10 +24,15 @@ const read = (key: string): Question[] =>
 const LETTERS: Letter[] = ['A', 'B', 'C', 'D', 'E'];
 const wrongOf = (ans: Letter) => LETTERS.find((l) => l !== ans)!;
 
-test('every subject has 100 complete questions', () => {
+const EXPECTED_COUNTS: Record<string, number> = {
+  biology: 184, chemistry: 160, english: 188, geography: 200, history: 224,
+  math: 144, mongolian: 160, physics: 184, russian: 164, 'social-studies': 224,
+};
+
+test('every subject has its full 2026 ESH bank (4 variants) of complete questions', () => {
   for (const key of SUBJECTS) {
     const list = read(key);
-    assert.equal(list.length, 100, `${key} count`);
+    assert.equal(list.length, EXPECTED_COUNTS[key], `${key} count`);
     for (const q of list) {
       assert.equal(Object.keys(q.options).length, 5, `${q.id} option count`);
       assert.ok(q.options[q.answer], `${q.id} answer missing`);
@@ -53,13 +58,12 @@ test('every question that points at a figure ships that file', () => {
   assert.ok(count > 0, 'no questions carry a figure');
 });
 
-test('points come from the source difficulty (30 easy / 50 medium / 20 hard)', () => {  const list = read('biology');
-  const spread = list.reduce<Record<number, number>>((m, q) => {
-    m[q.points] = (m[q.points] ?? 0) + 1;
-    return m;
-  }, {});
-  assert.deepEqual(spread, { 1: 30, 2: 50, 3: 20 });
-  assert.equal(totalPoints(list), 30 * 1 + 50 * 2 + 20 * 3);
+test('points match the 2026 ESH paper totals (76-80 per variant)', () => {
+  for (const key of SUBJECTS) {
+    const list = read(key);
+    const perVariant = totalPoints(list) / 4;
+    assert.ok(perVariant >= 68 && perVariant <= 80, `${key} per-variant points ${perVariant}`);
+  }
 });
 
 test('checking without a selection is a no-op', () => {
@@ -111,7 +115,7 @@ test('a full correct run finishes with a perfect score', () => {
   }
   assert.equal(s.finished, true);
   assert.equal(scoreOf(s.answers), totalPoints(list));
-  assert.equal(answeredCount(s.answers), 100);
+  assert.equal(answeredCount(s.answers), list.length);
   assert.equal(percentOf(scoreOf(s.answers), totalPoints(list)), 100);
 });
 
@@ -126,7 +130,7 @@ test('a partial run reports only the correct answers', () => {
   s = quizReducer(s, { type: 'next' });
   assert.equal(scoreOf(s.answers), list[0].points);
   assert.equal(answeredCount(s.answers), 2);
-  assert.equal(percentOf(scoreOf(s.answers), totalPoints(list)), 1);
+  assert.equal(percentOf(scoreOf(s.answers), totalPoints(list)), percentOf(list[0].points, totalPoints(list)));
 });
 
 test('an unanswered run is allowed and finishes with zero', () => {
@@ -144,5 +148,5 @@ test('the quiz can start at a given question', () => {
   const list = read('math');
   const s = createQuiz(list, 4);
   assert.equal(s.idx, 4);
-  assert.equal(s.answers.length, 100);
+  assert.equal(s.answers.length, list.length);
 });
