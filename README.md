@@ -1,185 +1,111 @@
-# Монгол ЭЕШ дасгал
+<div align="center">
 
-Next.js (App Router) + TypeScript + Tailwind v4. Static export — no server needed.
+# ✅ YESH — Монгол ЭЕШ дасгал
+
+**10 subjects · 1,000 questions · 4 exam variants · zero backend required**
+
+A fast, offline-friendly practice app for the Mongolian national entrance exam.
+Built as a static site — deploy the `out/` folder anywhere.
+
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Tests](https://img.shields.io/badge/tests-52%20passing-2EA44F)](#checks)
+[![Static export](https://img.shields.io/badge/deploy-static%20HTML-2EA44F)](#deploy)
+
+[Quick start](#quick-start) · [Features](#features) · [Project map](#project-map) · [Setup](#setup) · [Deploy](#deploy)
+
+</div>
+
+---
+
+## ⚡ Quick start
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm test         # node:test self-checks
-npm run typecheck
-npm run build    # -> out/  (static site, deploy to any static host)
+npm run dev        # http://localhost:3000
 ```
 
-## Figures
+That's it. Sign-in and online history are optional — the whole question bank
+works without any environment variables.
 
-Questions that cannot be answered from the text alone carry a diagram in
-`public/figures/`, referenced by an optional `figure` field on the question
-(`/figures/math-47.svg`). The quiz renders it between the question and the
-options; the subject page marks those rows with a "Зурагтай" badge.
+## 🎯 What's inside
 
-The diagrams are drawn here as SVG rather than lifted from the source PDFs:
-the exam papers have figures, but they belong to the papers' own questions,
-not to the practice bank. `scripts/add-points.mjs` leaves the `figure` field
-alone.
+| | Feature | What it does |
+|---|---|---|
+| 📚 | **Full question bank** | 100 questions × 10 subjects, 1–3 points each, from the 2026 papers (variants A–D). |
+| ⏱ | **Mock exams** | Timed runs (60/90/120 min) with the real paper's question counts and difficulty mix. Deadlines survive a refresh. |
+| 🧭 | **Targeted practice** | Filter by topic and difficulty, choose 5/10/20 questions. Seeds in the URL keep a set stable across reloads. |
+| ✅ | **Second section** | `/fill/[key]` covers the digit-fill tasks (`a=1, b=5`) in Biology, Chemistry, Geography, Math and Physics — all four variants, with the original exam page shown alongside the inputs. |
+| 🔖 | **Bookmarks** | Star any question; search, open and remove saved questions in `/bookmarks`. |
+| 🔁 | **Missed-question review** | Wrong answers enter a per-subject review queue; a correct answer clears them. Sessions resume. |
+| 📊 | **Topic insights** | 30-day evidence by subject/topic, with practice recommendations below 70% accuracy. |
+| 🔥 | **Daily goals & streaks** | 5/10/20 question targets and activity streaks using `Asia/Ulaanbaatar` days. |
+| 🌙 | **Light / dark mode** | Polished theme switch in the header and dashboard, remembered across visits. |
+| 👤 | **Accounts (optional)** | Supabase email/Google sign-in and online attempt history with row-level security. |
 
-## Points
+Progress, bookmarks, review lists, goals and insights are stored **per browser and per account**.
+They do not sync between devices.
 
-Every question is worth 1–3 points, taken from the source material's `difficulty`
-(easy → 1, medium → 2, hard → 3). Each subject has 100 questions worth 190 points.
+## ✅ Second-section practice
 
-`scripts/add-points.mjs` re-derives the points from the source banks and refuses to
-write when a question stops matching its bank entry:
+The second section of the exam asks students to replace letters with single digits.
+`/fill/[key]` shows the source exam page (rendered from the PDF, diagrams included)
+next to one input per boxed letter. Variant A–D and task 2.1–2.4 tabs switch sets;
+checking grades every letter that has a key and reveals the correct digit for wrong answers.
 
-```bash
-node scripts/add-points.mjs <path-to/final-balanced-banks.json> [--write]
+Answer keys were solved from the papers, not copied from official answer sheets.
+The least certain slots are documented in [`src/data/fill/NOTES.md`](src/data/fill/NOTES.md).
+
+## 🗺 Project map
+
+```
+src/app/          routes: /, /app, /subject/[key], /quiz/[key], /mock/[key],
+                  /fill/[key], /review, /bookmarks, /insights
+src/components/   header, theme switch, quiz runner, result panel, dashboard,
+                  bookmarks, review, insights, second-section runner
+src/lib/          question loaders, quiz state machine, practice sets, mock exams,
+                  progress, review, bookmarks, goals, streaks, Supabase client
+src/data/         questions/<subject>.json (100 each), fill/<subject>.json (80 tasks total)
+public/           logo, figures/*.svg, fill/*.jpg (source exam pages)
+scripts/          add-points.mjs, add-topics.mjs, build-question-figures.mjs
+tests/            node:test self-checks for the state machine, storage and data
+out/              generated static site (gitignore'd)
 ```
 
-## Study dashboard
+## 🔧 Setup
 
-`/app` is organized into three sections reached from a left sidebar (a drawer
-on phones): Өнөөдрийн бэлтгэл, Хичээлүүд and Шалгалт. The prep section holds the
-last unfinished session, topic insights needing practice, study shortcuts,
-cloud stats and attempt history. The subjects section is the subject grid; the
-exam section lists timed mock exams mirroring the real paper's question counts.
-The workspace sidebar also holds the signed-in account, theme controls and
-sign-out action. Deep links like `/app#subjects` open the matching section.
-Bookmarks, missed questions and full topic insights have compact shortcuts;
-their full views are at `/bookmarks`, `/review` and `/insights`. In guest mode,
-`/` opens `/app`.
-
-## Topic and difficulty practice
-
-Each subject page offers topic, difficulty (easy/medium/hard or all), and 5/10/20
-question choices. Topic labels come from the original practice bank; difficulty
-uses the existing point mapping (1/2/3). The form shows the available count. If
-fewer questions match than requested, the set contains every matching question
-once. An empty selection cannot be started.
-
-Practice sets use a seed in the URL, so question selection and order stay stable
-on refresh. The continue prompt restores the same set, filters and checked answers.
-Mistakes enter the existing missed-question review list. Full-subject practice and
-mock exams retain their existing question selection. Topic metadata can be
-reproduced with `node scripts/add-topics.mjs <final-balanced-banks.json> --write`;
-the script validates all source matches before writing.
-
-## Continue learning
-
-The dashboard shows the most recent unfinished practice session, mock exam, or review saved
-in this browser. Returning to the quiz restores checked answers, the current
-question, and any selected answer. An explicit `?q=N` starts a fresh session at
-that question; `?resume=1` requests the saved session. Each signed-in account and
-guest use have separate local saves. Progress does not sync between devices.
-Completed sessions clear the prompt. Mock exams keep their original deadline,
-including time spent away. Corrupt saves and saves from changed question banks
-are ignored.
-
-## Missed-question review
-
-Each newly checked wrong answer is added once to a subject's review list in this
-browser. A correct answer removes that question; skipped questions stay unchanged.
-The dashboard shows the total and links to each subject at `/review/[key]`.
-Quiz results also link to that subject's missed questions. Review sessions use
-the existing quiz interface and explanations, with no timer, and can be resumed
-from the continue prompt. Retrying a review includes only the remaining questions.
-
-Review lists are separate for each signed-in account and for guests. They do not
-sync between devices, and older attempt history contains no question-level answers
-to backfill. Review results stay local and are not added to the online exam history.
-Removed questions are pruned when their subject is opened. Storage failures are
-shown in the UI while quizzes remain usable.
-
-## Bookmarks
-
-The star button in practice, mock exams and review saves a question to the
-`/bookmarks` collection. The dashboard and quiz navigation link to the collection,
-where questions are grouped by subject and can be searched, opened at their
-original question number, or removed individually.
-
-Bookmarks stay in this browser, separately for each account and for guests. Old
-device-wide stars from the original `bookmarks` key are imported once into the
-first active profile; the old key is removed only after the copy succeeds.
-Storage errors preserve saved questions and are shown in the UI. Missing questions
-remain removable. Only subjects with saved questions are loaded by the collection.
-
-## Daily goals
-
-The dashboard offers daily targets of 5, 10 or 20 questions (default: 10).
-Checking an answer in practice or missed-question review counts that question
-once for the day, whether correct or wrong. Rechecking it, retrying it in a
-different mode, opening it, or skipping it adds no extra count. Mock exams do not
-contribute. Existing attempt history is not backfilled.
-
-Days follow `Asia/Ulaanbaatar`, independently of the device's display time zone.
-The dashboard resets its count at midnight, and refreshes on focus, visibility
-changes, or updates from another tab. The chosen target persists across days;
-changing it never clears today's progress. Goals and counts stay on this device,
-separately for each signed-in account and for guests. Failed writes are shown
-without claiming progress was saved.
-
-## Streaks
-
-Every day with at least one newly checked practice or review answer extends the
-streak by one; the first active day starts it at one. Mock exams, repeat
-answers and rechecks do not change it. A full day without activity shows the
-streak as zero, but the best streak is kept. Days follow `Asia/Ulaanbaatar`.
-The streak shows next to the daily prep heading, with the best value
-as its tooltip. It stays on this device, separately for each signed-in account
-and for guests, and does not sync between devices. Failed writes keep the
-previous streak.
-
-## Topic insights
-
-The dashboard groups newly checked answers by subject and topic. It uses the
-latest checked result for each distinct question within the last 30 days;
-repeating one question updates that result without increasing the sample size.
-Practice, mock exams and review contribute. Opening, skipping or restoring an
-answer does not create evidence, and old attempt history is not backfilled.
-
-A topic needs at least three distinct checked questions before classification.
-Below that, it shows insufficient practice and factual question/correct counts
-without a percentage. With enough evidence, fewer than 70% correct latest answers
-triggers a practice recommendation. These are practice results, not official exam
-scores or estimates of ability. Sparse topics can remain insufficient even after
-repeated practice of their few available questions.
-
-Topics needing practice appear first, with a subject filter and a button that
-starts a five-question topic set (or all available matches when fewer exist).
-The full insights page initially shows six topics and can expand the list. The
-dashboard shows up to three topics that need practice. Evidence stays
-on this device, separately for accounts and guests; storage failures are reported.
-
-## Second section practice
-
-`/fill/[key]` covers the second section of the 2026 papers for Biology, Chemistry,
-Geography, Math and Physics — the tasks where letters are replaced by single
-digits (`a=1, b=5`). The page shows the original exam sheet (rendered from the
-source PDF) next to an input for each boxed letter, with variant A–D and task
-2.1–2.4 tabs. Checking a task grades every letter that has a key and reveals
-the correct digit for wrong answers. Keys were solved from the papers, not
-published official answers, so a task with no verified key reports that instead
-of inventing a score. No timer or saved progress; this is separate from the
-multiple-choice quiz and mock exams.
-
-## Env
-
-Copy `.env.example` to `.env.local` and fill in the Supabase anon key
-(Project Settings → API). Both values are public; row level security protects the data.
+Copy `.env.example` to `.env.local` and fill in the Supabase URL and anon key
+(Project Settings → API). Both are public values; row-level security protects the data.
 Without them the app still runs, but sign-in and attempt history are disabled.
 
-`supabase.sql` holds the `attempts` table + RLS policies. Run it once in the SQL editor.
+Run [`supabase.sql`](supabase.sql) once in the SQL editor to create the `attempts`
+table and its policies. For Google sign-in, enable the provider in Supabase
+(Authentication → Providers), add a Google Cloud OAuth client, and register the
+site origin as a redirect URL in both Supabase and Google Cloud Console.
 
-Google sign-in uses Supabase OAuth: enable the Google provider (Authentication →
-Providers) with a Google Cloud OAuth client, and add the site origin as a
-redirect URL in both Supabase and Google Cloud Console.
+## 🧪 Checks
 
-## Layout
-
+```bash
+npm test           # 52 self-checks
+npm run typecheck  # tsc --noEmit
+npm run build      # static export -> out/
 ```
-src/app/          routes: / , /subject/[key] , /quiz/[key]
-src/components/   header, auth modal, quiz runner, result panel, history
-src/lib/          subjects, questions loader, quiz state machine, supabase client
-src/data/         one JSON file per subject (100 questions each, with points)
-public/           logo.png, figures/*.svg
-scripts/          add-points.mjs — re-derive points from the source banks
-tests/            self-checks for the quiz state machine and the data
-```
+
+## 📦 Deploy
+
+`npm run build` produces a plain static site in `out/`. Upload that folder to any
+static host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, Nginx, …). No server
+or runtime environment variables are needed unless you enable Supabase. Locally,
+`npm run preview` serves the built site.
+
+## 📝 Data notes
+
+- **Points** come from the source material's difficulty: easy → 1, medium → 2, hard → 3.
+- `node scripts/add-points.mjs <final-balanced-banks.json> [--write]` re-derives points and
+  refuses to write when a question no longer matches its bank entry.
+- `node scripts/add-topics.mjs <final-balanced-banks.json> --write` rebuilds topic metadata
+  with the same validation.
+- Questions that need a diagram reference `figure` (e.g. `/figures/math-47.svg`). The SVGs
+  are redrawn for this bank rather than lifted from the exam PDFs; the subject page marks
+  those rows with a **Зурагтай** badge.
