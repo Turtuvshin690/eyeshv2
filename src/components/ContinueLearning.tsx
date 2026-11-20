@@ -49,6 +49,7 @@ export default function ContinueLearning() {
   }
   const params = new URLSearchParams(progress.practice ? practiceQuery(progress.practice) : '');
   params.set('resume', '1');
+  if (progress.minutes) params.set('minutes', String(progress.minutes));
 
   return (
     <section aria-labelledby="continue-heading" className="flex flex-col items-start justify-center p-5 sm:p-6">

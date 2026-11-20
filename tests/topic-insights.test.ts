@@ -11,6 +11,8 @@ test('empty or corrupt evidence never invents topic results', () => {
     assert.deepEqual(parseTopicEvidence(raw),{});
   }
   assert.deepEqual(summarizeTopicEvidence({},now),[]);
+  assert.deepEqual(parseTopicEvidence('{"version":1,"answers":{"biology-a32":{"subject":"biology","topic":"Test","lastCorrect":true,"lastCheckedAt":1}}}'),
+    {'biology-a32':{subject:'biology',topic:'Test',lastCorrect:true,lastCheckedAt:1}});
 });
 
 test('fewer than three distinct checked questions remain insufficient regardless of retries', () => {
@@ -83,6 +85,13 @@ test('profiles stay separate and failed writes preserve prior evidence', () => {
     Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('Blocked');}});
     assert.equal(readTopicEvidence('a').available,false);
     assert.equal(recordTopicAnswer('a','math',{id:'math-61',topic},true,now),false);
+  });
+});
+
+test('real bank ids with a variant letter are recorded', () => {
+  withStorage(() => {
+    assert.equal(recordTopicAnswer('a','biology',{id:'biology-a32',topic},true,now),true);
+    assert.deepEqual(Object.keys(readTopicEvidence('a').answers),['biology-a32']);
   });
 });
 

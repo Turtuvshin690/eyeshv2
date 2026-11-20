@@ -37,7 +37,7 @@ export function parseDailyGoal(raw: string | null, now = Date.now()): DailyGoal 
     if (!saved || saved.version !== 1 || !DAILY_TARGETS.includes(saved.target)
       || typeof saved.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(saved.day)
       || !Array.isArray(saved.answeredIds) || saved.answeredIds.length > 1000
-      || !saved.answeredIds.every((id: unknown) => typeof id === 'string' && /^[a-z]+(?:-[a-z]+)*-[1-9]\d{0,3}$/.test(id))) return empty;
+      || !saved.answeredIds.every((id: unknown) => typeof id === 'string' && /^[a-z]+(?:-[a-z]+)*-[a-d]?[1-9]\d{0,3}$/.test(id))) return empty;
     return { version: 1, day: today, target: saved.target,
       answeredIds: saved.day === today ? [...new Set<string>(saved.answeredIds)] : [] };
   } catch { return empty; }
@@ -64,7 +64,7 @@ export function setDailyGoalTarget(userId: string | null, target: number, now = 
 
 export function recordDailyAnswer(userId: string | null, questionId: string, mode: QuizProgress['mode'], now = Date.now()): boolean {
   if (mode === 'mock') return true;
-  if (!/^[a-z]+(?:-[a-z]+)*-[1-9]\d{0,3}$/.test(questionId)) return false;
+  if (!/^[a-z]+(?:-[a-z]+)*-[a-d]?[1-9]\d{0,3}$/.test(questionId)) return false;
   const { goal, available } = readDailyGoal(userId, now);
   if (!available) return false;
   if (goal.answeredIds.includes(questionId)) return true;

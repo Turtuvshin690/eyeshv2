@@ -14,6 +14,7 @@ export type QuizProgress = {
   practice?: PracticeOptions;
   selected: Letter | null;
   deadline: number | null;
+  minutes?: number;
   updatedAt: number;
 };
 
@@ -35,6 +36,7 @@ export function makeProgress(
   deadline: number | null,
   now = Date.now(),
   practice?: PracticeOptions,
+  minutes?: number,
 ): QuizProgress | null {
   if (!state.list.length || state.finished || (mode === 'mock' && (deadline === null || deadline <= now))) return null;
   return {
@@ -43,6 +45,7 @@ export function makeProgress(
     questionIds: state.list.map(question => question.id),
     selected: state.selected, deadline, updatedAt: now,
     ...(practice ? { practice } : {}),
+    ...(minutes ? { minutes } : {}),
   };
 }
 
@@ -57,6 +60,7 @@ export function parseProgress(raw: string | null, now = Date.now()): QuizProgres
       || !Array.isArray(p.choices) || !p.choices.length || p.choices.length > 1000
       || !p.choices.every(isChoice) || !Number.isInteger(p.idx) || p.idx < 0 || p.idx >= p.choices.length
       || !isChoice(p.selected) || !Number.isFinite(p.updatedAt)
+      || (p.minutes !== undefined && ![60, 90, 120].includes(p.minutes))
       || (p.mode !== 'mock' ? p.deadline !== null : !Number.isFinite(p.deadline) || p.deadline <= now)
       || ((p.mode === 'review' || p.questionIds !== undefined) && (!Array.isArray(p.questionIds)
         || p.questionIds.length !== p.choices.length || new Set(p.questionIds).size !== p.questionIds.length

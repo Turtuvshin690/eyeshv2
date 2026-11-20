@@ -18,6 +18,7 @@ test('new and corrupt goals use a real empty day with a default target of ten', 
   }
   const saved={version:1,day:'2026-10-25',target:5,answeredIds:['math-1','math-1','biology-1']};
   assert.deepEqual(parseDailyGoal(JSON.stringify(saved),now).answeredIds,['math-1','biology-1']);
+  assert.deepEqual(parseDailyGoal(JSON.stringify({...saved,answeredIds:['biology-a32','social-studies-d12']}),now).answeredIds,['biology-a32','social-studies-d12']);
   assert.deepEqual(parseDailyGoal(JSON.stringify(saved),now+86400000),{...saved,day:'2026-10-26',answeredIds:[]});
 });
 
@@ -28,7 +29,8 @@ test('checked practice and review answers count once per day across subjects and
     recordDailyAnswer('a','math-1','review',now);
     recordDailyAnswer('a','biology-1','review',now);
     recordDailyAnswer('a','physics-1','mock',now);
-    assert.deepEqual(readDailyGoal('a',now).goal.answeredIds,['math-1','biology-1']);
+    recordDailyAnswer('a','biology-a32','practice',now);
+    assert.deepEqual(readDailyGoal('a',now).goal.answeredIds,['math-1','biology-1','biology-a32']);
     assert.equal(readDailyGoal('b',now).goal.answeredIds.length,0);
     assert.equal(readDailyGoal(null,now).goal.answeredIds.length,0);
     assert.notEqual(dailyGoalKey('a'),dailyGoalKey(null));

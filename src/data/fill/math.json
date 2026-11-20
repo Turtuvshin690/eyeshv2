@@ -1,0 +1,450 @@
+[
+  {
+    "id": "math-A-2.1",
+    "variant": "A",
+    "number": "2.1",
+    "pages": [
+      "/fill/math-A-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 5,
+      "c": 3,
+      "d": 2,
+      "e": 3,
+      "f": 1,
+      "g": 4
+    },
+    "points": 7
+  },
+  {
+    "id": "math-A-2.2",
+    "variant": "A",
+    "number": "2.2",
+    "pages": [
+      "/fill/math-A-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 5,
+      "c": 9,
+      "d": 1,
+      "e": 9,
+      "f": 5,
+      "g": 7
+    },
+    "points": 7
+  },
+  {
+    "id": "math-A-2.3",
+    "variant": "A",
+    "number": "2.3",
+    "pages": [
+      "/fill/math-A-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 5,
+      "c": 4,
+      "d": 3,
+      "e": 2,
+      "f": 4,
+      "g": 3,
+      "h": 6
+    },
+    "points": 7
+  },
+  {
+    "id": "math-A-2.4",
+    "variant": "A",
+    "number": "2.4",
+    "pages": [
+      "/fill/math-A-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 5,
+      "b": 5,
+      "c": 5,
+      "d": 1,
+      "e": 1,
+      "f": 1,
+      "g": 1,
+      "h": 7
+    },
+    "points": 7
+  },
+  {
+    "id": "math-B-2.1",
+    "variant": "B",
+    "number": "2.1",
+    "pages": [
+      "/fill/math-B-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 7,
+      "c": 3,
+      "d": 2,
+      "e": 4,
+      "f": 1,
+      "g": 5
+    },
+    "points": 7
+  },
+  {
+    "id": "math-B-2.2",
+    "variant": "B",
+    "number": "2.2",
+    "pages": [
+      "/fill/math-B-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 5,
+      "c": 9,
+      "d": 1,
+      "e": 9,
+      "f": 1,
+      "g": 9
+    },
+    "points": 7
+  },
+  {
+    "id": "math-B-2.3",
+    "variant": "B",
+    "number": "2.3",
+    "pages": [
+      "/fill/math-B-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 5,
+      "c": 4,
+      "d": 2,
+      "e": 7,
+      "f": 4,
+      "g": 3,
+      "h": 6
+    },
+    "points": 7
+  },
+  {
+    "id": "math-B-2.4",
+    "variant": "B",
+    "number": "2.4",
+    "pages": [
+      "/fill/math-B-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 5,
+      "c": 4,
+      "d": 9,
+      "e": 2,
+      "f": 2,
+      "g": 4,
+      "h": 9
+    },
+    "points": 7
+  },
+  {
+    "id": "math-C-2.1",
+    "variant": "C",
+    "number": "2.1",
+    "pages": [
+      "/fill/math-C-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 5,
+      "c": 3,
+      "d": 2,
+      "e": 3,
+      "f": 1,
+      "g": 4
+    },
+    "points": 7
+  },
+  {
+    "id": "math-C-2.2",
+    "variant": "C",
+    "number": "2.2",
+    "pages": [
+      "/fill/math-C-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 5,
+      "c": 9,
+      "d": 1,
+      "e": 9,
+      "f": 1,
+      "g": 9
+    },
+    "points": 7
+  },
+  {
+    "id": "math-C-2.3",
+    "variant": "C",
+    "number": "2.3",
+    "pages": [
+      "/fill/math-C-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 5,
+      "c": 4,
+      "d": 3,
+      "e": 2,
+      "f": 4,
+      "g": 3,
+      "h": 6
+    },
+    "points": 7
+  },
+  {
+    "id": "math-C-2.4",
+    "variant": "C",
+    "number": "2.4",
+    "pages": [
+      "/fill/math-C-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 5,
+      "c": 4,
+      "d": 9,
+      "e": 2,
+      "f": 2,
+      "g": 4,
+      "h": 9
+    },
+    "points": 7
+  },
+  {
+    "id": "math-D-2.1",
+    "variant": "D",
+    "number": "2.1",
+    "pages": [
+      "/fill/math-D-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 7,
+      "c": 3,
+      "d": 2,
+      "e": 4,
+      "f": 1,
+      "g": 5
+    },
+    "points": 7
+  },
+  {
+    "id": "math-D-2.2",
+    "variant": "D",
+    "number": "2.2",
+    "pages": [
+      "/fill/math-D-7.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 5,
+      "c": 9,
+      "d": 1,
+      "e": 9,
+      "f": 5,
+      "g": 7
+    },
+    "points": 7
+  },
+  {
+    "id": "math-D-2.3",
+    "variant": "D",
+    "number": "2.3",
+    "pages": [
+      "/fill/math-D-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 5,
+      "c": 4,
+      "d": 2,
+      "e": 7,
+      "f": 4,
+      "g": 3,
+      "h": 6
+    },
+    "points": 7
+  },
+  {
+    "id": "math-D-2.4",
+    "variant": "D",
+    "number": "2.4",
+    "pages": [
+      "/fill/math-D-8.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 5,
+      "b": 5,
+      "c": 5,
+      "d": 1,
+      "e": 1,
+      "f": 1,
+      "g": 1,
+      "h": 7
+    },
+    "points": 7
+  }
+]

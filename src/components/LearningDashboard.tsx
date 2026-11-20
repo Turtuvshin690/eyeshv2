@@ -103,14 +103,15 @@ export default function LearningDashboard() {
             </div>
           </div>
           <div className="dashboard-account-actions">
-            <div className="dashboard-theme-toggle" role="group" aria-label="Өнгөний горим">
-              <button type="button" aria-pressed={!dark} onClick={() => applyTheme(false)}>
+            <div className="theme-toggle dashboard-theme-toggle" role="group" aria-label="Өнгөний горим">
+              <span className="theme-thumb" aria-hidden="true" />
+              <button type="button" aria-label="Гэрэлт горим" aria-pressed={!dark} onClick={() => applyTheme(false)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
-                Гэрэлтэй
+                <span className="theme-label">Гэрэлтэй</span>
               </button>
-              <button type="button" aria-pressed={dark} onClick={() => applyTheme(true)}>
+              <button type="button" aria-label="Харанхуй горим" aria-pressed={dark} onClick={() => applyTheme(true)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-                Харанхуй
+                <span className="theme-label">Харанхуй</span>
               </button>
             </div>
             {user && <button type="button" className="dashboard-sidebar-link dashboard-signout" onClick={async () => { setSidebarOpen(false); await getSupabase()?.auth.signOut(); }}>Гарах</button>}

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "geography-A-2.1",
+    "variant": "A",
+    "number": "2.1",
+    "pages": [
+      "/fill/geography-A-14.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 7,
+      "c": 5,
+      "d": 0,
+      "e": 1
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-A-2.2",
+    "variant": "A",
+    "number": "2.2",
+    "pages": [
+      "/fill/geography-A-15.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 1,
+      "b": 1,
+      "c": 5,
+      "d": 4,
+      "e": 8,
+      "f": 1,
+      "g": 7
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-A-2.3",
+    "variant": "A",
+    "number": "2.3",
+    "pages": [
+      "/fill/geography-A-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 2,
+      "c": 5,
+      "d": 7,
+      "e": 5
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-A-2.4",
+    "variant": "A",
+    "number": "2.4",
+    "pages": [
+      "/fill/geography-A-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 9,
+      "b": 1,
+      "c": 5,
+      "d": 8,
+      "e": 0,
+      "f": 1,
+      "g": 2,
+      "h": 0
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-B-2.1",
+    "variant": "B",
+    "number": "2.1",
+    "pages": [
+      "/fill/geography-B-14.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 2,
+      "c": 5,
+      "d": 0,
+      "e": 1
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-B-2.2",
+    "variant": "B",
+    "number": "2.2",
+    "pages": [
+      "/fill/geography-B-15.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 1,
+      "c": 4,
+      "d": 3,
+      "e": 8,
+      "f": 8,
+      "g": 5
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-B-2.3",
+    "variant": "B",
+    "number": "2.3",
+    "pages": [
+      "/fill/geography-B-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 1,
+      "b": 5,
+      "c": 6,
+      "d": 4,
+      "e": 4
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-B-2.4",
+    "variant": "B",
+    "number": "2.4",
+    "pages": [
+      "/fill/geography-B-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 2,
+      "c": 7,
+      "d": 6,
+      "e": 0,
+      "f": 1,
+      "g": 5,
+      "h": 0
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-C-2.1",
+    "variant": "C",
+    "number": "2.1",
+    "pages": [
+      "/fill/geography-C-14.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 7,
+      "c": 5,
+      "d": 0,
+      "e": 1
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-C-2.2",
+    "variant": "C",
+    "number": "2.2",
+    "pages": [
+      "/fill/geography-C-15.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 4,
+      "b": 1,
+      "c": 4,
+      "d": 3,
+      "e": 8,
+      "f": 8,
+      "g": 5
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-C-2.3",
+    "variant": "C",
+    "number": "2.3",
+    "pages": [
+      "/fill/geography-C-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 2,
+      "b": 2,
+      "c": 5,
+      "d": 7,
+      "e": 5
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-C-2.4",
+    "variant": "C",
+    "number": "2.4",
+    "pages": [
+      "/fill/geography-C-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 6,
+      "b": 2,
+      "c": 7,
+      "d": 6,
+      "e": 0,
+      "f": 1,
+      "g": 5,
+      "h": 0
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-D-2.1",
+    "variant": "D",
+    "number": "2.1",
+    "pages": [
+      "/fill/geography-D-14.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 3,
+      "b": 2,
+      "c": 5,
+      "d": 0,
+      "e": 1
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-D-2.2",
+    "variant": "D",
+    "number": "2.2",
+    "pages": [
+      "/fill/geography-D-15.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "answers": {
+      "a": 1,
+      "b": 1,
+      "c": 5,
+      "d": 4,
+      "e": 8,
+      "f": 1,
+      "g": 7
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-D-2.3",
+    "variant": "D",
+    "number": "2.3",
+    "pages": [
+      "/fill/geography-D-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "answers": {
+      "a": 1,
+      "b": 5,
+      "c": 6,
+      "d": 4,
+      "e": 4
+    },
+    "points": 6
+  },
+  {
+    "id": "geography-D-2.4",
+    "variant": "D",
+    "number": "2.4",
+    "pages": [
+      "/fill/geography-D-16.jpg"
+    ],
+    "letters": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g",
+      "h"
+    ],
+    "answers": {
+      "a": 9,
+      "b": 1,
+      "c": 5,
+      "d": 8,
+      "e": 0,
+      "f": 1,
+      "g": 2,
+      "h": 0
+    },
+    "points": 6
+  }
+]

@@ -148,6 +148,18 @@ The full insights page initially shows six topics and can expand the list. The
 dashboard shows up to three topics that need practice. Evidence stays
 on this device, separately for accounts and guests; storage failures are reported.
 
+## Second section practice
+
+`/fill/[key]` covers the second section of the 2026 papers for Biology, Chemistry,
+Geography, Math and Physics — the tasks where letters are replaced by single
+digits (`a=1, b=5`). The page shows the original exam sheet (rendered from the
+source PDF) next to an input for each boxed letter, with variant A–D and task
+2.1–2.4 tabs. Checking a task grades every letter that has a key and reveals
+the correct digit for wrong answers. Keys were solved from the papers, not
+published official answers, so a task with no verified key reports that instead
+of inventing a score. No timer or saved progress; this is separate from the
+multiple-choice quiz and mock exams.
+
 ## Env
 
 Copy `.env.example` to `.env.local` and fill in the Supabase anon key

@@ -2,7 +2,7 @@ export const BOOKMARKS_CHANGED = 'eyesh:bookmarks-changed';
 export const bookmarkKey = (userId: string | null) => `eyesh:bookmarks:v1:${userId ?? 'guest'}`;
 
 export function bookmarkSubject(id: string): string | null {
-  return /^([a-z]+(?:-[a-z]+)*)-[1-9]\d{0,3}$/.exec(id)?.[1] ?? null;
+  return /^([a-z]+(?:-[a-z]+)*?)-[a-d]?[1-9]\d{0,3}$/.exec(id)?.[1] ?? null;
 }
 
 function normalizeIds(value: unknown): string[] {

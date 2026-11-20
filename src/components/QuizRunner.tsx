@@ -69,8 +69,10 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
   const startIndex = useRef<number | null>(null);
   if (startIndex.current === null) {
     const n = Number(searchParams?.get('q') ?? 1);
-    startIndex.current = Number.isFinite(n) && n > 0 ? n - 1 : 0;
+    startIndex.current = Number.isInteger(n) && n > 0 ? n - 1 : 0;
   }
+
+  useEffect(() => { setHint(false); }, [state.idx]);
 
   useEffect(() => {
     if (invalidPractice) return;
@@ -109,7 +111,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
 
   useEffect(() => {
     if (!ready || !state.list.length) return;
-    const progress = makeProgress(subject.key, mode, state, deadline, undefined, practiceOptions ?? undefined);
+    const progress = makeProgress(subject.key, mode, state, deadline, undefined, practiceOptions ?? undefined, mode === 'mock' ? examMinutes : undefined);
     if (progress && !expired) writeProgress(owner, progress);
     else clearProgress(owner, subject.key, mode);
   }, [state, ready, deadline, expired, subject.key, mode, owner, practiceKey]);
@@ -203,7 +205,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
   });
 
   useEffect(() => {
-    if (!state.finished || !total || savedRef.current) return;
+    if ((!state.finished && !expired) || !total || savedRef.current) return;
     if (mode === 'review') {
       setSavedText(reviewStorageError ? 'Алдсан асуултын жагсаалтыг хадгалж чадсангүй.' : 'Алдсан асуултын жагсаалт шинэчлэгдлээ.');
       return;
@@ -233,7 +235,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
         }
         setSavedText('Түүхэнд хадгалагдлаа.');
       });
-  }, [state.finished, user?.id, mode, reviewStorageError]);
+  }, [state.finished, expired, user?.id, mode, reviewStorageError]);
 
   if (loadError) {
     return <p role="alert" className="text-[14px] text-muted">Асуулт ачаалж чадсангүй. Хуудсыг дахин ачаална уу.</p>;

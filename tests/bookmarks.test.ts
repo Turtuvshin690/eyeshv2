@@ -9,6 +9,9 @@ test('bookmark storage validates ids, ignores corrupt data, and removes duplicat
   }
   assert.deepEqual(parseBookmarks(JSON.stringify({version:1,ids:['math-1',12,'../other','math-0']})),['math-1']);
   assert.equal(bookmarkSubject('social-studies-12'),'social-studies');
+  assert.equal(bookmarkSubject('social-studies-a1'),'social-studies');
+  assert.equal(bookmarkSubject('biology-a32'),'biology');
+  assert.deepEqual(parseBookmarks(JSON.stringify({version:1,ids:['biology-a32','math-d36']})),['biology-a32','math-d36']);
   assert.equal(bookmarkSubject('../other'),null);
 });
 

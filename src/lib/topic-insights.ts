@@ -22,7 +22,7 @@ export function parseTopicEvidence(raw: string | null): TopicEvidence {
     const answers: TopicEvidence = {};
     for (const [id, value] of entries) {
       const row = value as Partial<TopicAnswer> | null;
-      const idMatch = /^([a-z]+(?:-[a-z]+)*)-[1-9]\d{0,3}$/.exec(id);
+      const idMatch = /^([a-z]+(?:-[a-z]+)*?)-[a-d]?[1-9]\d{0,3}$/.exec(id);
       if (!row || !idMatch || idMatch[1] !== row.subject
         || typeof row.topic !== 'string' || !row.topic.trim() || row.topic.length > 160
         || typeof row.lastCorrect !== 'boolean' || typeof row.lastCheckedAt !== 'number'
@@ -40,7 +40,7 @@ export function readTopicEvidence(owner: string | null): { answers: TopicEvidenc
 
 export function recordTopicAnswer(owner: string | null, subject: SubjectKey, question: Pick<Question, 'id' | 'topic'>, correct: boolean, now = Date.now()): boolean {
   if (!question.topic?.trim()) return true;
-  if (!new RegExp(`^${subject}-[1-9]\\d{0,3}$`).test(question.id) || question.topic.length > 160
+  if (!new RegExp(`^${subject}-[a-d]?[1-9]\\d{0,3}$`).test(question.id) || question.topic.length > 160
     || typeof correct !== 'boolean' || !Number.isFinite(now) || now < 0) return false;
   const { answers, available } = readTopicEvidence(owner);
   if (!available || (!answers[question.id] && Object.keys(answers).length >= 1000)) return false;
