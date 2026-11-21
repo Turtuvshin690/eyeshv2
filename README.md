@@ -2,7 +2,7 @@
 
 # ✅ YESH — Монгол ЭЕШ дасгал
 
-**10 subjects · 1,000 questions · 4 exam variants · zero backend required**
+**10 subjects · 1,832 questions · 4 exam variants · zero backend required**
 
 A fast, offline-friendly practice app for the Mongolian national entrance exam.
 Built as a static site — deploy the `out/` folder anywhere.
@@ -33,7 +33,7 @@ works without any environment variables.
 
 | | Feature | What it does |
 |---|---|---|
-| 📚 | **Full question bank** | 100 questions × 10 subjects, 1–3 points each, from the 2026 papers (variants A–D). |
+| 📚 | **Full question bank** | 1,832 questions × 10 subjects, 1–3 points each, from the 2026 papers (variants A–D). |
 | ⏱ | **Mock exams** | Timed runs (60/90/120 min) with the real paper's question counts and difficulty mix. Deadlines survive a refresh. |
 | 🧭 | **Targeted practice** | Filter by topic and difficulty, choose 5/10/20 questions. Seeds in the URL keep a set stable across reloads. |
 | ✅ | **Second section** | `/fill/[key]` covers the digit-fill tasks (`a=1, b=5`) in Biology, Chemistry, Geography, Math and Physics — all four variants, with the original exam page shown alongside the inputs. |
@@ -66,7 +66,7 @@ src/components/   header, theme switch, quiz runner, result panel, dashboard,
                   bookmarks, review, insights, second-section runner
 src/lib/          question loaders, quiz state machine, practice sets, mock exams,
                   progress, review, bookmarks, goals, streaks, Supabase client
-src/data/         questions/<subject>.json (100 each), fill/<subject>.json (80 tasks total)
+src/data/         questions/<subject>.json (144–224 per subject), fill/<subject>.json (80 tasks total)
 public/           logo, figures/*.svg, fill/*.jpg (source exam pages)
 scripts/          add-points.mjs, add-topics.mjs, build-question-figures.mjs
 tests/            node:test self-checks for the state machine, storage and data
@@ -106,6 +106,6 @@ or runtime environment variables are needed unless you enable Supabase. Locally,
   refuses to write when a question no longer matches its bank entry.
 - `node scripts/add-topics.mjs <final-balanced-banks.json> --write` rebuilds topic metadata
   with the same validation.
-- Questions that need a diagram reference `figure` (e.g. `/figures/math-47.svg`). The SVGs
-  are redrawn for this bank rather than lifted from the exam PDFs; the subject page marks
-  those rows with a **Зурагтай** badge.
+- Questions that need a diagram reference `figure` (e.g. `/figures/biology-a1.png`). The
+  figures are redrawn for this bank rather than lifted from the exam PDFs; the subject page
+  marks those rows with a **Зурагтай** badge.
