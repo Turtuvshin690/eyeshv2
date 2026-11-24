@@ -34,7 +34,7 @@ export default async function FillPage({ params }: { params: Promise<{ key: stri
       </div>
 
       <div className="mt-6">
-        <FillRunner tasks={tasks} />
+        <FillRunner tasks={tasks} subject={key} />
       </div>
     </div>
   );

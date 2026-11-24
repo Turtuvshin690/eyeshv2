@@ -5,7 +5,7 @@ import { FILL_VARIANTS, gradeFill, type FillTask, type FillVariant } from '@/lib
 
 const NUMBERS = ['2.1', '2.2', '2.3', '2.4'];
 
-export default function FillRunner({ tasks }: { tasks: FillTask[] }) {
+export default function FillRunner({ tasks, subject }: { tasks: FillTask[]; subject: string }) {
   const [variant, setVariant] = useState<FillVariant>('A');
   const [number, setNumber] = useState('2.1');
   const [entered, setEntered] = useState<Record<string, string>>({});
@@ -55,7 +55,7 @@ export default function FillRunner({ tasks }: { tasks: FillTask[] }) {
           {task.pages.map((page) => (
             <a key={page} href={page} target="_blank" rel="noreferrer" className="mt-3 block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={page} alt={`${variant} хувилбар, ${number} даалгаврын эх сурвалж`} className="fill-page w-full rounded-xl border border-line" loading="lazy" />
+              <img src={page} alt={`${variant} хувилбар, ${number} даалгаврын эх сурвалж`} className="fill-page w-full rounded-xl border border-line" style={{ aspectRatio: subject === 'chemistry' ? 980 / 1268 : 953 / 1348 }} loading="lazy" />
             </a>
           ))}
 
