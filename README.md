@@ -26,8 +26,8 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-That's it. Sign-in and online history are optional — the whole question bank
-works without any environment variables.
+That's it. Without Supabase environment variables the whole question bank is open
+to everyone. Once Supabase is configured, students must sign in to practise.
 
 ## 🎯 What's inside
 
@@ -42,7 +42,7 @@ works without any environment variables.
 | 📊 | **Topic insights** | 30-day evidence by subject/topic, with practice recommendations below 70% accuracy. |
 | 🔥 | **Daily goals & streaks** | 5/10/20 question targets and activity streaks using `Asia/Ulaanbaatar` days. |
 | 🌙 | **Light / dark mode** | Polished theme switch in the header and dashboard, remembered across visits. |
-| 👤 | **Accounts (optional)** | Supabase email/Google sign-in and online attempt history with row-level security. |
+| 👤 | **Accounts** | Supabase email/Google sign-in and online attempt history with row-level security. When Supabase is configured, practice requires sign-in. |
 
 Progress, bookmarks, review lists, goals and insights are stored **per browser and per account**.
 They do not sync between devices.
@@ -77,7 +77,8 @@ out/              generated static site (gitignore'd)
 
 Copy `.env.example` to `.env.local` and fill in the Supabase URL and anon key
 (Project Settings → API). Both are public values; row-level security protects the data.
-Without them the app still runs, but sign-in and attempt history are disabled.
+Without them the app still runs with every page open, but sign-in and attempt history are disabled.
+With them, the dashboard, subject pages, quizzes, bookmarks, review and insights require sign-in.
 
 Run [`supabase.sql`](supabase.sql) once in the SQL editor to create the `attempts`
 table and its policies. For Google sign-in, enable the provider in Supabase

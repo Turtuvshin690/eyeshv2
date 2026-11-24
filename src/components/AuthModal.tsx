@@ -69,12 +69,17 @@ export default function AuthModal({ onClose }: { onClose: () => void }) {
     }
     setError('');
     setBusy(true);
-    const { error: err } = await sb.auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/app` },
-    });
-    if (err) {
-      setError(err.message || 'Алдаа гарлаа.');
+    try {
+      const { error: err } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: `${window.location.origin}/app` },
+      });
+      if (err) {
+        setError(err.message || 'Алдаа гарлаа.');
+        setBusy(false);
+      }
+    } catch {
+      setError('Алдаа гарлаа.');
       setBusy(false);
     }
     // On success the browser navigates to Google; this page is left as-is.

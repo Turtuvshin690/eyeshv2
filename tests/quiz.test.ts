@@ -150,3 +150,15 @@ test('the quiz can start at a given question', () => {
   assert.equal(s.idx, 4);
   assert.equal(s.answers.length, list.length);
 });
+
+test('a mock answer can be changed until the exam ends', () => {
+  const list = read('biology');
+  let s = quizReducer(createQuiz(list), { type: 'choose', letter: wrongOf(list[0].answer) });
+  assert.equal(scoreOf(s.answers), 0);
+  assert.equal(answeredCount(s.answers), 1);
+  s = quizReducer(s, { type: 'choose', letter: list[0].answer });
+  assert.equal(scoreOf(s.answers), list[0].points);
+  assert.equal(answeredCount(s.answers), 1);
+  s = { ...s, finished: true };
+  assert.equal(quizReducer(s, { type: 'choose', letter: wrongOf(list[0].answer) }), s);
+});

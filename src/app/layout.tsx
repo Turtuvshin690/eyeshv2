@@ -13,7 +13,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'Монгол ЭЕШ дасгал',
-  description: '10 хичээл, 1000 асуулт. Хариултаа шалгаад тайлбарыг шууд хар.',
+  description: '10 хичээл, 1832 асуулт. Хариултаа шалгаад тайлбарыг шууд хар.',
 };
 
 export const viewport: Viewport = {

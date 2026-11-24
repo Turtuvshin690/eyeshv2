@@ -15,6 +15,8 @@ export type QuizAction =
   | { type: 'restore'; state: QuizState }
   | { type: 'reset' }
   | { type: 'select'; letter: Letter }
+  /** Mock exams: record (or change) the answer without revealing it. */
+  | { type: 'choose'; letter: Letter }
   | { type: 'check' }
   | { type: 'next' }
   | { type: 'prev' };
@@ -45,6 +47,14 @@ export function quizReducer(state: QuizState, action: QuizAction): QuizState {
     case 'select':
       if (state.answers[state.idx]) return state; // already graded
       return { ...state, selected: action.letter };
+
+    case 'choose': {
+      const q = state.list[state.idx];
+      if (state.finished || !q?.options[action.letter]) return state;
+      const answers = state.answers.slice();
+      answers[state.idx] = { chosen: action.letter, correct: action.letter === q.answer, points: q.points };
+      return { ...state, answers, selected: action.letter };
+    }
 
     case 'check': {
       if (state.answers[state.idx] || !state.selected) return state;

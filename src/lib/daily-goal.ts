@@ -69,8 +69,9 @@ export function recordDailyAnswer(userId: string | null, questionId: string, mod
   if (!available) return false;
   if (goal.answeredIds.includes(questionId)) return true;
   if (goal.answeredIds.length >= 1000) return false;
+  if (!writeDailyGoal(userId, { ...goal, answeredIds: [...goal.answeredIds, questionId] })) return false;
   recordStreakDay(userId, now);
-  return writeDailyGoal(userId, { ...goal, answeredIds: [...goal.answeredIds, questionId] });
+  return true;
 }
 
 export type Streak = { version: 1; lastDay: string; streak: number; best: number };
