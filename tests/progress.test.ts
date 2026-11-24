@@ -79,3 +79,38 @@ test('local saves stay within an account and clearing an older subject preserves
     else Reflect.deleteProperty(globalThis, 'localStorage');
   }
 });
+
+test('each subject and mode keeps its own save, and an old single save is migrated', () => {
+  const data = new Map<string, string>();
+  const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => { data.set(key, value); },
+    removeItem: (key: string) => { data.delete(key); },
+  } });
+  try {
+    const bio: Question[] = JSON.parse(readFileSync(new URL('../src/data/questions/biology.json', import.meta.url), 'utf8'));
+    const t = Date.now();
+    const mock = makeProgress('math', 'mock', createQuiz(list), t + 3_600_000, t)!;
+    data.set('eyesh:progress:v1:user-a', JSON.stringify(mock));
+    assert.deepEqual(readProgress('user-a', 'math', 'mock'), mock, 'the old single save is still found');
+
+    const practice = makeProgress('biology', 'practice', createQuiz(bio), null, t + 1)!;
+    writeProgress('user-a', practice);
+    assert.equal(data.has('eyesh:progress:v1:user-a'), false, 'old key is removed after migration');
+    assert.deepEqual(readProgress('user-a', 'math', 'mock'), mock, 'starting biology keeps the math mock');
+    assert.deepEqual(readProgress('user-a', 'biology', 'practice'), practice);
+    assert.deepEqual(readProgress('user-a'), practice, 'without a slot the latest save is returned');
+    assert.equal(readProgress('user-a', 'math', 'practice'), null);
+
+    clearProgress('user-a', 'biology', 'practice');
+    assert.deepEqual(readProgress('user-a'), mock);
+    assert.equal(readProgress('user-a', 'math', 'mock', t + 3_600_000), null, 'expired mocks are not resumed');
+
+    data.set(progressKey('user-a'), JSON.stringify({ version: 2, saves: { 'math:practice': mock } }));
+    assert.equal(readProgress('user-a', 'math', 'practice'), null, 'a save filed under the wrong slot is ignored');
+  } finally {
+    if (original) Object.defineProperty(globalThis, 'localStorage', original);
+    else Reflect.deleteProperty(globalThis, 'localStorage');
+  }
+});

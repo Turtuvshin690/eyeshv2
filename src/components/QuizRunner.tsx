@@ -8,7 +8,7 @@ import { LETTERS, loadSubjectQuestions, type Letter, type Question } from '@/lib
 import { answeredCount, createQuiz, quizReducer, scoreOf, totalPoints, verdict } from '@/lib/quiz';
 import { buildMockTest, mockDurationMinutes, randomMockSeed } from '@/lib/mock';
 import type { Subject } from '@/lib/subjects';
-import { useAuth } from '@/lib/useAuth';
+import { useAuthState } from '@/lib/useAuth';
 import { getSupabase } from '@/lib/supabase';
 import type { User } from '@supabase/supabase-js';
 import { clearProgress, makeProgress, readProgress, restoreProgress, writeProgress, type QuizProgress } from '@/lib/progress';
@@ -22,8 +22,13 @@ import { recordTopicAnswer } from '@/lib/topic-insights';
 
 export default function QuizRunner({ subject, mode = 'practice' }: { subject: Subject; mode?: QuizProgress['mode'] }) {
   const searchParams = useSearchParams();
-  const user = useAuth();
+  const { user, ready } = useAuthState();
   const sb = getSupabase();
+  // Mount the session only once auth is known, so a signed-in user's quiz
+  // is not started as a guest and then thrown away.
+  if (sb && !ready) {
+    return <p role="status" className="text-[13px] text-muted">Ачаалж байна…</p>;
+  }
   if (sb && !user) {
     return (
       <div className="card px-6 py-10 text-center">
@@ -89,7 +94,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
       const freshList = mode === 'mock' ? buildMockTest(subject.key, list, randomMockSeed())
         : mode === 'review' ? reviewQuestions(list, readReviewQueue(owner).queue[subject.key] ?? [])
         : practiceOptions ? buildPracticeSet(list, practiceOptions) : list;
-      const saved = shouldResume ? readProgress(owner) : null;
+      const saved = shouldResume ? readProgress(owner, subject.key, mode) : null;
       const matchingSave = saved?.subject === subject.key && saved.mode === mode
         && (saved.practice ? practiceQuery(saved.practice) : '') === practiceKey ? saved : null;
       // Review sets and mock papers are drawn per run, so resume them from the saved ids.
