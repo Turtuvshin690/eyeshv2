@@ -6,7 +6,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import ResultPanel from './ResultPanel';
 import { LETTERS, loadSubjectQuestions, type Letter, type Question } from '@/lib/questions';
 import { answeredCount, createQuiz, quizReducer, scoreOf, totalPoints, verdict } from '@/lib/quiz';
-import { buildMockTest, mockDurationMinutes } from '@/lib/mock';
+import { buildMockTest, mockDurationMinutes, randomMockSeed } from '@/lib/mock';
 import type { Subject } from '@/lib/subjects';
 import { useAuth } from '@/lib/useAuth';
 import { getSupabase } from '@/lib/supabase';
@@ -51,8 +51,13 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
   const [resumeMessage, setResumeMessage] = useState('');
   const [loadError, setLoadError] = useState(false);
   const [reviewStorageError, setReviewStorageError] = useState(false);
+  // Mock exams: answers stay hidden until the end, then can be browsed with feedback.
+  const [reviewingAnswers, setReviewingAnswers] = useState(false);
+  const [confirmFinish, setConfirmFinish] = useState(false);
   const bankRef = useRef<Question[]>([]);
   const savedRef = useRef(false);
+  const mockRecordedRef = useRef(false);
+  const deferred = mode === 'mock';
   const owner = user?.id ?? null;
   const { ids: bookmarks, ready: bookmarksReady } = useBookmarks(owner);
   const { queue, available: reviewAvailable } = useReviewQueue(owner);
@@ -72,7 +77,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
     startIndex.current = Number.isInteger(n) && n > 0 ? n - 1 : 0;
   }
 
-  useEffect(() => { setHint(false); }, [state.idx]);
+  useEffect(() => { setHint(false); setConfirmFinish(false); }, [state.idx]);
 
   useEffect(() => {
     if (invalidPractice) return;
@@ -81,14 +86,15 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
       if (!alive) return;
       bankRef.current = list;
       pruneReviewQueue(owner, subject.key, list);
-      const freshList = mode === 'mock' ? buildMockTest(subject.key, list)
+      const freshList = mode === 'mock' ? buildMockTest(subject.key, list, randomMockSeed())
         : mode === 'review' ? reviewQuestions(list, readReviewQueue(owner).queue[subject.key] ?? [])
         : practiceOptions ? buildPracticeSet(list, practiceOptions) : list;
       const saved = shouldResume ? readProgress(owner) : null;
       const matchingSave = saved?.subject === subject.key && saved.mode === mode
         && (saved.practice ? practiceQuery(saved.practice) : '') === practiceKey ? saved : null;
-      const resumeList = mode === 'review' && matchingSave
-        ? reviewQuestions(list, matchingSave.questionIds ?? []) : freshList;
+      // Review sets and mock papers are drawn per run, so resume them from the saved ids.
+      const resumeList = (mode === 'review' || mode === 'mock') && matchingSave?.questionIds
+        ? reviewQuestions(list, matchingSave.questionIds) : freshList;
       const restored = matchingSave ? restoreProgress(matchingSave, resumeList) : null;
       if (restored && saved) {
         dispatch({ type: 'restore', state: restored });
@@ -138,10 +144,15 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
     setSavedText('');
     setResumeMessage('');
     setHint(false);
+    setReviewingAnswers(false);
+    setConfirmFinish(false);
     savedRef.current = false;
+    mockRecordedRef.current = false;
     if (mode === 'review') {
       const remaining = readReviewQueue(owner).queue[subject.key] ?? [];
       dispatch({ type: 'load', list: reviewQuestions(bankRef.current, remaining) });
+    } else if (mode === 'mock') {
+      dispatch({ type: 'load', list: buildMockTest(subject.key, bankRef.current, randomMockSeed()) });
     } else dispatch({ type: 'reset' });
   }
 
@@ -149,6 +160,8 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
   const q = list[state.idx];
   const answer = state.answers[state.idx];
   const answered = answeredCount(state.answers);
+  const reveal = deferred ? reviewingAnswers : !!answer;
+  const locked = reveal || (deferred && (state.finished || expired));
   const correct = scoreOf(state.answers);
   const total = list.length;
   const maxPoints = totalPoints(list);
@@ -170,7 +183,29 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
 
   function select(letter: Letter) {
     setHint(false);
-    dispatch({ type: 'select', letter });
+    dispatch({ type: deferred ? 'choose' : 'select', letter });
+  }
+
+  // Leaving the last question ends the run, so ask first when questions are still open.
+  function goNext() {
+    if (reviewingAnswers) {
+      if (state.idx < total - 1) dispatch({ type: 'next' });
+      else setReviewingAnswers(false);
+      return;
+    }
+    if (state.idx < total - 1) dispatch({ type: 'next' });
+    else if (answered < total && !confirmFinish) setConfirmFinish(true);
+    else finish();
+  }
+
+  function finish() {
+    setConfirmFinish(false);
+    dispatch({ type: 'next' });
+  }
+
+  function openAnswerReview() {
+    setReviewingAnswers(true);
+    dispatch({ type: 'restore', state: { ...state, idx: 0, selected: null } });
   }
 
   function toggleBookmark() {
@@ -183,17 +218,18 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
       const el = e.target as HTMLElement | null;
       if (el?.matches?.('input, textarea')) return;
       if (e.key === 'Enter' && el?.tagName === 'BUTTON') return; // let the focused button act
-      if (!q || state.finished || expired) return;
+      if (!q || ((state.finished || expired) && !reviewingAnswers)) return;
       const k = e.key.toUpperCase() as Letter;
-      if (LETTERS.includes(k) && q.options[k] && !answer) {
+      if (LETTERS.includes(k) && q.options[k] && !locked) {
         select(k);
         e.preventDefault();
       } else if (e.key === 'Enter') {
-        if (answer) dispatch({ type: 'next' });
+        if (deferred || answer) goNext();
         else check();
         e.preventDefault();
       } else if (e.key === 'ArrowRight') {
-        dispatch({ type: 'next' });
+        // Never finish from the arrow key; the last question needs an explicit button press.
+        if (state.idx < total - 1) dispatch({ type: 'next' });
         e.preventDefault();
       } else if (e.key === 'ArrowLeft') {
         dispatch({ type: 'prev' });
@@ -203,6 +239,23 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   });
+
+  // Mock answers are hidden during the exam, so they feed review, goals and insights only at the end.
+  useEffect(() => {
+    if (!deferred || (!state.finished && !expired) || mockRecordedRef.current) return;
+    mockRecordedRef.current = true;
+    let reviewOk = true, goalOk = true, topicOk = true;
+    state.answers.forEach((a, i) => {
+      const question = state.list[i];
+      if (!a || !question) return;
+      reviewOk = recordReviewAnswer(owner, subject.key, question.id, a.correct) && reviewOk;
+      goalOk = recordDailyAnswer(owner, question.id, mode) && goalOk;
+      topicOk = recordTopicAnswer(owner, subject.key, question, a.correct) && topicOk;
+    });
+    setReviewStorageError(!reviewOk);
+    setDailyGoalError(!goalOk);
+    setTopicInsightError(!topicOk);
+  }, [state.finished, expired]);
 
   useEffect(() => {
     if ((!state.finished && !expired) || !total || savedRef.current) return;
@@ -217,24 +270,28 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
     }
     savedRef.current = true;
     setSavedText('Түүхэнд хадгаж байна…');
-    sb.from('attempts')
-      .insert({
-        user_id: user.id,
-        subject: subject.key,
-        label: subject.label,
-        score: correct,
-        total: maxPoints,
-        answered,
-        mode,
-      })
-      .then(({ error }) => {
+    void (async () => {
+      try {
+        const { error } = await sb.from('attempts')
+          .insert({
+            user_id: user.id,
+            subject: subject.key,
+            label: subject.label,
+            score: correct,
+            total: maxPoints,
+            answered,
+            mode,
+          });
         if (error) {
           console.error(error);
           setSavedText('Хадгалах үед алдаа гарлаа.');
           return;
         }
         setSavedText('Түүхэнд хадгалагдлаа.');
-      });
+      } catch {
+        setSavedText('Хадгалах үед алдаа гарлаа.');
+      }
+    })();
   }, [state.finished, expired, user?.id, mode, reviewStorageError]);
 
   if (loadError) {
@@ -267,7 +324,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
     return <p className="text-[13px] text-muted">Асуултуудыг ачаалж байна…</p>;
   }
 
-  if (expired) {
+  if (expired && !reviewingAnswers) {
     return (
       <ResultPanel
         score={correct}
@@ -285,12 +342,13 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
         topicInsightWarning={topicInsightError ? 'Сэдвийн ахицыг хадгалж чадсангүй.' : undefined}
         practiceLabel={practiceOptions ? practiceSummary(practiceOptions) : undefined}
         onRetry={retry}
+        onReviewAnswers={deferred ? openAnswerReview : undefined}
         onHome={() => router.push('/app')}
       />
     );
   }
 
-  if (state.finished) {
+  if (state.finished && !reviewingAnswers) {
     return (
       <ResultPanel
         score={correct}
@@ -308,6 +366,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
         topicInsightWarning={topicInsightError ? 'Сэдвийн ахицыг хадгалж чадсангүй.' : undefined}
         practiceLabel={practiceOptions ? practiceSummary(practiceOptions) : undefined}
         onRetry={mode !== 'review' || reviewCount > 0 ? retry : undefined}
+        onReviewAnswers={deferred ? openAnswerReview : undefined}
         onHome={() => router.push('/app')}
       />
     );
@@ -336,9 +395,15 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
         </div>
       )}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <Link href={mode === 'review' ? '/app' : `/subject/${subject.key}`} className="btn btn-ghost btn-sm">
-          ← Буцах
-        </Link>
+        {reviewingAnswers ? (
+          <button type="button" onClick={() => setReviewingAnswers(false)} className="btn btn-ghost btn-sm">
+            ← Дүн рүү буцах
+          </button>
+        ) : (
+          <Link href={mode === 'review' ? '/app' : `/subject/${subject.key}`} className="btn btn-ghost btn-sm">
+            ← Буцах
+          </Link>
+        )}
         <div className="flex flex-wrap items-center gap-3">
           <span className="label">{subject.label}</span>
           <Link href="/bookmarks" className="text-[12px] font-semibold text-muted hover:underline">Хадгалсан асуултууд ({bookmarks.length})</Link>
@@ -352,9 +417,11 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
           </span>
           <span className="label">хариулсан</span>
         </div>
-        <div className="text-[13px] font-semibold text-muted">
-          Оноо: {correct} / {maxPoints}
-        </div>
+        {(!deferred || reviewingAnswers) && (
+          <div className="text-[13px] font-semibold text-muted">
+            Оноо: {correct} / {maxPoints}
+          </div>
+        )}
       </div>
       <div className="mb-6 h-2 w-full overflow-hidden rounded-full bg-line">
         <div
@@ -371,7 +438,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
           <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
             {q.points} оноо
           </span>
-          {timeLeft !== null && (
+          {timeLeft !== null && !reviewingAnswers && (
             <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
               {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
             </span>
@@ -397,13 +464,14 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
           {LETTERS.map((L) => {
             const val = q.options[L];
             if (!val) return null;
-            const cls = answer
+            const chosen = answer?.chosen ?? state.selected;
+            const cls = reveal
               ? L === q.answer
                 ? ' is-correct'
-                : L === answer.chosen
+                : L === answer?.chosen
                   ? ' is-wrong'
                   : ' is-dim'
-              : L === state.selected
+              : L === chosen
                 ? ' is-selected'
                 : '';
             return (
@@ -411,8 +479,8 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
                 key={L}
                 type="button"
                 role="radio"
-                aria-checked={answer ? L === answer.chosen : L === state.selected}
-                disabled={!!answer}
+                aria-checked={L === chosen}
+                disabled={locked}
                 onClick={() => select(L)}
                 className={`opt flex w-full items-start gap-3.5 p-3.5 text-left${cls}`}
               >
@@ -425,14 +493,14 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
 
         {hint && !answer && <p className="mt-4 text-[13px] font-semibold text-crayon-orange">Хариултаа сонгоно уу.</p>}
 
-        {answer && (
-          <div className={`feedback ${answer.correct ? 'is-ok' : 'is-bad'}`} aria-live="polite">
+        {reveal && (
+          <div className={`feedback ${answer?.correct ? 'is-ok' : 'is-bad'}`} aria-live="polite">
             <div
               className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
-                answer.correct ? 'text-crayon-green' : 'text-crayon-red'
+                answer?.correct ? 'text-crayon-green' : 'text-crayon-red'
               }`}
             >
-              {answer.correct ? 'Зөв хариулт' : `Буруу · зөв нь ${q.answer}`}
+              {answer?.correct ? 'Зөв хариулт' : answer ? `Буруу · зөв нь ${q.answer}` : `Хариулаагүй · зөв нь ${q.answer}`}
             </div>
             {q.explanation && (
               <div className="mt-2 whitespace-pre-wrap text-[13.5px] leading-relaxed text-ink/70">{q.explanation}</div>
@@ -449,20 +517,36 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
           >
             ←<span className="hidden sm:ml-1.5 sm:inline">Өмнөх</span>
           </button>
-          {!answer && (
+          {!deferred && !answer && (
             <button type="button" onClick={check} className="btn btn-primary flex-1">
               Шалгах
             </button>
           )}
           <button
             type="button"
-            onClick={() => dispatch({ type: 'next' })}
-            className={`btn btn-ghost${answer ? ' flex-1' : ''}`}
+            onClick={goNext}
+            className={`btn ${deferred && !reviewingAnswers ? 'btn-primary' : 'btn-ghost'}${deferred || answer ? ' flex-1' : ''}`}
           >
-            {state.idx === total - 1 ? 'Дуусгах' : 'Дараах'}
+            {state.idx < total - 1 ? 'Дараах' : reviewingAnswers ? 'Дүн рүү буцах' : deferred ? 'Сорил дуусгах' : 'Дуусгах'}
             <span className="ml-1.5">→</span>
           </button>
         </div>
+
+        {confirmFinish && (
+          <div role="alertdialog" aria-label="Дуусгахыг баталгаажуулах" className="mt-4 rounded-xl border border-line bg-paper p-4">
+            <p className="text-[14px] font-semibold">
+              {total - answered} асуулт хариулаагүй байна. Дуусгах уу?
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" autoFocus onClick={() => setConfirmFinish(false)} className="btn btn-ghost btn-sm">
+                Үргэлжлүүлэх
+              </button>
+              <button type="button" onClick={finish} className="btn btn-primary btn-sm">
+                Дуусгах
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );

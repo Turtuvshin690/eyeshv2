@@ -22,6 +22,7 @@ export default function ResultPanel({
   dailyGoalWarning,
   topicInsightWarning,
   onRetry,
+  onReviewAnswers,
   onHome,
 }: {
   score: number;
@@ -39,6 +40,7 @@ export default function ResultPanel({
   dailyGoalWarning?: string;
   topicInsightWarning?: string;
   onRetry?: () => void;
+  onReviewAnswers?: () => void;
   onHome: () => void;
 }) {
   const pct = maxPoints ? Math.round((score / maxPoints) * 100) : 0;
@@ -104,9 +106,12 @@ export default function ResultPanel({
         )}
 
         <div className="mt-9 flex flex-col flex-wrap justify-center gap-2 sm:flex-row">
-          {reviewHref && <Link href={reviewHref} className="btn btn-primary">Алдсан асуултаа давтах ({reviewCount})</Link>}
+          {onReviewAnswers && (
+            <button type="button" onClick={onReviewAnswers} className="btn btn-primary">Хариултаа харах</button>
+          )}
+          {reviewHref && <Link href={reviewHref} className={`btn ${onReviewAnswers ? 'btn-ghost' : 'btn-primary'}`}>Алдсан асуултаа давтах ({reviewCount})</Link>}
           {onRetry && (
-            <button type="button" onClick={onRetry} className={`btn ${reviewHref ? 'btn-ghost' : 'btn-primary'}`}>
+            <button type="button" onClick={onRetry} className={`btn ${reviewHref || onReviewAnswers ? 'btn-ghost' : 'btn-primary'}`}>
               {mode === 'review' ? 'Үлдсэн асуултаа давтах' : 'Дахин дасах'}
             </button>
           )}
