@@ -435,11 +435,11 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
           <span className="label">
             Асуулт {state.idx + 1} / {total}
           </span>
-          <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
+          <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[12px] font-bold text-ink">
             {q.points} оноо
           </span>
           {timeLeft !== null && !reviewingAnswers && (
-            <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
+            <span className="rounded-full border border-line bg-paper px-2 py-0.5 text-[12px] font-bold text-ink">
               {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
             </span>
           )}
@@ -447,7 +447,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
             <span aria-hidden="true">{bookmarks.includes(q.id) ? '★' : '☆'}</span>
           </button>
           <span className="h-px flex-1 bg-line" />
-          <span className="hidden text-[11px] font-semibold text-muted sm:block">A–E · Enter</span>
+          <span className="hidden text-[12px] font-semibold text-muted sm:block">A–E · Enter</span>
         </div>
 
         <h2 className="mb-6 whitespace-pre-wrap text-[1.05rem] font-bold leading-relaxed sm:text-[1.2rem] sm:leading-[1.6]">
@@ -496,7 +496,7 @@ function QuizSession({ subject, mode, user }: { subject: Subject; mode: QuizProg
         {reveal && (
           <div className={`feedback ${answer?.correct ? 'is-ok' : 'is-bad'}`} aria-live="polite">
             <div
-              className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
+              className={`text-[12px] font-bold uppercase tracking-[0.14em] ${
                 answer?.correct ? 'text-crayon-green' : 'text-crayon-red'
               }`}
             >

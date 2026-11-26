@@ -15,7 +15,7 @@ export default async function MockPage({ params }: { params: Promise<{ key: stri
   if (!subject) notFound();
 
   return (
-    <div className="fade-in max-w-3xl">
+    <div className="fade-in mx-auto max-w-3xl">
       <Suspense fallback={<p className="text-[13px] text-muted">Асуултуудыг ачаалж байна…</p>}>
         <QuizRunner subject={subject} mode="mock" />
       </Suspense>

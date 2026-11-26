@@ -77,7 +77,7 @@ export default function FillRunner({ tasks, subject }: { tasks: FillTask[]; subj
                     }}
                     className={`h-12 w-12 rounded-xl border bg-surface text-center text-[20px] text-ink outline-none focus:border-ink ${state === true ? 'border-green-500' : state === false ? 'border-red-500' : 'border-line'}`}
                   />
-                  {state === false && <span className="text-[11px] text-crayon-red">{task.answers[letter]}</span>}
+                  {state === false && <span className="text-[12px] text-crayon-red">{task.answers[letter]}</span>}
                 </label>
               );
             })}
