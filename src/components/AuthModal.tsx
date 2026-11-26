@@ -149,7 +149,7 @@ export default function AuthModal({ onClose }: { onClose: () => void }) {
 
           <div className="mt-4 flex items-center gap-3" aria-hidden="true">
             <span className="h-px flex-1 bg-line" />
-            <span className="text-[11px] font-bold uppercase tracking-wide text-muted">эсвэл</span>
+            <span className="text-[12px] font-bold uppercase tracking-wide text-muted">эсвэл</span>
             <span className="h-px flex-1 bg-line" />
           </div>
           <button type="button" onClick={signInGoogle} disabled={busy} className="btn mt-4 w-full">

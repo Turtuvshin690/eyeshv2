@@ -18,7 +18,7 @@ export default async function FillPage({ params }: { params: Promise<{ key: stri
   const tasks = await loadFillTasks(key as FillSubjectKey);
 
   return (
-    <div className="fade-in max-w-3xl">
+    <div className="fade-in mx-auto max-w-3xl">
       <div className="mb-8 flex items-center justify-between gap-3">
         <Link href={`/subject/${key}`} className="btn btn-ghost btn-sm">
           ← Буцах

@@ -67,7 +67,7 @@ export default function BookmarkCollection() {
   }
 
   return (
-    <div className="fade-in max-w-3xl">
+    <div className="fade-in mx-auto max-w-3xl">
       <Link href="/app" className="btn btn-ghost btn-sm mb-8">← Хичээлүүд</Link>
       <div className="border-b border-line pb-6">
         <p className="label">Миний цуглуулга</p>

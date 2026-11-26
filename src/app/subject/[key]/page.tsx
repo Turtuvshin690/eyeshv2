@@ -23,7 +23,7 @@ export default async function SubjectPage({ params }: { params: Promise<{ key: s
   const questions = await loadSubjectQuestions(subject.key);
 
   return (
-    <div className="fade-in max-w-3xl">
+    <div className="fade-in mx-auto max-w-3xl">
       <div className="mb-8 flex items-center justify-between gap-3">
         <Link href="/app" className="btn btn-ghost btn-sm">
           ← Буцах

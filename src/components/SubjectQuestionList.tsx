@@ -45,11 +45,11 @@ export default function SubjectQuestionList({
               <span className="line-clamp-2 text-[14px] leading-relaxed">{q.question}</span>
               {q.topic && <span className="mt-1 block text-[12px] text-muted">{q.topic}</span>}
             </span>
-            <span className="shrink-0 rounded-full border border-line bg-paper px-2 py-0.5 text-[11px] font-bold text-ink">
+            <span className="shrink-0 rounded-full border border-line bg-paper px-2 py-0.5 text-[12px] font-bold text-ink">
               {q.points} оноо
             </span>
             {q.figure && (
-              <span className="shrink-0 rounded-md border border-line px-1.5 py-0.5 text-[10px] font-bold text-muted">
+              <span className="shrink-0 rounded-md border border-line px-1.5 py-0.5 text-[12px] font-bold text-muted">
                 Зурагтай
               </span>
             )}
